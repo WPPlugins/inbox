@@ -1,0 +1,209 @@
+@charset "utf-8";
+
+
+
+/* CSS Document */
+
+
+
+	div.wc_settings_div {
+
+	}
+
+	div.wc_settings_div h2{
+
+		text-align: left;
+
+	}
+
+	
+
+	.wp_inbox_tab{
+
+	}
+
+	.wp_inbox_tab a{
+
+		cursor:pointer;
+
+	}	
+
+	
+
+		
+
+	
+
+
+
+	.wc_settings_div table{
+
+		margin-top:30px;
+
+		width:100%;
+
+	}
+
+	
+
+	.wc_settings_div table thead{
+
+	}
+
+
+
+	.wc_settings_div table thead th{
+
+		text-align:left;
+
+	}
+
+
+
+
+
+
+
+	.wc_settings_div a.nav-tab{
+
+		cursor:pointer;
+
+	}
+
+	.wc_settings_div .hides{
+
+		display:none;
+
+	}
+
+	.wc_settings_div .wp_inbox_notes{
+
+		padding:10px 0 0 0;
+
+	}
+
+	
+
+	.wp_inbox_department_staff,
+
+	.wp_inbox_department_edit,
+
+	.wp_inbox_department_delete{
+
+		cursor:pointer;
+
+	}
+
+	.nav-tab-wrapper a{
+
+	}
+
+	.nav-tab-wrapper a:hover{
+
+		text-decoration:none;
+
+	}
+
+	.nav-tab-wrapper a.nav-tab-active {
+
+		background-color: #fff;
+
+		border-bottom: 1px solid #fff;
+
+
+
+	}
+
+
+
+	.staff-members{
+
+		margin-top:40px;
+
+		display:none;
+
+	}
+
+	.staff-members ul{
+
+		list-style:inside none;
+
+		margin:0;
+
+		padding:0;
+
+	}
+
+	.staff-members ul li{
+
+		margin-left:20px;
+
+	}
+
+	div.wp_inbox_add_dept,
+
+	a.add_edit{
+
+		display:none;
+
+	}
+
+	a.wp_inbox_add_dept{
+
+		cursor:pointer;
+
+	}
+
+	button.wp_inbox_add_dept {
+
+		font-size: 16px;
+
+		margin: 30px 0;
+
+		padding: 20px 90px;
+
+	}
+
+	.wp_inbox_dept_items{
+
+	}
+
+	.wp_inbox_dept_items tr td{
+
+		padding:10px;
+
+		
+
+	}
+
+	.wp_inbox_dept_items tr.selected{
+
+		border-right:10px solid #F00;
+
+		background-color:rgba(255,0,10, 0.2);
+
+	}
+
+	.wp_inbox_dept_items tr.selected td{
+
+		
+
+	}
+
+	/* #Tablet 780px - Mobile 320px */
+
+
+
+	textarea[name="wp_inbox_messages"]{
+
+		width:50%;
+
+		height:100px;
+
+	}
+
+    @media only screen and (min-width: 320px) and (max-width: 780px) {
+
+		
+
+	}

@@ -1,0 +1,106 @@
+/* CSS Document */
+
+.wp_inbox_message_success{
+
+	display:none;
+
+}
+
+.wp_inbox_message_boxes{
+
+	width:100%;
+
+	float:left;
+
+}
+
+.wp_inbox_message_box_toggle{
+
+	clear:both;
+
+}
+
+.wp_inbox_products{
+
+	margin:0;
+
+	padding:0;
+
+}
+
+.wp_inbox_products li{
+
+	list-style:none;
+
+	float:left;
+
+	margin: 0 10px 10px 0;
+
+}
+
+.wp_inbox_products li h6{
+
+	width:100%;
+
+	float:left;
+
+}
+
+.wp_inbox_products li img{
+
+	height:100px;
+
+	margin-bottom:10px;
+
+}
+
+.wp-inbox-messages .pull-right{
+
+	margin-right:14px !important;
+
+}
+
+.wp-inbox-messages h4.title a{
+}
+
+.wp-inbox-messages h4.title a:hover{
+	text-decoration:none;
+}
+
+.wp_inbox_message_box_toggle_div{
+
+	clear:both;
+
+	margin:20px 0 0 0;
+
+	float:right;
+
+}
+.wp_inbox_message_box_toggle_div,
+.wp_inbox_message_box_toggle_div textarea{
+	width:100%;
+}
+.woocommerce-MyAccount-navigation-link--inbox.unread a:after{		
+	font-family: "FontAwesome";
+	content: "\f111";
+	color: #F00;
+	position: relative;
+	right: -4px;
+	font-size: 8px;
+	top: -12px;
+}
+.wp_inbox_email_notifications {
+	position: relative;
+	top: 10px;
+	left:10px;
+}
+.wp_inbox_email_notifications > strong {
+	font-size: 14px;
+	font-weight: normal;
+}
+.wp_inbox_email_notifications .btn-group.btn-toggle {
+	margin:0 0 10px 0;
+}
+.help-dept-selection ul li{
+	list-style:none;
+}

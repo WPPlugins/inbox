@@ -1,0 +1,304 @@
+// JavaScript Document
+
+jQuery(document).ready(function($){
+
+	
+
+	$('.wp_inbox_message_box_toggle').click(function(){
+
+		$('.wp_inbox_message_box_toggle').show();
+
+		$('.wp_inbox_message_box').hide();
+
+		$(this).hide();
+
+		$(this).parent().find('.wp_inbox_message_box').slideDown();
+
+	});
+
+
+	$('.wp_inbox_message_cancel').on('click', function(){
+		$('.wp_inbox_message_box_toggle, .request_custom').show();
+		$(this).parent().hide();
+		
+	});
+	$('.wp_inbox_message_send.lin').on('click', function(){
+
+		var btn = $(this);
+
+		var wp_inbox_message = btn.parents().eq(1).find('textarea[name="wp_inbox_message"]').val();
+
+		
+
+		if($.trim(wp_inbox_message)){
+
+			var data = {
+
+				'action': 'wpinboxmessagesend',
+
+				'wp_inbox_message': wp_inbox_message,
+				
+				'wp_inbox_ref_link': window.location.href,
+
+				'obj_id': $('#wp_nonce').val()
+
+			};
+
+	
+
+			$.post(wp_inbox.ajaxurl, data, function(response) {
+
+				
+
+				btn.parents().eq(1).find('textarea[name="wp_inbox_message"]').val('');
+
+				btn.parents().eq(1).find('.wp_inbox_message_success').html(response).show().delay(60000).fadeOut();
+
+				btn.parents().eq(1).find('.wp_inbox_message_box_toggle').delay(60000).fadeIn();
+
+				btn.parents().eq(1).find('.wp_inbox_message_box').slideUp();
+
+				
+
+				
+
+			});
+
+		}
+
+	});	
+
+	$('.wp_inbox_email_notifications .btn-toggle').click(function() {
+		$(this).find('.btn').toggleClass('active');  
+		
+		if ($(this).find('.btn-primary').length>0) {
+			$(this).find('.btn').toggleClass('btn-primary');
+		}
+		if ($(this).find('.btn-danger').length>0) {
+			$(this).find('.btn').toggleClass('btn-danger');
+		}
+		if ($(this).find('.btn-success').length>0) {
+			$(this).find('.btn').toggleClass('btn-success');
+		}
+		if ($(this).find('.btn-info').length>0) {
+			$(this).find('.btn').toggleClass('btn-info');
+		}
+		
+		$(this).find('.btn').toggleClass('btn-default');
+	   
+		var data = {
+			'action': 'wp_inbox_mail_notification',
+			'switch': $(this).find('.active').data('switch')
+		};
+
+
+
+		$.post(wp_inbox.ajaxurl, data, function(response) {
+			
+		});
+		
+	});	
+
+	$('#wp_help_message_send').on('click', function(){
+
+		var btn = $(this);
+
+		var wp_inbox_message = $('textarea[name="wp_inbox_message"]').val();
+
+
+
+		if($.trim(wp_inbox_message)){
+
+			var data = {
+
+				'action': 'wphelpmessagesend',
+
+				'wp_inbox_message': wp_inbox_message,
+				
+				'wp_inbox_ref_link': window.location.href,
+
+				'obj_id': $('#wp_nonce').val(),
+
+				'obj_id2': $('#wp_nonces').val()
+
+			};
+
+	
+
+			$.post(wp_inbox.ajaxurl, data, function(response) {
+
+				
+
+				$('textarea[name="wp_inbox_message"]').val('');
+
+				$('.wp_inbox_message_success').html(response).show().delay(20000).fadeOut();
+
+				setTimeout(function(){
+
+					window.location.reload();
+
+				}, 6000);
+
+				
+
+			});
+
+		}
+
+	});		
+
+	setTimeout(function(){
+
+		if(wp_inbox.unread>0){
+			$('.woocommerce-MyAccount-navigation-link--inbox').addClass('unread').find('a').append('<span>('+wp_inbox.unread+')</span>');
+			
+		}
+
+	}, 1000);	
+
+	
+
+	
+
+	$('.help-dept-selection li').on('click', 'a', function(){
+
+		$(this).parents().eq(3).find('button').html($(this).html()+'<span class="caret"></span>');
+
+		$(this).parents().eq(2).find('.active').removeClass('active');
+
+		$(this).parent().addClass('active');
+
+		$('#wp_inbox_dept').val($(this).data('key'));
+
+		
+
+	});
+
+	$('.wp_inbox_help_page .submit').on('click', function(){
+
+		
+
+		var wp_inbox_help_description = $('#wp_inbox_help_description').val();
+
+		if($.trim(wp_inbox_help_description)){
+
+			$('div.alert').fadeOut();
+
+			
+
+			var wp_inbox_dept = $('#wp_inbox_dept').val();
+
+			
+
+			if(wp_inbox_dept!=''){
+
+				var data = {
+
+					'action': 'wpinboxhelppage',
+
+					'wp_inbox_help_email': $('#wp_inbox_help_email').val(),
+
+					'wp_inbox_help_subject': $('#wp_inbox_help_subject').val(),
+
+					'wp_inbox_help_description': wp_inbox_help_description,
+
+					'wp_inbox_dept': wp_inbox_dept
+
+				};
+
+		
+
+				$.post(wp_inbox.ajaxurl, data, function(response) {
+
+					
+
+					response = $.parseJSON(response);
+
+					if(response.msg){
+
+						$('.wp_inbox_help_page').slideUp();
+
+						$('.alert-success').fadeIn();
+
+					}
+
+	
+
+					
+
+				});
+
+				
+
+			}else{
+
+				$('div.alert-danger').fadeIn();
+
+			}
+
+		}else{
+
+			$('div.alert-warning').fadeIn();
+
+		}
+
+	});
+
+	
+
+	
+
+	$('.star').on('click', function () {
+
+      $(this).toggleClass('star-checked');
+
+    });
+
+
+
+    $('.ckbox label').on('click', function () {
+
+      $(this).parents('tr').toggleClass('selected');
+
+    });
+
+
+
+    $('.btn-filter').on('click', function () {
+
+      var $target = $(this).data('target');
+
+      if ($target != 'all') {
+
+        $('.table tr').css('display', 'none');
+
+        $('.table tr[data-status="' + $target + '"]').fadeIn('slow');
+
+      } else {
+
+        $('.table tr').css('display', 'none').fadeIn('slow');
+
+      }
+
+    });
+
+	
+
+	
+
+	$('.tl-messages').on('click', '.media-bodi', function(){
+
+		var href = $(this).data('href');
+
+		
+
+		if(typeof href != 'undefined')
+
+		document.location.href = href;
+
+	});
+
+			
+
+});
+

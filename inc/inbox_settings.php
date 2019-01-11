@@ -1,0 +1,780 @@
+<?php defined( 'ABSPATH' ) or die( __('No script kiddies please!', 'wp-inbox') );
+
+	if ( !current_user_can( 'install_plugins' ) ) {
+
+		wp_die( __( 'You do not have sufficient permissions to access this page.', 'wp-inbox' ) );
+
+	}
+
+
+
+	global $wpdb, $wp_inbox_data, $wp_inbox_pro, $wp_inbox_pages;
+
+	
+
+	
+
+
+
+?>
+
+
+
+
+
+<div class="wrap wc_settings_div">
+
+
+
+        
+
+
+
+
+
+
+
+        <div class="icon32" id="icon-options-general"><br></div><h2><?php echo $wp_inbox_data['Name']; ?> <?php echo '('.$wp_inbox_data['Version'].($wp_inbox_pro?') Pro':')'); ?> - <?php _e("Settings","wp-inbox"); ?></h2> 
+
+    
+
+         
+
+           
+
+        <div class="nav-tab-wrapper">
+
+            <a class="nav-tab nav-tab-active"><?php _e("Pages & Shortcodes","wp-inbox"); ?></a>
+
+            <a class="nav-tab"><?php _e("Communication","wp-inbox"); ?></a>
+
+            <a class="nav-tab"><?php _e("Support Departments","wp-inbox"); ?></a>
+            
+            <a class="nav-tab"><?php _e("Google+ API"); ?></a>
+
+        </div>      
+
+
+
+
+
+
+
+
+
+
+
+
+
+<form class="nav-tab-content" action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post">
+
+<?php wp_nonce_field( 'wp_inbox_action', 'wp_inbox_field' ); ?>
+
+
+
+
+
+
+
+
+
+
+
+<br />
+
+<div class="wp_inbox_notes">
+
+<?php _e('Following pages are automatically created and ready to use. You can insert them in relevant menus.'); ?>
+
+</div>
+
+
+
+
+
+<table border="0">
+
+<tbody>
+
+<thead>
+
+<th><?php _e('ID'); ?></th>
+
+<th><?php _e('Title'); ?></th>
+
+<th><?php _e('Shortcode'); ?></th>
+
+<th><?php _e('Actions'); ?></th>
+
+</thead>
+
+<?php if(!empty($wp_inbox_pages)): foreach($wp_inbox_pages as $page=>$id): $page = get_page($id); ?>
+
+<tr>
+
+<td><?php echo $page->ID; ?></td>
+
+<td><?php echo $page->post_title; ?></td>
+
+<td><?php echo $page->post_content; ?></td>
+
+<td><a href="<?php echo get_edit_post_link($page->ID); ?>" class=" btn btn-warning btn-xs" target="_blank"><?php _e('Edit'); ?></a>  <a href="<?php echo get_permalink($page->ID); ?>" class=" btn btn-info btn-xs" target="_blank"><?php _e('View'); ?></a></td>
+
+</tr>
+
+<?php endforeach; endif; ?>
+
+
+
+
+
+</tbody>
+
+</table>	
+
+
+
+
+
+
+
+
+
+</form>
+
+
+
+<form class="nav-tab-content hides" action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post">
+
+<?php if(isset($_POST['wp_inbox_messages'])){ $msgs = esc_attr($_POST['wp_inbox_messages']); update_option('wp_inbox_messages', $msgs); } ?>
+
+<br />
+
+
+
+<textarea name="wp_inbox_messages" placeholder="<?php _e('Write here the words to disallow in communication threads'); ?>. <?php _e('Examples'); ?>: skype,phone,email,paypal,payoneer,2checkout"><?php echo get_option('wp_inbox_messages'); ?></textarea><br />
+
+<small><?php _e('Enter the words to disallow in communication threads'); ?></small>
+
+<br />
+
+
+
+
+
+<input type="submit" class="btn btn-primary" value="<?php _e('Update'); ?>" />
+
+<br />
+
+
+
+
+
+
+
+<?php
+
+	$res = $wpdb->get_results("SELECT um.*, u.display_name FROM $wpdb->usermeta um LEFT JOIN $wpdb->users u ON u.ID=um.user_id WHERE meta_key LIKE 'INBOX_%' ORDER BY umeta_id DESC LIMIT 100");
+
+	if(!empty($res)){
+
+		
+
+		//pree($res);
+
+?>
+<div class="wp_inbox_notes">
+
+<?php _e('Communication threads from all users.'); ?>
+
+</div>
+
+<table border="0">
+
+<thead>
+
+<th><?php _e('Participants'); ?></th>
+
+<th><?php _e('Last Message'); ?></th>
+
+<th><?php _e('Date'); ?></th>
+
+<th><?php _e('Actions'); ?></th>
+
+</thead>
+
+<?php		
+
+		foreach($res as $r){
+
+			
+
+			//$receiver = get_user_by('id', $r->user_id);
+
+			$receiver_name = $r->display_name;
+
+			
+
+			
+
+			$meta_value = maybe_unserialize($r->meta_value);
+
+			$last = end($meta_value);
+
+			
+
+			//pree($last);
+
+			
+
+			list($str, $sender_id, $time) = $last;
+
+			
+
+			$sender_id = str_replace('INBOX_', '', $r->meta_key);
+
+			$sender = get_user_by('id', $sender_id);
+
+			$sender_name = $sender->display_name;
+
+			
+
+			//pree($r->user_id.' - '.$sender_id);
+
+			//pree($sender);
+
+			//pree($receiver->display_name.' - '.$sender->display_name);
+
+			//pree($receiver_name.' - '.$sender_name.' - '.$r->display_name);
+
+			
+
+?>
+
+<tr>
+
+<td><a href="<?php echo get_author_posts_url($r->user_id); ?>" target="_blank"><?php echo ucwords($receiver_name); ?></a> & <a href="<?php echo get_author_posts_url($sender_id); ?>" target="_blank"><?php echo ucwords($sender_name); ?></a></td>
+
+<td><?php echo $str; ?></td>
+
+<td><?php echo wp_inbox_date($time); ?></td>
+
+<td><a href="options-general.php?page=wp-inbox-threads&id=<?php echo $r->umeta_id; ?>" target="_blank" class=" btn btn-info btn-xs"><?php _e('View'); ?></a></td>
+
+</tr>		
+
+<?php		
+
+		}
+
+?>
+
+</table>
+
+<?php		
+
+	}
+
+?>
+
+
+
+<br />
+
+<br />
+
+<br />
+
+
+
+
+
+<?php
+
+	$res = $wpdb->get_results("SELECT * FROM $wpdb->usermeta WHERE meta_key LIKE 'HELP_BOX_%' GROUP BY user_id ORDER BY umeta_id DESC LIMIT 100");
+
+	if(!empty($res)){
+
+		
+
+		//wp_inbox_pree($res);
+
+?>
+<div class="wp_inbox_notes">
+
+<?php _e('Communication threads from all departments.'); ?>
+
+</div>
+<table border="0">
+
+<thead>
+
+<th><?php _e('Participants'); ?></th>
+
+<th><?php _e('Last Message'); ?></th>
+
+<th><?php _e('Date'); ?></th>
+
+<th><?php _e('Actions'); ?></th>
+
+</thead>
+
+<?php		
+
+		foreach($res as $r){
+
+			
+
+			$receiver = get_user_by('id', $r->user_id);
+
+			
+
+			$meta_value = maybe_unserialize($r->meta_value);
+
+			$last = end($meta_value);
+
+			list($str, $sender_id, $time) = $last;
+
+			
+
+			if(is_array($str)){
+
+				$str = array_filter($str, 'strlen');
+
+				$str = implode(', ', $str);
+
+			}
+
+			
+
+			$sender_id = str_replace('HELP_BOX_', '', $r->meta_key);
+
+			$sender_id = wp_inbox_option_by_id($sender_id);
+
+			
+
+			$sender = get_option($sender_id);
+
+			
+
+			
+
+			
+
+			//wp_inbox_pree($sender);
+
+			if(is_array($sender)){
+
+				$display_name = current($sender);
+
+				$sender_url = 'options-general.php?page=wp_inbox&t=2';
+
+				
+
+			}else{
+
+				$display_name = $sender->display_name;
+
+				$sender_url = get_author_posts_url($sender_id);
+
+			}
+
+			
+
+?>
+
+<tr>
+
+<td><a href="<?php echo get_author_posts_url($r->user_id); ?>" target="_blank"><?php echo ucwords($receiver->display_name); ?></a> & <a href="<?php echo $sender_url; ?>" target="_blank"><?php echo ucwords($display_name); ?></a></td>
+
+<td><?php echo $str; ?></td>
+
+<td><?php echo wp_inbox_date($time); ?></td>
+
+<td><a href="options-general.php?page=wp-inbox-threads&h=<?php echo $r->umeta_id; ?>" target="_blank" class=" btn btn-info btn-xs"><?php _e('View'); ?></a></td>
+
+</tr>		
+
+<?php		
+
+		}
+
+?>
+
+</table>
+
+<?php		
+
+	}
+
+?>
+
+
+
+</form>
+
+
+
+<form class="nav-tab-content hides" action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post">
+
+<br />
+
+<div class="wp_inbox_notes">
+
+<?php _e('You may define different departments and assign your staff accordingly.'); ?>
+
+</div>
+
+
+
+<div class="container-fluid">
+
+  <div class="row content">
+
+    <div class="col-sm-3 ">
+
+    
+
+    <div class="wp_inbox_add_dept">
+
+        
+
+        <div class="form-group">
+
+            <label for="title"><?php _e('Title'); ?>:</label>
+
+            <input type="text" class="form-control" id="wp_inbox_dept_title">
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="description"><?php _e('Description'); ?>:</label>
+
+            <textarea class="form-control" id="wp_inbox_dept_desc"></textarea>
+
+        </div>  
+
+		<button id="wp_inbox_add_dept" type="button" class="btn btn-primary"><?php _e('Add'); ?></button> <span class="add_edit">or <a class="wp_inbox_add_dept btn btn-link"><?php _e('Add'); ?></a></span>
+
+		<input type="hidden" id="wp_inbox_dept_id" value="<?php echo wp_inbox_encode(0); ?>"  />
+
+   </div> 
+
+   <button type="button" class="wp_inbox_add_dept btn btn-default"><?php _e('Add Department'); ?></button>
+
+<?php
+
+	
+
+	$args = array(
+
+		'blog_id'      => $GLOBALS['blog_id'],
+
+		'role'         => 'administrator',
+
+		'role__in'     => array(),
+
+		'role__not_in' => array(),
+
+		'meta_key'     => '',
+
+		'meta_value'   => '',
+
+		'meta_compare' => '',
+
+		'meta_query'   => array(),
+
+		'date_query'   => array(),        
+
+		'include'      => array(),
+
+		'exclude'      => array(),
+
+		'orderby'      => 'login',
+
+		'order'        => 'ASC',
+
+		'offset'       => '',
+
+		'search'       => '',
+
+		'number'       => '',
+
+		'count_total'  => false,
+
+		'fields'       => 'all',
+
+		'who'          => '',
+
+	 ); 
+
+	
+
+	$users = get_users( $args );
+
+	
+
+	//pree($users);
+
+
+
+?>        
+
+        <div class="form-group staff-members">
+
+        <h3><?php _e('Staff Members'); ?>:</h3>
+
+        <?php
+
+		if(!empty($users)):
+
+		?>
+
+        <form action="" method="post">
+
+        <?php wp_nonce_field( 'wp_inbox_dept_action', 'wp_inbox_dept_field' ); ?>
+
+        <input type="hidden" name="wp_inbox_dept_staff" value="" />
+
+            <ul>
+
+        <?php
+
+		foreach($users as $user):
+
+		?>            
+
+                <li class="checkbox">
+
+               
+
+					<input id="u-<?php echo $user->ID; ?>" type="checkbox" name="wp_inbox_dept[<?php echo $user->ID; ?>]" value="1" /> <label for="u-<?php echo $user->ID; ?>"><?php echo $user->user_login; ?></label>
+
+               
+
+                </li>
+
+        <?php
+
+		endforeach;
+
+		?>                
+
+            </ul>
+
+		<input type="submit" value="<?php _e('Save Changes'); ?>" class="btn btn-primary" />
+
+		</form>            
+
+        <?php
+
+		endif;
+
+		?>
+
+        </div>
+
+	</div>    
+
+    
+
+    <div class="col-sm-9 ">
+
+ <?php
+
+	$res = get_inbox_departments();//get_option("wp_inbox_departments", array());
+
+	
+
+	
+
+	if(!empty($res)){
+
+?>
+
+<table border="0" class="wp_inbox_dept_items">
+
+<thead>
+
+<th><?php _e('Title'); ?></th>
+
+<th><?php _e('Description'); ?></th>
+
+<th><?php _e('Staff'); ?></th>
+
+<th style="width:200px"><?php _e('Actions'); ?></th>
+
+</thead>
+
+<?php		
+
+		ksort($res);
+
+		
+
+		foreach($res as $k=>$r){
+
+			list($id, $title, $desc) = $r;
+
+			$staff = get_option('wp_inbox_department_'.$id.'_staff', array());
+
+			
+
+?>
+
+<tr>
+
+<td><?php echo ucwords($title); ?></td>
+
+<td><?php echo $desc; ?></td>
+
+<td><?php echo count($staff); ?></td>
+
+<td><a class="wp_inbox_department_staff btn btn-info btn-xs" data-key="<?php echo wp_inbox_encode($id); ?>"><?php _e('Staff'); ?></a>  <a class="wp_inbox_department_edit btn btn-warning btn-xs" data-key="<?php echo wp_inbox_encode($id); ?>"><?php _e('Edit'); ?></a>  <a class="wp_inbox_department_delete btn btn-danger btn-xs" data-key="<?php echo wp_inbox_encode($id); ?>"><?php _e('Delete'); ?></a></td>
+
+</tr>		
+
+<?php		
+
+		}
+
+?>
+
+</table>
+
+<?php		
+
+	}
+
+?>   
+
+    </div>
+
+</div>    
+
+</div>    
+
+
+
+
+
+</form>
+
+
+
+
+<form class="nav-tab-content hides" action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post">
+
+<?php wp_nonce_field( 'wp_inbox_gplus_action', 'wp_inbox_gplus_field' ); ?>
+
+
+
+
+
+
+
+
+
+
+
+<br />
+
+<div class="wp_inbox_notes">
+
+<?php _e('Please enter your API key to make Google Maps work on relevant pages.'); ?><br />
+<br />
+
+<small>
+<?php _e('Web Services'); ?> > <?php _e('Directions API'); ?> > <a href="https://developers.google.com/maps/documentation/directions/get-api-key" target="_blank"><?php _e('Get API Key'); ?></a></small>
+</div><br />
+
+
+<input type="text" name="wp_inbox_gplus_api" value="<?php echo get_option('wp_inbox_gplus_api', 'YOUR_API_KEY'); ?>" style="width:50%"  /><br />
+<br />
+
+
+<input type="submit" value="<?php _e('Save Changes'); ?>" class="btn btn-primary" />
+
+</form>
+
+
+
+
+
+
+
+
+
+</div>
+
+
+
+<script type="text/javascript" language="javascript">
+
+jQuery(document).ready(function($) {
+
+	
+
+	
+
+	
+
+});	
+
+</script>
+
+
+
+<style type="text/css">
+
+<?php echo implode('', $css_arr); ?>
+
+	#wpfooter{
+
+		display:none;
+
+	}
+
+<?php if(!$wp_inbox_pro): ?>
+
+
+
+	#adminmenu li.current a.current {
+
+		font-size: 12px !important;
+
+		font-weight: bold !important;
+
+		padding: 6px 0px 6px 12px !important;
+
+	}
+
+	#adminmenu li.current a.current,
+
+	#adminmenu li.current a.current span:hover{
+
+		color:#9B5C8F;
+
+	}
+
+	#adminmenu li.current a.current:hover,
+
+	#adminmenu li.current a.current span{
+
+		color:#fff;
+
+	}	
+
+<?php endif; ?>
+
+	.woocommerce-message,
+
+	.update-nag{
+
+		display:none;
+
+	}
+
+</style>
+
