@@ -104,3 +104,6 @@
 .help-dept-selection ul li{
 	list-style:none;
 }
+.form-horizontal.form-horizontal .form-group{
+	margin:0;
+}

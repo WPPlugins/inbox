@@ -8,7 +8,7 @@
 
 
 
-	global $wpdb, $wp_inbox_data, $wp_inbox_pro, $wp_inbox_pages;
+	global $wpdb, $wp_inbox_data, $wp_inbox_pro, $wp_inbox_pages, $wp_inbox_required_plugins, $wp_inbox_all_plugins, $wp_inbox_plugins_activated;
 
 	
 
@@ -51,6 +51,8 @@
             <a class="nav-tab"><?php _e("Support Departments","wp-inbox"); ?></a>
             
             <a class="nav-tab"><?php _e("Google+ API"); ?></a>
+            
+            <a class="nav-tab"><?php _e("Install Plugins"); ?></a>
 
         </div>      
 
@@ -701,7 +703,88 @@
 
 
 
+<form class="nav-tab-content hides" action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post">
 
+
+<?php
+
+if(!empty($wp_inbox_required_plugins)){
+
+?>
+
+<h3><?php _e('Following plugins are (maybe) required to be installed and activated.'); ?></h3>
+
+<ul>	
+
+<?php
+
+	foreach($wp_inbox_required_plugins as $plugin=>$path){
+
+		
+
+		$install_link = 'plugin-install.php?tab=search&type=term&s=';
+
+		$activate_link = 'plugins.php?plugin_status=inactive&s=';
+
+		
+
+		if(array_key_exists($path, $wp_inbox_all_plugins)){
+
+			
+
+			
+
+			
+
+			if(in_array($path, $wp_inbox_plugins_activated)){
+
+				$title = '';
+
+				$link = '';	
+
+			}else{
+
+				$title = __('Click here to activate');
+
+				$link = $activate_link.$plugin;
+
+			}
+
+			
+
+			
+
+		}else{
+
+			$title = __('Click here to install');
+
+			$link = $install_link.$plugin;
+
+			
+
+		}
+
+		
+
+?>
+
+<li><?php echo $plugin; ?> <?php if($title!=''){ ?><a href="<?php echo $link; ?>" target="_blank" title="<?php $title; ?>"><?php echo $title; ?></a><?php }else{ echo ' / '.__('Installed').' & '.__('Activated'); } ?></li>	
+
+<?php		
+
+	}
+
+?>	
+
+</ul>
+
+<?php    
+
+}
+
+?>
+
+</form>
 
 
 

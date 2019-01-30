@@ -663,7 +663,7 @@
 
 			global $wp_inbox_currency, $wp_inbox;
 
-			$wp_inbox_currency = get_woocommerce_currency_symbol();
+			$wp_inbox_currency = (function_exists('get_woocommerce_currency_symbol')?get_woocommerce_currency_symbol():'');
 
 
 
@@ -899,7 +899,7 @@
 
 		
 
-		global $wp_inbox_pages;
+		global $wp_inbox_pages, $wp_inbox_currency;
 
 		
 
@@ -941,7 +941,7 @@
 
 
 
-		wp_localize_script( 'front-scripts', 'wp_inbox', array( 'home_url' => home_url(), 'ajaxurl' => admin_url( 'admin-ajax.php' ), 'currency'=>get_woocommerce_currency_symbol(), 'unread'=>wp_inbox_unread_threads() ) );
+		wp_localize_script( 'front-scripts', 'wp_inbox', array( 'home_url' => home_url(), 'ajaxurl' => admin_url( 'admin-ajax.php' ), 'currency'=>$wp_inbox_currency, 'unread'=>wp_inbox_unread_threads() ) );
 
 					
 
