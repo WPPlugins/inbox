@@ -200,7 +200,7 @@
 
 		
 
-		$ret = __('Terms of Service reminder: Providing email, Skype, or phone number is only allowed if it is needed as part of the service. Otherwise, all communication must go through ').get_bloginfo('name').'.';
+		$ret = __('Terms of Service reminder: Providing email, Skype, or phone number is only allowed if it is needed as part of the service. Otherwise, all communication must go through ', 'inbox').get_bloginfo('name').'.';
 
 		
 
@@ -226,7 +226,7 @@
 
 
 
-		add_submenu_page(null, $title.' '.__('Threads'), $title.' '.__('Threads'), 'manage_options', 'wp-inbox-threads', 'wp_inbox_view_threads');
+		add_submenu_page(null, $title.' '.__('Threads', 'inbox'), $title.' '.__('Threads', 'inbox'), 'manage_options', 'wp-inbox-threads', 'wp_inbox_view_threads');
 
 
 
@@ -258,7 +258,7 @@
 
 
 
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'wp-inbox' ) );
+			wp_die( __( 'You do not have sufficient permissions to access this page.', 'inbox' ) );
 
 
 
@@ -472,7 +472,7 @@
 
 
 
-			wp_die( __( 'You do not have sufficient permissions to access this page.', 'wp-inbox' ) );
+			wp_die( __( 'You do not have sufficient permissions to access this page.', 'inbox' ) );
 
 
 
@@ -522,7 +522,7 @@
 
 
 
-		$settings_link = '<a href="admin.php?page=wp_inbox">'.__('Settings', 'wp-inbox').'</a>';
+		$settings_link = '<a href="admin.php?page=wp_inbox">'.__('Settings', 'inbox').'</a>';
 
 
 
@@ -536,7 +536,7 @@
 
 			 
 			if($wp_inbox_premium_link){
-				$wp_inbox_premium_link = '<a href="'.$wp_inbox_premium_link.'" title="Go Premium" target=_blank>'.__('Go Premium').'</a>'; 
+				$wp_inbox_premium_link = '<a href="'.$wp_inbox_premium_link.'" title="Go Premium" target=_blank>'.__('Go Premium', 'inbox').'</a>'; 
 			}else{
 				array_unshift($links, $settings_link); 
 			}
@@ -681,7 +681,7 @@
 
 			
 
-			   _e( 'Sorry, your nonce did not verify.');
+			   _e( 'Sorry, your nonce did not verify.', 'inbox');
 
 			   exit;
 
@@ -727,7 +727,7 @@
 
 			
 
-			   _e( 'Sorry, your nonce did not verify.');
+			   _e( 'Sorry, your nonce did not verify.', 'inbox');
 
 			   exit;
 
@@ -802,7 +802,7 @@
 
 			
 
-			   _e( 'Sorry, your nonce did not verify.');
+			   _e( 'Sorry, your nonce did not verify.', 'inbox');
 
 			   exit;
 
@@ -1434,7 +1434,7 @@
 
 	?>		
 
-	<a class="btn btn-info" href="<?php echo get_permalink($wp_inbox_pages['Inbox']); ?>"><?php _e('Back'); ?></a>
+	<a class="btn btn-info" href="<?php echo get_permalink($wp_inbox_pages['Inbox']); ?>"><?php _e('Back', 'inbox'); ?></a>
 
 <?php
 
@@ -1450,7 +1450,7 @@
 
 				}else{
 
-					_e('Sorry, you are not allowed to access this thread.');
+					_e('Sorry, you are not allowed to access this thread.', 'inbox');
 
 				}
 
@@ -1576,7 +1576,7 @@
 
 	?>		
 
-	<a class="btn btn-info" href="<?php echo get_permalink($wp_inbox_pages['Inbox']); ?>"><?php _e('Back'); ?></a>
+	<a class="btn btn-info" href="<?php echo get_permalink($wp_inbox_pages['Inbox']); ?>"><?php _e('Back', 'inbox'); ?></a>
 
 <?php
 
@@ -1640,7 +1640,7 @@
 
 		}else{
 
-			_e('Sorry, you are not allowed to access this thread.');
+			_e('Sorry, you are not allowed to access this thread.', 'inbox');
 
 		}
 		
@@ -1848,7 +1848,7 @@
 
 <?php if(!$inbox): ?>
 
-<a class="wp_inbox_message_box_toggle"><?php echo __('Contact').' '.$author->display_name; ?></a>
+<a class="wp_inbox_message_box_toggle"><?php echo __('Contact', 'inbox').' '.$author->display_name; ?></a>
 
 <div class="wp_inbox_message_box">
 
@@ -1874,9 +1874,9 @@
 
 <?php endif; ?>
 
-<textarea id="wp_inbox_message" name="wp_inbox_message" placeholder="<?php _e('Type message here to send'); echo ' '.$author->display_name; ?>..."></textarea>
+<textarea id="wp_inbox_message" name="wp_inbox_message" placeholder="<?php _e('Type message here to send', 'inbox'); echo ' '.$author->display_name; ?>..."></textarea>
 
-<input class="button wp_inbox_message_send lin" type="button" value="<?php _e('Send Message'); ?>" /><input class="button wp_inbox_message_cancel" type="button" value="<?php _e('Cancel'); ?>" /><br />
+<input class="button wp_inbox_message_send lin" type="button" value="<?php _e('Send Message', 'inbox'); ?>" /><input class="button wp_inbox_message_cancel" type="button" value="<?php _e('Cancel', 'inbox'); ?>" /><br />
 
 <input type="hidden" id="wp_nonce" value="<?php echo wp_inbox_encode($receiver_id); ?>" />
 
@@ -1903,7 +1903,7 @@
 	function wp_inbox_message_box($receiver_id, $inbox=false, $customization=array()){
 
 
-	$customization['button_text'] = ($customization['button_text']?$customization['button_text']:__('Send Message'));
+	$customization['button_text'] = ($customization['button_text']?$customization['button_text']:__('Send Message', 'inbox'));
 	$customization['default_text'] = ($customization['default_text']?$customization['default_text']:'');
 	$customization['caption_text'] = ($customization['caption_text']?$customization['caption_text']:'');
 		
@@ -1914,17 +1914,17 @@
 
 <?php if(!$inbox): ?>
 
-<a class="wp_inbox_message_box_toggle"><?php _e('Contact Seller'); ?></a>
+<a class="wp_inbox_message_box_toggle"><?php _e('Contact Seller', 'inbox'); ?></a>
 
 <div class="wp_inbox_message_box">
 
 <?php endif; ?>
 <strong><?php echo $customization['caption_text']; ?></strong>
-<textarea id="wp_inbox_message" name="wp_inbox_message" placeholder="<?php _e('Type message here to send'); ?>..."><?php echo $customization['default_text']; ?></textarea>
+<textarea id="wp_inbox_message" name="wp_inbox_message" placeholder="<?php _e('Type message here to send', 'inbox'); ?>..."><?php echo $customization['default_text']; ?></textarea>
 
 <?php if(is_user_logged_in()): ?>
 
-<input class="button wp_inbox_message_send lin" type="button" value="<?php echo $customization['button_text']; ?>" /><input class="button wp_inbox_message_cancel" type="button" value="<?php _e('Cancel'); ?>" /><br />
+<input class="button wp_inbox_message_send lin" type="button" value="<?php echo $customization['button_text']; ?>" /><input class="button wp_inbox_message_cancel" type="button" value="<?php _e('Cancel', 'inbox'); ?>" /><br />
 
 <?php 
 
@@ -1932,7 +1932,7 @@ else:
 
 ?>
 
-<input class="button wp_inbox_message_send lout" type="button" value="<?php _e('Login to Send Message'); ?>" /><br />
+<input class="button wp_inbox_message_send lout" type="button" value="<?php _e('Login to Send Message', 'inbox'); ?>" /><br />
 
 <?php endif; ?>
 
@@ -1966,9 +1966,9 @@ else:
 
 ?>
 
-<textarea id="wp_inbox_message" name="wp_inbox_message" placeholder="<?php _e('Type message here to send'); ?>..."></textarea>
+<textarea id="wp_inbox_message" name="wp_inbox_message" placeholder="<?php _e('Type message here to send', 'inbox'); ?>..."></textarea>
 
-<input id="wp_help_message_send" class="button wp_help_message_send" type="button" value="<?php _e('Send Message'); ?>" /><br />
+<input id="wp_help_message_send" class="button wp_help_message_send" type="button" value="<?php _e('Send Message', 'inbox'); ?>" /><br />
 
 <input type="hidden" id="wp_nonce" value="<?php echo wp_inbox_encode($receiver_id); ?>" />
 
@@ -2160,7 +2160,7 @@ else:
 
 		// Save logic goes here. Don't forget to include nonce checks!
 
-		$ret = __('Please wait, there is some problem in the system.');
+		$ret = __('Please wait, there is some problem in the system.', 'inbox');
 
 		$obj_id = wp_inbox_decode($_POST['obj_id']);
 		
@@ -2177,7 +2177,7 @@ else:
 
 		if($updated){
 
-			$ret = __('Your message has been sent successfully.');
+			$ret = __('Your message has been sent successfully.', 'inbox');
 
 		}
 
@@ -2203,7 +2203,7 @@ else:
 
 		// Save logic goes here. Don't forget to include nonce checks!
 
-		$ret = __('Please wait, there is some problem in the system.');
+		$ret = __('Please wait, there is some problem in the system.', 'inbox');
 
 		$obj_id = wp_inbox_decode($_POST['obj_id']);
 
@@ -2221,7 +2221,7 @@ else:
 
 		if($updated){
 
-			$ret = __('Your message has been sent successfully.');
+			$ret = __('Your message has been sent successfully.', 'inbox');
 			
 		
 
@@ -2249,7 +2249,7 @@ else:
 
 
 
-		$ret = array('desc'=>__('Please login, only registered users allowed to contact.'), 'msg'=>false);
+		$ret = array('desc'=>__('Please login, only registered users allowed to contact.', 'inbox'), 'msg'=>false);
 
 		
 
@@ -2275,7 +2275,7 @@ else:
 
 			if($updated){
 
-				$ret['desc'] = __('Your message has been sent successfully.');
+				$ret['desc'] = __('Your message has been sent successfully.', 'inbox');
 
 				$ret['msg'] = true;
 
@@ -2519,7 +2519,7 @@ else:
 
 		// Save logic goes here. Don't forget to include nonce checks!
 
-		$ret = __('Please wait, there is some problem in the system.');
+		$ret = __('Please wait, there is some problem in the system.', 'inbox');
 
 		$wp_inbox_dept_id = is_numeric(wp_inbox_decode($_POST['wp_inbox_dept_id']))?wp_inbox_decode($_POST['wp_inbox_dept_id']):0;
 
@@ -2577,7 +2577,7 @@ else:
 
 		
 
-		$ret = __('Your request has been completed successfully.');
+		$ret = __('Your request has been completed successfully.', 'inbox');
 
 		
 
@@ -2645,7 +2645,7 @@ else:
 
 <div class="wp_inbox_message_boxes">
 
-<h3><?php echo (count($vendors)>1?_e('Need to contact sellers?'):_e('Need to contact seller?')); ?></h3>
+<h3><?php echo (count($vendors)>1?_e('Need to contact sellers?', 'inbox'):_e('Need to contact seller?', 'inbox')); ?></h3>
 
 <?php			
 

@@ -1,8 +1,8 @@
-<?php defined( 'ABSPATH' ) or die( __('No script kiddies please!', 'wp-inbox') );
+<?php defined( 'ABSPATH' ) or die( __('No script kiddies please!', 'inbox') );
 
 	if ( !current_user_can( 'install_plugins' ) ) {
 
-		wp_die( __( 'You do not have sufficient permissions to access this page.', 'wp-inbox' ) );
+		wp_die( __( 'You do not have sufficient permissions to access this page.', 'inbox' ) );
 
 	}
 
@@ -34,7 +34,7 @@
 
 
 
-        <div class="icon32" id="icon-options-general"><br></div><h2><?php echo $wp_inbox_data['Name']; ?> <?php echo '('.$wp_inbox_data['Version'].($wp_inbox_pro?') Pro':')'); ?> - <?php _e("Settings","wp-inbox"); ?></h2> 
+        <div class="icon32" id="icon-options-general"><br></div><h2><?php echo $wp_inbox_data['Name']; ?> <?php echo '('.$wp_inbox_data['Version'].($wp_inbox_pro?') Pro':')'); ?> - <?php _e("Settings", 'inbox'); ?></h2> 
 
     
 
@@ -44,15 +44,15 @@
 
         <div class="nav-tab-wrapper">
 
-            <a class="nav-tab nav-tab-active"><?php _e("Pages & Shortcodes","wp-inbox"); ?></a>
+            <a class="nav-tab nav-tab-active"><?php _e("Pages & Shortcodes", 'inbox'); ?></a>
 
-            <a class="nav-tab"><?php _e("Communication","wp-inbox"); ?></a>
+            <a class="nav-tab"><?php _e("Communication", 'inbox'); ?></a>
 
-            <a class="nav-tab"><?php _e("Support Departments","wp-inbox"); ?></a>
+            <a class="nav-tab"><?php _e("Support Departments", 'inbox'); ?></a>
             
-            <a class="nav-tab"><?php _e("Google+ API"); ?></a>
+            <a class="nav-tab"><?php _e("Google+ API", 'inbox'); ?></a>
             
-            <a class="nav-tab"><?php _e("Install Plugins"); ?></a>
+            <a class="nav-tab"><?php _e("Install Plugins", 'inbox'); ?></a>
 
         </div>      
 
@@ -86,7 +86,7 @@
 
 <div class="wp_inbox_notes">
 
-<?php _e('Following pages are automatically created and ready to use. You can insert them in relevant menus.'); ?>
+<?php _e('Following pages are automatically created and ready to use. You can insert them in relevant menus.', 'inbox'); ?>
 
 </div>
 
@@ -100,13 +100,13 @@
 
 <thead>
 
-<th><?php _e('ID'); ?></th>
+<th><?php _e('ID', 'inbox'); ?></th>
 
-<th><?php _e('Title'); ?></th>
+<th><?php _e('Title', 'inbox'); ?></th>
 
-<th><?php _e('Shortcode'); ?></th>
+<th><?php _e('Shortcode', 'inbox'); ?></th>
 
-<th><?php _e('Actions'); ?></th>
+<th><?php _e('Actions', 'inbox'); ?></th>
 
 </thead>
 
@@ -120,7 +120,7 @@
 
 <td><?php echo $page->post_content; ?></td>
 
-<td><a href="<?php echo get_edit_post_link($page->ID); ?>" class=" btn btn-warning btn-xs" target="_blank"><?php _e('Edit'); ?></a>  <a href="<?php echo get_permalink($page->ID); ?>" class=" btn btn-info btn-xs" target="_blank"><?php _e('View'); ?></a></td>
+<td><a href="<?php echo get_edit_post_link($page->ID); ?>" class=" btn btn-warning btn-xs" target="_blank"><?php _e('Edit', 'inbox'); ?></a>  <a href="<?php echo get_permalink($page->ID); ?>" class=" btn btn-info btn-xs" target="_blank"><?php _e('View', 'inbox'); ?></a></td>
 
 </tr>
 
@@ -154,9 +154,9 @@
 
 
 
-<textarea name="wp_inbox_messages" placeholder="<?php _e('Write here the words to disallow in communication threads'); ?>. <?php _e('Examples'); ?>: skype,phone,email,paypal,payoneer,2checkout"><?php echo get_option('wp_inbox_messages'); ?></textarea><br />
+<textarea name="wp_inbox_messages" placeholder="<?php _e('Write here the words to disallow in communication threads', 'inbox'); ?>. <?php _e('Examples', 'inbox'); ?>: skype,phone,email,paypal,payoneer,2checkout"><?php echo get_option('wp_inbox_messages'); ?></textarea><br />
 
-<small><?php _e('Enter the words to disallow in communication threads'); ?></small>
+<small><?php _e('Enter the words to disallow in communication threads', 'inbox'); ?></small>
 
 <br />
 
@@ -164,7 +164,7 @@
 
 
 
-<input type="submit" class="btn btn-primary" value="<?php _e('Update'); ?>" />
+<input type="submit" class="btn btn-primary" value="<?php _e('Update', 'inbox'); ?>" />
 
 <br />
 
@@ -187,7 +187,7 @@
 ?>
 <div class="wp_inbox_notes">
 
-<?php _e('Communication threads from all users.'); ?>
+<?php _e('Communication threads from all users.', 'inbox'); ?>
 
 </div>
 
@@ -195,13 +195,13 @@
 
 <thead>
 
-<th><?php _e('Participants'); ?></th>
+<th><?php _e('Participants', 'inbox'); ?></th>
 
-<th><?php _e('Last Message'); ?></th>
+<th><?php _e('Last Message', 'inbox'); ?></th>
 
-<th><?php _e('Date'); ?></th>
+<th><?php _e('Date', 'inbox'); ?></th>
 
-<th><?php _e('Actions'); ?></th>
+<th><?php _e('Actions', 'inbox'); ?></th>
 
 </thead>
 
@@ -261,7 +261,7 @@
 
 <td><?php echo wp_inbox_date($time); ?></td>
 
-<td><a href="options-general.php?page=wp-inbox-threads&id=<?php echo $r->umeta_id; ?>" target="_blank" class=" btn btn-info btn-xs"><?php _e('View'); ?></a></td>
+<td><a href="options-general.php?page=wp-inbox-threads&id=<?php echo $r->umeta_id; ?>" target="_blank" class=" btn btn-info btn-xs"><?php _e('View', 'inbox'); ?></a></td>
 
 </tr>		
 
@@ -304,20 +304,20 @@
 ?>
 <div class="wp_inbox_notes">
 
-<?php _e('Communication threads from all departments.'); ?>
+<?php _e('Communication threads from all departments.', 'inbox'); ?>
 
 </div>
 <table border="0">
 
 <thead>
 
-<th><?php _e('Participants'); ?></th>
+<th><?php _e('Participants', 'inbox'); ?></th>
 
-<th><?php _e('Last Message'); ?></th>
+<th><?php _e('Last Message', 'inbox'); ?></th>
 
-<th><?php _e('Date'); ?></th>
+<th><?php _e('Date', 'inbox'); ?></th>
 
-<th><?php _e('Actions'); ?></th>
+<th><?php _e('Actions', 'inbox'); ?></th>
 
 </thead>
 
@@ -393,7 +393,7 @@
 
 <td><?php echo wp_inbox_date($time); ?></td>
 
-<td><a href="options-general.php?page=wp-inbox-threads&h=<?php echo $r->umeta_id; ?>" target="_blank" class=" btn btn-info btn-xs"><?php _e('View'); ?></a></td>
+<td><a href="options-general.php?page=wp-inbox-threads&h=<?php echo $r->umeta_id; ?>" target="_blank" class=" btn btn-info btn-xs"><?php _e('View', 'inbox'); ?></a></td>
 
 </tr>		
 
@@ -423,7 +423,7 @@
 
 <div class="wp_inbox_notes">
 
-<?php _e('You may define different departments and assign your staff accordingly.'); ?>
+<?php _e('You may define different departments and assign your staff accordingly.', 'inbox'); ?>
 
 </div>
 
@@ -443,7 +443,7 @@
 
         <div class="form-group">
 
-            <label for="title"><?php _e('Title'); ?>:</label>
+            <label for="title"><?php _e('Title', 'inbox'); ?>:</label>
 
             <input type="text" class="form-control" id="wp_inbox_dept_title">
 
@@ -451,19 +451,19 @@
 
         <div class="form-group">
 
-            <label for="description"><?php _e('Description'); ?>:</label>
+            <label for="description"><?php _e('Description', 'inbox'); ?>:</label>
 
             <textarea class="form-control" id="wp_inbox_dept_desc"></textarea>
 
         </div>  
 
-		<button id="wp_inbox_add_dept" type="button" class="btn btn-primary"><?php _e('Add'); ?></button> <span class="add_edit">or <a class="wp_inbox_add_dept btn btn-link"><?php _e('Add'); ?></a></span>
+		<button id="wp_inbox_add_dept" type="button" class="btn btn-primary"><?php _e('Add', 'inbox'); ?></button> <span class="add_edit"><?php _e('or', 'inbox'); ?> <a class="wp_inbox_add_dept btn btn-link"><?php _e('Add', 'inbox'); ?></a></span>
 
 		<input type="hidden" id="wp_inbox_dept_id" value="<?php echo wp_inbox_encode(0); ?>"  />
 
    </div> 
 
-   <button type="button" class="wp_inbox_add_dept btn btn-default"><?php _e('Add Department'); ?></button>
+   <button type="button" class="wp_inbox_add_dept btn btn-default"><?php _e('Add Department', 'inbox'); ?></button>
 
 <?php
 
@@ -525,7 +525,7 @@
 
         <div class="form-group staff-members">
 
-        <h3><?php _e('Staff Members'); ?>:</h3>
+        <h3><?php _e('Staff Members', 'inbox'); ?>:</h3>
 
         <?php
 
@@ -565,7 +565,7 @@
 
             </ul>
 
-		<input type="submit" value="<?php _e('Save Changes'); ?>" class="btn btn-primary" />
+		<input type="submit" value="<?php _e('Save Changes', 'inbox'); ?>" class="btn btn-primary" />
 
 		</form>            
 
@@ -599,13 +599,13 @@
 
 <thead>
 
-<th><?php _e('Title'); ?></th>
+<th><?php _e('Title', 'inbox'); ?></th>
 
-<th><?php _e('Description'); ?></th>
+<th><?php _e('Description', 'inbox'); ?></th>
 
-<th><?php _e('Staff'); ?></th>
+<th><?php _e('Staff', 'inbox'); ?></th>
 
-<th style="width:200px"><?php _e('Actions'); ?></th>
+<th style="width:200px"><?php _e('Actions', 'inbox'); ?></th>
 
 </thead>
 
@@ -633,7 +633,7 @@
 
 <td><?php echo count($staff); ?></td>
 
-<td><a class="wp_inbox_department_staff btn btn-info btn-xs" data-key="<?php echo wp_inbox_encode($id); ?>"><?php _e('Staff'); ?></a>  <a class="wp_inbox_department_edit btn btn-warning btn-xs" data-key="<?php echo wp_inbox_encode($id); ?>"><?php _e('Edit'); ?></a>  <a class="wp_inbox_department_delete btn btn-danger btn-xs" data-key="<?php echo wp_inbox_encode($id); ?>"><?php _e('Delete'); ?></a></td>
+<td><a class="wp_inbox_department_staff btn btn-info btn-xs" data-key="<?php echo wp_inbox_encode($id); ?>"><?php _e('Staff', 'inbox'); ?></a>  <a class="wp_inbox_department_edit btn btn-warning btn-xs" data-key="<?php echo wp_inbox_encode($id); ?>"><?php _e('Edit', 'inbox'); ?></a>  <a class="wp_inbox_department_delete btn btn-danger btn-xs" data-key="<?php echo wp_inbox_encode($id); ?>"><?php _e('Delete', 'inbox'); ?></a></td>
 
 </tr>		
 
@@ -684,11 +684,11 @@
 
 <div class="wp_inbox_notes">
 
-<?php _e('Please enter your API key to make Google Maps work on relevant pages.'); ?><br />
+<?php _e('Please enter your API key to make Google Maps work on relevant pages.', 'inbox'); ?><br />
 <br />
 
 <small>
-<?php _e('Web Services'); ?> > <?php _e('Directions API'); ?> > <a href="https://developers.google.com/maps/documentation/directions/get-api-key" target="_blank"><?php _e('Get API Key'); ?></a></small>
+<?php _e('Web Services', 'inbox'); ?> > <?php _e('Directions API', 'inbox'); ?> > <a href="https://developers.google.com/maps/documentation/directions/get-api-key" target="_blank"><?php _e('Get API Key', 'inbox'); ?></a></small>
 </div><br />
 
 
@@ -696,7 +696,7 @@
 <br />
 
 
-<input type="submit" value="<?php _e('Save Changes'); ?>" class="btn btn-primary" />
+<input type="submit" value="<?php _e('Save Changes', 'inbox'); ?>" class="btn btn-primary" />
 
 </form>
 
@@ -712,7 +712,7 @@ if(!empty($wp_inbox_required_plugins)){
 
 ?>
 
-<h3><?php _e('Following plugins are (maybe) required to be installed and activated.'); ?></h3>
+<h3><?php _e('Following plugins are (maybe) required to be installed and activated.', 'inbox'); ?></h3>
 
 <ul>	
 
@@ -744,7 +744,7 @@ if(!empty($wp_inbox_required_plugins)){
 
 			}else{
 
-				$title = __('Click here to activate');
+				$title = __('Click here to activate', 'inbox');
 
 				$link = $activate_link.$plugin;
 
@@ -756,7 +756,7 @@ if(!empty($wp_inbox_required_plugins)){
 
 		}else{
 
-			$title = __('Click here to install');
+			$title = __('Click here to install', 'inbox');
 
 			$link = $install_link.$plugin;
 
@@ -768,7 +768,7 @@ if(!empty($wp_inbox_required_plugins)){
 
 ?>
 
-<li><?php echo $plugin; ?> <?php if($title!=''){ ?><a href="<?php echo $link; ?>" target="_blank" title="<?php $title; ?>"><?php echo $title; ?></a><?php }else{ echo ' / '.__('Installed').' & '.__('Activated'); } ?></li>	
+<li><?php echo $plugin; ?> <?php if($title!=''){ ?><a href="<?php echo $link; ?>" target="_blank" title="<?php $title; ?>"><?php echo $title; ?></a><?php }else{ echo ' / '.__('Installed', 'inbox').' & '.__('Activated', 'inbox'); } ?></li>	
 
 <?php		
 

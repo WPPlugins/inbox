@@ -183,7 +183,7 @@
 		jQuery(document).ready(function($){
 			$('.search.search-results .shop-container').prepend('<div id="gmap" class="wp_inbox_gmap"></div>');//, .logged-in.single-product.renting .shop-container
 			var gcontrols = '<input name="rm" type="button" value="-" /><input name="rp" type="button" value="+" />';
-			var gfields = '<input type="text" id="filter_by_address" name="filter_by_address" value="<?php echo isset($_GET['a'])?$_GET['a']:''; ?>" placeholder="<?php echo __('Type any location here to filter the results'); ?>" /><input type="button" value="<?php echo __('Filter'); ?>" class="filter_btn button primary" />';
+			var gfields = '<input type="text" id="filter_by_address" name="filter_by_address" value="<?php echo isset($_GET['a'])?$_GET['a']:''; ?>" placeholder="<?php echo __('Type any location here to filter the results', 'inbox'); ?>" /><input type="button" value="<?php echo __('Filter', 'inbox'); ?>" class="filter_btn button primary" />';
 			$('<div class="gmap_controls">'+gcontrols+gfields+'</div>').insertAfter('.wp_inbox_gmap');
 		});	
 	

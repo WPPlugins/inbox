@@ -10,7 +10,7 @@
 
 		<section class="content col">
 
-			<h1><?php _e('Conversations'); ?></h1>
+			<h1><?php _e('Conversations', 'inbox'); ?></h1>
 
 			<div class="col-md-12">
 
@@ -20,11 +20,11 @@
                     
                     <div class="pull-left wp_inbox_email_notifications">
 
-	<strong><?php _e('Email Notifications'); ?></strong>
+	<strong><?php _e('Email Notifications', 'inbox'); ?></strong>
     <div class="onoffswitch">
       <div class="btn-group btn-toggle"> 
-        <button data-switch="on" class="btn btn-xs <?php echo ($mail_notification?'active btn-info':'btn-default'); ?>"><?php _e('ON'); ?></button>
-        <button data-switch="off" class="btn btn-xs <?php echo (!$mail_notification?'active btn-info':'btn-default'); ?>"><?php _e('OFF'); ?></button>
+        <button data-switch="on" class="btn btn-xs <?php echo ($mail_notification?'active btn-info':'btn-default'); ?>"><?php _e('ON', 'inbox'); ?></button>
+        <button data-switch="off" class="btn btn-xs <?php echo (!$mail_notification?'active btn-info':'btn-default'); ?>"><?php _e('OFF', 'inbox'); ?></button>
       </div>
     </div>
     
@@ -36,11 +36,11 @@
 
 							<div class="btn-group">
 
-								<button type="button" class="btn btn-success btn-filter btn-xs" data-target="messages"><?php _e('Messages'); ?></button>
+								<button type="button" class="btn btn-success btn-filter btn-xs" data-target="messages"><?php _e('Messages', 'inbox'); ?></button>
 
-								<button type="button" class="btn btn-warning btn-filter btn-xs" data-target="support"><?php _e('Support'); ?></button>
+								<button type="button" class="btn btn-warning btn-filter btn-xs" data-target="support"><?php _e('Support', 'inbox'); ?></button>
 
-								<button type="button" class="btn btn-default btn-filter btn-xs" data-target="all"><?php _e('All'); ?></button>
+								<button type="button" class="btn btn-default btn-filter btn-xs" data-target="all"><?php _e('All', 'inbox'); ?></button>
 
 							</div>
 
@@ -192,7 +192,7 @@
 
 ?>
 
-				<tr><td colspan="3"><?php _e('There are no messages in your inbox.'); ?></td></tr>
+				<tr><td colspan="3"><?php _e('There are no messages in your inbox.', 'inbox'); ?></td></tr>
 
 <?php					
 
