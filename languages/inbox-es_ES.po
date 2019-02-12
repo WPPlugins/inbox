@@ -1,0 +1,363 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"POT-Creation-Date: 2019-02-12 08:51+0500\n"
+"PO-Revision-Date: 2019-02-12 09:35+0500\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 2.2.1\n"
+"X-Poedit-Basepath: ..\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Poedit-KeywordsList: __;_e\n"
+"X-Poedit-SearchPath-0: .\n"
+
+#: inc/functions.php:203
+msgid ""
+"Terms of Service reminder: Providing email, Skype, or phone number is only "
+"allowed if it is needed as part of the service. Otherwise, all communication "
+"must go through "
+msgstr ""
+"Recordatorio de términos de servicio: solo se permite el correo electrónico, "
+"Skype o número de teléfono si es necesario como parte del servicio. De lo "
+"contrario, toda la comunicación debe pasar "
+
+#: inc/functions.php:229
+msgid "Threads"
+msgstr "Trapos"
+
+#: inc/functions.php:261 inc/functions.php:475 inc/inbox_settings.php:5
+msgid "You do not have sufficient permissions to access this page."
+msgstr "No tiene permisos suficientes para acceder a esta página."
+
+#: inc/functions.php:525 inc/inbox_settings.php:37
+msgid "Settings"
+msgstr "Ajustes"
+
+#: inc/functions.php:539
+msgid "Go Premium"
+msgstr "Hazte Premium"
+
+#: inc/functions.php:684 inc/functions.php:730 inc/functions.php:805
+msgid "Sorry, your nonce did not verify."
+msgstr "Lo siento, tu nonce no verificó."
+
+#: inc/functions.php:1437 inc/functions.php:1579
+msgid "Back"
+msgstr "Espalda"
+
+#: inc/functions.php:1453 inc/functions.php:1643
+msgid "Sorry, you are not allowed to access this thread."
+msgstr "Lo sentimos, no tienes permiso para acceder a este hilo."
+
+#: inc/functions.php:1851
+msgid "Contact"
+msgstr "Contacto"
+
+#: inc/functions.php:1877 inc/functions.php:1923 inc/functions.php:1969
+msgid "Type message here to send"
+msgstr "Escriba el mensaje aquí para enviar"
+
+#: inc/functions.php:1879 inc/functions.php:1906 inc/functions.php:1971
+msgid "Send Message"
+msgstr "Enviar mensaje"
+
+#: inc/functions.php:1879 inc/functions.php:1927
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: inc/functions.php:1917
+msgid "Contact Seller"
+msgstr "Contacte al vendedor"
+
+#: inc/functions.php:1935
+msgid "Login to Send Message"
+msgstr "Inicie sesión para enviar mensaje"
+
+#: inc/functions.php:2163 inc/functions.php:2206 inc/functions.php:2522
+msgid "Please wait, there is some problem in the system."
+msgstr "Por favor espere, hay algún problema en el sistema."
+
+#: inc/functions.php:2180 inc/functions.php:2224 inc/functions.php:2278
+msgid "Your message has been sent successfully."
+msgstr "Tu mensaje ha sido enviado exitosamente."
+
+#: inc/functions.php:2252
+msgid "Please login, only registered users allowed to contact."
+msgstr ""
+"Por favor, inicie sesión, solo los usuarios registrados pueden contactar."
+
+#: inc/functions.php:2580
+msgid "Your request has been completed successfully."
+msgstr "Su solicitud se ha completado con éxito."
+
+#: inc/functions.php:2648
+msgid "Need to contact sellers?"
+msgstr "¿Necesitas contactar a los vendedores?"
+
+#: inc/functions.php:2648
+msgid "Need to contact seller?"
+msgstr "¿Necesitas contactar al vendedor?"
+
+#: inc/inbox_settings.php:1
+msgid "No script kiddies please!"
+msgstr "No hay guiones para niños por favor!"
+
+#: inc/inbox_settings.php:47
+msgid "Pages & Shortcodes"
+msgstr "Páginas y códigos cortos"
+
+#: inc/inbox_settings.php:49
+msgid "Communication"
+msgstr "Comunicación"
+
+#: inc/inbox_settings.php:51
+msgid "Support Departments"
+msgstr "Departamentos de apoyo"
+
+#: inc/inbox_settings.php:53
+msgid "Google+ API"
+msgstr "API de Google+"
+
+#: inc/inbox_settings.php:55
+msgid "Install Plugins"
+msgstr "Instalar complementos"
+
+#: inc/inbox_settings.php:89
+msgid ""
+"Following pages are automatically created and ready to use. You can insert "
+"them in relevant menus."
+msgstr ""
+"Las siguientes páginas se crean automáticamente y están listas para usar. "
+"Puedes insertarlos en los menús relevantes."
+
+#: inc/inbox_settings.php:103
+msgid "ID"
+msgstr "CARNÉ DE IDENTIDAD"
+
+#: inc/inbox_settings.php:105 inc/inbox_settings.php:446
+#: inc/inbox_settings.php:602
+msgid "Title"
+msgstr "Título"
+
+#: inc/inbox_settings.php:107
+msgid "Shortcode"
+msgstr "Código corto"
+
+#: inc/inbox_settings.php:109 inc/inbox_settings.php:204
+#: inc/inbox_settings.php:320 inc/inbox_settings.php:608
+msgid "Actions"
+msgstr "Comportamiento"
+
+#: inc/inbox_settings.php:123 inc/inbox_settings.php:636
+msgid "Edit"
+msgstr "Editar"
+
+#: inc/inbox_settings.php:123 inc/inbox_settings.php:264
+#: inc/inbox_settings.php:396
+msgid "View"
+msgstr "Ver"
+
+#: inc/inbox_settings.php:157
+msgid "Write here the words to disallow in communication threads"
+msgstr "Escribe aquí las palabras para no permitir en hilos de comunicación"
+
+#: inc/inbox_settings.php:157
+msgid "Examples"
+msgstr "Ejemplos"
+
+#: inc/inbox_settings.php:159
+msgid "Enter the words to disallow in communication threads"
+msgstr "Introduzca las palabras para no permitir en hilos de comunicación"
+
+#: inc/inbox_settings.php:167
+msgid "Update"
+msgstr "Actualizar"
+
+#: inc/inbox_settings.php:190
+msgid "Communication threads from all users."
+msgstr "Hilos de comunicación de todos los usuarios."
+
+#: inc/inbox_settings.php:198 inc/inbox_settings.php:314
+msgid "Participants"
+msgstr "Participantes"
+
+#: inc/inbox_settings.php:200 inc/inbox_settings.php:316
+msgid "Last Message"
+msgstr "Ultimo mensaje"
+
+#: inc/inbox_settings.php:202 inc/inbox_settings.php:318
+msgid "Date"
+msgstr "Fecha"
+
+#: inc/inbox_settings.php:307
+msgid "Communication threads from all departments."
+msgstr "Hilos de comunicación de todos los departamentos."
+
+#: inc/inbox_settings.php:426
+msgid "You may define different departments and assign your staff accordingly."
+msgstr ""
+"Puede definir diferentes departamentos y asignar su personal en consecuencia."
+
+#: inc/inbox_settings.php:454 inc/inbox_settings.php:604
+#: templates/wp_inbox_help.php:42
+msgid "Description"
+msgstr "Descripción"
+
+#: inc/inbox_settings.php:460
+msgid "Add"
+msgstr "Añadir"
+
+#: inc/inbox_settings.php:466
+msgid "Add Department"
+msgstr "Agregar Departamento"
+
+#: inc/inbox_settings.php:528
+msgid "Staff Members"
+msgstr "Los miembros del personal"
+
+#: inc/inbox_settings.php:568 inc/inbox_settings.php:699
+msgid "Save Changes"
+msgstr "Guardar cambios"
+
+#: inc/inbox_settings.php:606 inc/inbox_settings.php:636
+msgid "Staff"
+msgstr "Personal"
+
+#: inc/inbox_settings.php:636
+msgid "Delete"
+msgstr "Borrar"
+
+#: inc/inbox_settings.php:687
+msgid "Please enter your API key to make Google Maps work on relevant pages."
+msgstr ""
+"Ingrese su clave API para que Google Maps funcione en las páginas relevantes."
+
+#: inc/inbox_settings.php:691
+msgid "Web Services"
+msgstr "Servicios web"
+
+#: inc/inbox_settings.php:691
+msgid "Directions API"
+msgstr "API de Direcciones"
+
+#: inc/inbox_settings.php:691
+msgid "Get API Key"
+msgstr "Obtener clave de API"
+
+#: inc/inbox_settings.php:715
+msgid "Following plugins are (maybe) required to be installed and activated."
+msgstr ""
+"Los siguientes complementos son (tal vez) necesarios para ser instalados y "
+"activados."
+
+#: inc/inbox_settings.php:747
+msgid "Click here to activate"
+msgstr "Haga clic aquí para activar"
+
+#: inc/inbox_settings.php:759
+msgid "Click here to install"
+msgstr "Haga clic aquí para instalar"
+
+#: inc/inbox_settings.php:771
+msgid "Installed"
+msgstr "Instalado"
+
+#: inc/inbox_settings.php:771
+msgid "Activated"
+msgstr "Activado"
+
+#: inc/inbox_view.php:13
+msgid "Conversations"
+msgstr "Conversaciones"
+
+#: inc/inbox_view.php:23
+msgid "Email Notifications"
+msgstr "Notificaciónes de Correo Electrónico"
+
+#: inc/inbox_view.php:26
+msgid "ON"
+msgstr "EN"
+
+#: inc/inbox_view.php:27
+msgid "OFF"
+msgstr "APAGADO"
+
+#: inc/inbox_view.php:39
+msgid "Messages"
+msgstr "Mensajes"
+
+#: inc/inbox_view.php:41
+msgid "Support"
+msgstr "Apoyo"
+
+#: inc/inbox_view.php:43
+msgid "All"
+msgstr "Todos"
+
+#: inc/inbox_view.php:195
+msgid "There are no messages in your inbox."
+msgstr "No hay mensajes en su bandeja de entrada."
+
+#: inc/profiles.php:186
+msgid "Type any location here to filter the results"
+msgstr "Escriba cualquier ubicación aquí para filtrar los resultados"
+
+#: inc/profiles.php:186
+msgid "Filter"
+msgstr "Filtrar"
+
+#: templates/wp_inbox_help.php:5
+msgid "Submit a request"
+msgstr "presentar una solicitud"
+
+#: templates/wp_inbox_help.php:10
+msgid "Select the relevant department"
+msgstr "Seleccione el departamento correspondiente"
+
+#: templates/wp_inbox_help.php:31
+msgid "Email address"
+msgstr "Dirección de correo electrónico"
+
+#: templates/wp_inbox_help.php:32
+msgid "Enter email"
+msgstr "Ingrese correo electrónico"
+
+#: templates/wp_inbox_help.php:33
+msgid "We'll never share your email with anyone else."
+msgstr "Nunca compartiremos su correo electrónico con nadie más."
+
+#: templates/wp_inbox_help.php:36
+msgid "Subject"
+msgstr "Tema"
+
+#: templates/wp_inbox_help.php:48
+msgid "Submit"
+msgstr "Enviar"
+
+#: templates/wp_inbox_help.php:51
+msgid "Thank you"
+msgstr "Gracias"
+
+#: templates/wp_inbox_help.php:51
+msgid "Our team will respond you shortly."
+msgstr "Nuestro equipo te responderá en breve."
+
+#: templates/wp_inbox_help.php:53
+msgid "Warning"
+msgstr "Advertencia"
+
+#: templates/wp_inbox_help.php:53
+msgid "Please write something before submit."
+msgstr "Por favor escriba algo antes de enviar."
+
+#: templates/wp_inbox_help.php:56
+msgid "Alert"
+msgstr "Alerta"
+
+#: templates/wp_inbox_help.php:56
+msgid "Please select a relevant department to contact."
+msgstr "Por favor seleccione un departamento relevante para contactar."

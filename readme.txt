@@ -3,7 +3,7 @@ Contributors: fahadmahmood
 Tags: inbox, messages, users, administrators, departments, support, tickets, resolution center, disputes, alerts, chat, help desk, woocommerce, vendors
 Requires at least: 4.4
 Tested up to: 5.0.3
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPL2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,12 +29,16 @@ All types of messages among users and admin including support departments are po
 1. A few features described in communication board style.
 
 == Changelog ==
+= 1.0.2 =
+* Languages added. [Thanks to Abu Usman]
 = 1.0.1 =
 * Bootstrap installation tab and WooCommerce activation check added. [Thanks to Nick]
 = 1.0.0 =
 * Initial Commit
 
 == Upgrade Notice ==
+= 1.0.2 =
+Languages added.
 = 1.0.1 =
 Bootstrap installation tab and WooCommerce activation check added.
 = 1.0.0 =
