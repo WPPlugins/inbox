@@ -977,7 +977,7 @@
 
 			
 
-			wp_enqueue_style('wp-inbox-admin', plugins_url('css/admin-style.css', dirname(__FILE__)));
+			wp_enqueue_style('wp-inbox-admin', plugins_url('css/admin-style.css?t'.time(), dirname(__FILE__)));
 
 			
 
@@ -987,7 +987,7 @@
 
 					'wp-inbox-scripts',
 
-					plugins_url('js/admin-scripts.js', dirname(__FILE__)),
+					plugins_url('js/admin-scripts.js?t'.time(), dirname(__FILE__)),
 
 					array('jquery')
 
@@ -1660,17 +1660,48 @@
 
 	add_shortcode('WP-INBOX', 'wp_inbox_threads');
 
+	add_shortcode('WP-USERS-STRIP', 'wp_users_strip');
 	
+	add_shortcode('WP-USERS-LIST', 'wp_users_list');
 
 	add_shortcode('WP-HELP', 'wp_inbox_help');
 
 	
 
 	//wp_inbox_dept_id
-
 	
-
 	
+	if(!function_exists('wp_users_strip')){
+		function wp_users_strip(){
+			
+			ob_start();
+			
+			_e('Sorry, you are not allowed to access the premium features.', 'inbox');
+			
+			$out1 = ob_get_contents();		
+			ob_end_clean();
+			
+	
+			return $out1;		
+		}
+	}
+	
+	
+	if(!function_exists('wp_users_list')){
+		function wp_users_list(){
+			
+			ob_start();
+			
+			_e('Sorry, you are not allowed to access the premium features.', 'inbox');
+			
+			$out1 = ob_get_contents();		
+			ob_end_clean();
+			
+	
+			return $out1;		
+		}
+	}
+		
 
 	function get_inbox_departments(){
 

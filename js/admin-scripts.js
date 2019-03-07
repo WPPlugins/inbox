@@ -162,4 +162,11 @@ jQuery(document).ready(function($){
 		}
 		if($('.wc_settings_div').length>0)
 		$('.wc_settings_div').show();
+		
+		$('.wc_settings_div').on('click', '.advance_settings ul li > a', function(){
+			$(this).parent().find('div').toggle();
+		});
+		$('.wc_settings_div').on('click', '.advance_settings ul li > div img', function(){
+			window.open($(this).attr('src'));
+		});
 });		

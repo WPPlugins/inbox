@@ -1,9 +1,9 @@
 <div class="wp-inbox-messages">
 
-<div class="container">
+<div class="container nopadding">
 	<div class="row">
 
-		<section class="content col-md-12">
+		<section class="content col-md-12 nopadding">
 			<h1><?php echo $dept_name; ?></h1>
 			<div class="col-md-12">
 				<div class="panel panel-default">

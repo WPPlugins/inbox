@@ -215,6 +215,19 @@
 		//$wp_ca_booking_users_ids[] = 20;
 		
 		$wp_inbox_gplus_api = get_option('wp_inbox_gplus_api', '');
+		
+		
+		if(!trim($wp_inbox_gplus_api))
+		return;
+		
+		
+		
+		
+		
+		
+		
+		
+		
 
 		$qry = '';
 		

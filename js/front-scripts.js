@@ -297,6 +297,36 @@ jQuery(document).ready(function($){
 		document.location.href = href;
 
 	});
+	
+	
+	$('.wp_inbox_users_search').on('keyup', function(){
+		var text = $.trim($(this).val());
+		$("ul.wp_inbox_user_strip .visible, ul.wp_inbox_user_list .visible").removeClass('visible');
+		//console.log(text);
+		if(text!=''){						
+			//$("ul.wp_inbox_user_strip li:contains('"+text+"')")
+			//$("ul.wp_inbox_user_strip li").filter(":contains('" + text + "')").addClass('visible');
+			
+			var divs = $("ul.wp_inbox_user_strip li, ul.wp_inbox_user_list li");					
+			for (var i = 0; i < divs.length; i++) {
+			  //console.log(divs[i]);
+			  var para = divs[i].getElementsByTagName("p");
+			  var index = para[0].innerText.toLowerCase().indexOf(text.toLowerCase());
+			  if (index != -1) {
+				 targetId = divs[i].id;
+				 $('#'+targetId).addClass('visible');
+				 break;
+			  }
+			}  
+					
+		}else{
+		}
+	});
+	
+	$('.dropdown-toggle').on('click', function(){
+		var id = $(this).attr('id');
+		$('[aria-labelledby="'+id+'"]').toggle();
+	});
 
 			
 

@@ -201,6 +201,35 @@
 		height:100px;
 
 	}
+	
+	.wc_settings_div .advance_settings ul{
+		margin:0;
+		padding:0;
+	}
+	.wc_settings_div .advance_settings ul li{
+		list-style:none;
+		line-height:30px;
+	}
+	.wc_settings_div .advance_settings ul li div{
+		width:100%;		
+		background-color:rgba(233,223,153,0.5);		
+		float:left;
+		display:none;
+		text-align:center;
+		padding:40px 20px;
+	}
+	.wc_settings_div .advance_settings ul li a{
+		cursor:pointer;
+		font-size:14px;
+		text-align:left;
+		float:left;
+		width:100%;
+	}
+	.wc_settings_div .advance_settings ul li div img{
+		margin:0 auto;
+		height:200px;		
+		cursor:pointer;
+	}
 
     @media only screen and (min-width: 320px) and (max-width: 780px) {
 

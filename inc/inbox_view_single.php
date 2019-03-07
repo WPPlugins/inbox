@@ -2,7 +2,7 @@
 
 
 
-<div class="container">
+<div class="container nopadding">
 
 	<div class="row">
 
@@ -12,7 +12,7 @@
 
 			<h1><?php echo $sender->display_name; ?></h1>
 
-			<div class="col-md-12">
+			<div class="col-md-12 nopadding">
 
 				<div class="panel panel-default">
 

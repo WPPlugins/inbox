@@ -2,17 +2,17 @@
 <?php $mail_notification = get_inbox_mail_notification(); ?>
 
 
-<div class="container">
+<div class="container nopadding">
 
 	<div class="row">
 
 
 
-		<section class="content col">
+		<section class="content col-lg-12 nopadding">
 
 			<h1><?php _e('Conversations', 'inbox'); ?></h1>
 
-			<div class="col-md-12">
+			<div class="col-md-12 nopadding">
 
 				<div class="panel panel-default">
 
@@ -132,9 +132,9 @@
 
 											<div class="ckbox">
 
-												<input type="checkbox" id="checkbox1">
+												<input type="checkbox" id="checkbox<?php echo $data->umeta_id; ?>">
 
-												<label for="checkbox1"></label>
+												<label for="checkbox<?php echo $data->umeta_id; ?>"></label>
 
 											</div>
 
@@ -346,9 +346,9 @@
 
 											<div class="ckbox">
 
-												<input type="checkbox" id="checkbox1">
+												<input type="checkbox" id="checkbox<?php echo $data->umeta_id; ?>">
 
-												<label for="checkbox1"></label>
+												<label for="checkbox<?php echo $data->umeta_id; ?>"></label>
 
 											</div>
 

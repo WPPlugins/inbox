@@ -53,6 +53,11 @@
             <a class="nav-tab"><?php _e("Google+ API", 'inbox'); ?></a>
             
             <a class="nav-tab"><?php _e("Install Plugins", 'inbox'); ?></a>
+            
+
+            
+            <a class="nav-tab"><?php _e("Advance Settings", 'inbox'); ?></a>
+            
 
         </div>      
 
@@ -786,6 +791,42 @@ if(!empty($wp_inbox_required_plugins)){
 
 </form>
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+<form class="nav-tab-content advance_settings hides" action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post">
+
+<h3><?php _e('Premium', 'inbox'); ?> <?php _e('Shortcodes', 'inbox'); ?></h3>
+<ul>
+
+<li>
+	<a>[WP-USERS-STRIP]</a>
+    <div>
+    <?php _e('This shortcode will provide a search bar filter to find user profiles. It can be used on any page, initially it is developed for inbox.', 'inbox'); ?><br />
+    <img src="https://androidbubbles.files.wordpress.com/2019/03/strip.png" />
+    </div>
+</li>
+
+<li>
+	<a>[WP-USERS-LIST]</a>
+    <div>
+    <?php _e('This shortcode will provide a list of user profiles. It can be used on any page.', 'inbox'); ?><br />
+    <img src="https://androidbubbles.files.wordpress.com/2019/03/strip.png" />
+    </div>
+</li>
+
+</ul>
+</form>
 
 
 

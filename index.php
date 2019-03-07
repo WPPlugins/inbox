@@ -3,7 +3,7 @@
 	Plugin Name: Inbox
 	Plugin URI: https://profiles.wordpress.org/fahadmahmood/#content-plugins
 	Description: All types of messages among users and admin including support departments are possible with this plugin.
-	Version: 1.0.3
+	Version: 1.0.4
 	Author: Fahad Mahmood
 	Author URI: http://www.androidbubble.com/blog
 	Text Domain: inbox
@@ -74,12 +74,12 @@
 	
 	$wp_inbox_pro =  file_exists($wp_inbox_pro_file);
 	
-	include_once $wp_inbox_dir . 'inc/functions.php';
+	
 	
 	if($wp_inbox_pro)
 	include_once($wp_inbox_pro_file);
 	
-
+	include_once $wp_inbox_dir . 'inc/functions.php';
 	
 	
 

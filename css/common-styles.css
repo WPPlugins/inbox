@@ -39,6 +39,9 @@
 .wp-inbox-messages{
 
 }
+.wp-inbox-messages .container{
+	width:100%;
+}
 
 .wp-inbox-messages button{
 
