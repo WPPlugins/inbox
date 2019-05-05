@@ -301,7 +301,7 @@ jQuery(document).ready(function($){
 	
 	$('.wp_inbox_users_search').on('keyup', function(){
 		var text = $.trim($(this).val());
-		$("ul.wp_inbox_user_strip .visible, ul.wp_inbox_user_list .visible").removeClass('visible');
+		//$("ul.wp_inbox_user_strip .visible, ul.wp_inbox_user_list .visible").removeClass('visible');
 		//console.log(text);
 		if(text!=''){						
 			//$("ul.wp_inbox_user_strip li:contains('"+text+"')")
@@ -310,17 +310,24 @@ jQuery(document).ready(function($){
 			var divs = $("ul.wp_inbox_user_strip li, ul.wp_inbox_user_list li");					
 			for (var i = 0; i < divs.length; i++) {
 			  //console.log(divs[i]);
-			  var para = divs[i].getElementsByTagName("p");
-			  var index = para[0].innerText.toLowerCase().indexOf(text.toLowerCase());
-			  if (index != -1) {
-				 targetId = divs[i].id;
-				 $('#'+targetId).addClass('visible');
-				 break;
+			  var para = $(divs[i]).find('p').html();
+			  if(typeof para != 'undefined'){
+				  var index = para.toLowerCase().indexOf(text.toLowerCase());
+				  targetId = divs[i].id;
+				  if (index != -1) {					 
+					 $('#'+targetId).removeClass('invisible').addClass('visible');
+					 
+				  }else{
+					 $('#'+targetId).removeClass('visible').addClass('invisible');
+					 
+				  }
 			  }
 			}  
 					
 		}else{
+			$("ul.wp_inbox_user_strip .visible, ul.wp_inbox_user_list .invisible").removeClass('invisible').addClass('visible');
 		}
+		
 	});
 	
 	$('.dropdown-toggle').on('click', function(){

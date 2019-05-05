@@ -122,7 +122,7 @@ ul.wp_inbox_user_list li{
 	list-style:none;	
 }
 .wp_inbox_user_strip li{
-	display:none;	
+	
 }
 ul.wp_inbox_user_list li{
 	width:50%;	
@@ -131,8 +131,12 @@ ul.wp_inbox_user_list li{
 	display:inline-block;
 }
 ul.wp_inbox_user_list li.visible{
-	background-color: rgba(251,77,50, 0.2);
+	display:inline-block;
 }
+ul.wp_inbox_user_list li.invisible{
+	display:none;
+}
+
 .wp_inbox_user_strip li a,
 ul.wp_inbox_user_list li a{
 	cursor:pointer;
@@ -167,4 +171,30 @@ ul.wp_inbox_user_list li a:hover img{
 	border-radius: 44px !important;
 	text-align: center;
 	background-color:#fff;
+}
+ul.wp_inbox_user_list li ul {
+	margin: 6px 0 0 22px;
+	padding: 0;
+	width: 300px;
+	float: left;
+}
+.content-holder #content ul.wp_inbox_user_list > li{
+	border-bottom: 1px solid rgba(0,0,0,0.1);
+	padding: 8px 0 8px 8px;
+	margin:0;
+}
+.content-holder #content ul.wp_inbox_user_list > li a:focus,
+.content-holder #content ul.wp_inbox_user_list > li a:active,
+.content-holder #content ul.wp_inbox_user_list > li a:hover{
+	color:#000;
+}
+.content-holder #content ul.wp_inbox_user_list > li ul > li {
+	line-height: 12px;
+	font-size: 12px;
+	float: none;
+}
+ul.wp_inbox_user_list li img {
+	height: 150px;
+	padding: 4px;
+	float: left;
 }
