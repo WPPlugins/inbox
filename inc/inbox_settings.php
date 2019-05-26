@@ -812,7 +812,7 @@ if(!empty($wp_inbox_required_plugins)){
 <li>
 	<a>[WP-USERS-STRIP]</a>
     <div>
-    <?php _e('This shortcode will provide a search bar filter to find user profiles. It can be used on any page, initially it is developed for inbox.', 'inbox'); ?><br />
+    <?php _e('This shortcode will provide a search bar filter to find user profiles.', 'inbox').' '._e('It can be used on any page, initially it is developed for inbox.', 'inbox'); ?><br />
     <img src="https://androidbubbles.files.wordpress.com/2019/03/strip.png" />
     </div>
 </li>
@@ -820,7 +820,7 @@ if(!empty($wp_inbox_required_plugins)){
 <li>
 	<a>[WP-USERS-LIST]</a>
     <div>
-    <?php _e('This shortcode will provide a list of user profiles. It can be used on any page.', 'inbox'); ?><br />
+    <?php _e('This shortcode will provide a list of user profiles.').' '._e('It can be used on any page.', 'inbox'); ?><br />
     <img src="https://androidbubbles.files.wordpress.com/2019/03/strip.png" />
     </div>
 </li>

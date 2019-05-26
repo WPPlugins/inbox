@@ -140,9 +140,9 @@
 	
 		extract($arr);
 		
-		$subject = 'You\'ve received a message from '.$from_name;
+		$subject = __('You\'ve received a message from', 'inbox').' '.$from_name;
 		
-		$params = array('GREETINGS_TEXT'=>$subject, 'USER_NAME'=>$to_name, 'BODY_TEXT'=>'Dear '.$to_name.',<br /><br />'.$from_name.' left you a message in your inbox:<br /><br /><br />"'.$message.'"<br /><br /><br />', 'CALL_TO_TEXT'=>'View and Reply', 'CALL_TO_ACTION'=>get_bloginfo('url').'/inbox/'.$thread_link);
+		$params = array('GREETINGS_TEXT'=>$subject, 'USER_NAME'=>$to_name, 'BODY_TEXT'=>'Dear '.$to_name.',<br /><br />'.$from_name.' '.__('left you a message in your inbox', 'inbox').':<br /><br /><br />"'.$message.'"<br /><br /><br />', 'CALL_TO_TEXT'=>'View and Reply', 'CALL_TO_ACTION'=>get_bloginfo('url').'/inbox/'.$thread_link);
 		
 		//echo '<div style="display:none;"';
 		$mail_arr = array('template_id'=> 836,'to'=>$to_email, 'subject'=>$subject, 'body'=>$params);
@@ -200,7 +200,7 @@
 
 		
 
-		$ret = __('Terms of Service reminder: Providing email, Skype, or phone number is only allowed if it is needed as part of the service. Otherwise, all communication must go through ', 'inbox').get_bloginfo('name').'.';
+		$ret = __('Terms of Service reminder: Providing email, Skype, or phone number is only allowed if it is needed as part of the service.', 'inbox').' '.__('Otherwise, all communication must go through ', 'inbox').get_bloginfo('name').'.';
 
 		
 
@@ -536,7 +536,7 @@
 
 			 
 			if($wp_inbox_premium_link){
-				$wp_inbox_premium_link = '<a href="'.$wp_inbox_premium_link.'" title="Go Premium" target=_blank>'.__('Go Premium', 'inbox').'</a>'; 
+				$wp_inbox_premium_link = '<a href="'.$wp_inbox_premium_link.'" title="'.__('Go Premium', 'inbox').'" target=_blank>'.__('Go Premium', 'inbox').'</a>'; 
 			}else{
 				array_unshift($links, $settings_link); 
 			}

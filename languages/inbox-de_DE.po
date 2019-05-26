@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2019-02-12 09:49+0500\n"
-"PO-Revision-Date: 2019-02-12 10:10+0500\n"
+"POT-Creation-Date: 2019-03-12 09:08+0500\n"
+"PO-Revision-Date: 2019-03-12 09:08+0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: de\n"
@@ -15,16 +15,26 @@ msgstr ""
 "X-Poedit-KeywordsList: __;_e\n"
 "X-Poedit-SearchPath-0: .\n"
 
+#: inc/functions.php:143
+msgid "You've received a message from"
+msgstr "Sie haben eine Nachricht von erhalten"
+
+#: inc/functions.php:145
+msgid "left you a message in your inbox"
+msgstr "hinterließ eine Nachricht in Ihrem Posteingang"
+
 #: inc/functions.php:203
 msgid ""
 "Terms of Service reminder: Providing email, Skype, or phone number is only "
-"allowed if it is needed as part of the service. Otherwise, all communication "
-"must go through "
+"allowed if it is needed as part of the service."
 msgstr ""
 "Hinweis auf die Nutzungsbedingungen: Die Bereitstellung von E-Mail, Skype "
 "oder Telefonnummer ist nur erlaubt, wenn dies als Teil des Dienstes "
-"erforderlich ist. Ansonsten muss die gesamte Kommunikation durchlaufen "
-"werden "
+"erforderlich ist."
+
+#: inc/functions.php:203
+msgid "Otherwise, all communication must go through "
+msgstr "Ansonsten muss die gesamte Kommunikation durchlaufen warden "
 
 #: inc/functions.php:229
 msgid "Threads"
@@ -55,53 +65,57 @@ msgstr "Zurück"
 msgid "Sorry, you are not allowed to access this thread."
 msgstr "Sorry, du darfst nicht auf diesen Thread zugreifen."
 
-#: inc/functions.php:1851
+#: inc/functions.php:1679 inc/functions.php:1695
+msgid "Sorry, you are not allowed to access the premium features."
+msgstr "Leider können Sie nicht auf die Premium-Funktionen zugreifen."
+
+#: inc/functions.php:1882
 msgid "Contact"
 msgstr "Kontakt"
 
-#: inc/functions.php:1877 inc/functions.php:1923 inc/functions.php:1969
+#: inc/functions.php:1908 inc/functions.php:1954 inc/functions.php:2000
 msgid "Type message here to send"
 msgstr "Geben Sie hier eine Nachricht zum Senden ein"
 
-#: inc/functions.php:1879 inc/functions.php:1906 inc/functions.php:1971
+#: inc/functions.php:1910 inc/functions.php:1937 inc/functions.php:2002
 msgid "Send Message"
 msgstr "Nachricht senden"
 
-#: inc/functions.php:1879 inc/functions.php:1927
+#: inc/functions.php:1910 inc/functions.php:1958
 msgid "Cancel"
 msgstr "Stornieren"
 
-#: inc/functions.php:1917
+#: inc/functions.php:1948
 msgid "Contact Seller"
 msgstr "Verkäufer kontaktieren"
 
-#: inc/functions.php:1935
+#: inc/functions.php:1966
 msgid "Login to Send Message"
 msgstr "Melden Sie sich an, um eine Nachricht zu senden"
 
-#: inc/functions.php:2163 inc/functions.php:2206 inc/functions.php:2522
+#: inc/functions.php:2194 inc/functions.php:2237 inc/functions.php:2553
 msgid "Please wait, there is some problem in the system."
 msgstr "Bitte warten Sie, es gibt ein Problem im System."
 
-#: inc/functions.php:2180 inc/functions.php:2224 inc/functions.php:2278
+#: inc/functions.php:2211 inc/functions.php:2255 inc/functions.php:2309
 msgid "Your message has been sent successfully."
 msgstr "Ihre Nachricht wurde erfolgreich gesendet."
 
-#: inc/functions.php:2252
+#: inc/functions.php:2283
 msgid "Please login, only registered users allowed to contact."
 msgstr ""
 "Bitte loggen Sie sich ein, nur registrierte Benutzer, die Kontakt aufnehmen "
 "dürfen."
 
-#: inc/functions.php:2580
+#: inc/functions.php:2611
 msgid "Your request has been completed successfully."
 msgstr "Ihre Anfrage wurde erfolgreich abgeschlossen."
 
-#: inc/functions.php:2648
+#: inc/functions.php:2679
 msgid "Need to contact sellers?"
 msgstr "Müssen Sie Verkäufer kontaktieren?"
 
-#: inc/functions.php:2648
+#: inc/functions.php:2679
 msgid "Need to contact seller?"
 msgstr "Müssen Sie den Verkäufer kontaktieren?"
 
@@ -129,7 +143,11 @@ msgstr "Google+ API"
 msgid "Install Plugins"
 msgstr "Installiere Plugins"
 
-#: inc/inbox_settings.php:89
+#: inc/inbox_settings.php:59
+msgid "Advance Settings"
+msgstr "Erweiterte Einstellungen"
+
+#: inc/inbox_settings.php:94
 msgid ""
 "Following pages are automatically created and ready to use. You can insert "
 "them in relevant menus."
@@ -137,146 +155,178 @@ msgstr ""
 "Die folgenden Seiten werden automatisch erstellt und können sofort verwendet "
 "werden. Sie können sie in entsprechende Menüs einfügen."
 
-#: inc/inbox_settings.php:103
+#: inc/inbox_settings.php:108
 msgid "ID"
 msgstr "ICH WÜRDE"
 
-#: inc/inbox_settings.php:105 inc/inbox_settings.php:446
-#: inc/inbox_settings.php:602
+#: inc/inbox_settings.php:110 inc/inbox_settings.php:451
+#: inc/inbox_settings.php:607
 msgid "Title"
 msgstr "Titel"
 
-#: inc/inbox_settings.php:107
+#: inc/inbox_settings.php:112
 msgid "Shortcode"
 msgstr "Kurzcode"
 
-#: inc/inbox_settings.php:109 inc/inbox_settings.php:204
-#: inc/inbox_settings.php:320 inc/inbox_settings.php:608
+#: inc/inbox_settings.php:114 inc/inbox_settings.php:209
+#: inc/inbox_settings.php:325 inc/inbox_settings.php:613
 msgid "Actions"
 msgstr "Aktionen"
 
-#: inc/inbox_settings.php:123 inc/inbox_settings.php:636
+#: inc/inbox_settings.php:128 inc/inbox_settings.php:641
 msgid "Edit"
 msgstr "Bearbeiten"
 
-#: inc/inbox_settings.php:123 inc/inbox_settings.php:264
-#: inc/inbox_settings.php:396
+#: inc/inbox_settings.php:128 inc/inbox_settings.php:269
+#: inc/inbox_settings.php:401
 msgid "View"
 msgstr "Aussicht"
 
-#: inc/inbox_settings.php:157
+#: inc/inbox_settings.php:162
 msgid "Write here the words to disallow in communication threads"
 msgstr ""
 "Schreiben Sie hier die Wörter, die in Kommunikations-Threads nicht "
 "zugelassen werden sollen"
 
-#: inc/inbox_settings.php:157
+#: inc/inbox_settings.php:162
 msgid "Examples"
 msgstr "Beispiele"
 
-#: inc/inbox_settings.php:159
+#: inc/inbox_settings.php:164
 msgid "Enter the words to disallow in communication threads"
 msgstr ""
 "Geben Sie die Wörter ein, die in Kommunikations-Threads nicht zugelassen "
 "werden sollen"
 
-#: inc/inbox_settings.php:167
+#: inc/inbox_settings.php:172
 msgid "Update"
 msgstr "Aktualisieren"
 
-#: inc/inbox_settings.php:190
+#: inc/inbox_settings.php:195
 msgid "Communication threads from all users."
 msgstr "Kommunikationsthreads von allen Benutzern."
 
-#: inc/inbox_settings.php:198 inc/inbox_settings.php:314
+#: inc/inbox_settings.php:203 inc/inbox_settings.php:319
 msgid "Participants"
 msgstr "Teilnehmer"
 
-#: inc/inbox_settings.php:200 inc/inbox_settings.php:316
+#: inc/inbox_settings.php:205 inc/inbox_settings.php:321
 msgid "Last Message"
 msgstr "Letzte Nachricht"
 
-#: inc/inbox_settings.php:202 inc/inbox_settings.php:318
+#: inc/inbox_settings.php:207 inc/inbox_settings.php:323
 msgid "Date"
 msgstr "Datum"
 
-#: inc/inbox_settings.php:307
+#: inc/inbox_settings.php:312
 msgid "Communication threads from all departments."
 msgstr "Kommunikationsfäden aus allen Abteilungen."
 
-#: inc/inbox_settings.php:426
+#: inc/inbox_settings.php:431
 msgid "You may define different departments and assign your staff accordingly."
 msgstr ""
 "Sie können verschiedene Abteilungen definieren und Ihre Mitarbeiter "
 "entsprechend zuordnen."
 
-#: inc/inbox_settings.php:454 inc/inbox_settings.php:604
+#: inc/inbox_settings.php:459 inc/inbox_settings.php:609
 #: templates/wp_inbox_help.php:42
 msgid "Description"
 msgstr "Beschreibung"
 
-#: inc/inbox_settings.php:460
+#: inc/inbox_settings.php:465
 msgid "Add"
 msgstr "Hinzufügen"
 
-#: inc/inbox_settings.php:466
+#: inc/inbox_settings.php:465
+msgid "or"
+msgstr "oder"
+
+#: inc/inbox_settings.php:471
 msgid "Add Department"
 msgstr "Abteilung hinzufügen"
 
-#: inc/inbox_settings.php:528
+#: inc/inbox_settings.php:533
 msgid "Staff Members"
 msgstr "Mitarbeiter"
 
-#: inc/inbox_settings.php:568 inc/inbox_settings.php:699
+#: inc/inbox_settings.php:573 inc/inbox_settings.php:704
 msgid "Save Changes"
 msgstr "Änderungen speichern"
 
-#: inc/inbox_settings.php:606 inc/inbox_settings.php:636
+#: inc/inbox_settings.php:611 inc/inbox_settings.php:641
 msgid "Staff"
 msgstr "Mitarbeiter"
 
-#: inc/inbox_settings.php:636
+#: inc/inbox_settings.php:641
 msgid "Delete"
 msgstr "Löschen"
 
-#: inc/inbox_settings.php:687
+#: inc/inbox_settings.php:692
 msgid "Please enter your API key to make Google Maps work on relevant pages."
 msgstr ""
 "Bitte geben Sie Ihren API-Schlüssel ein, damit Google Maps auf relevanten "
 "Seiten funktioniert."
 
-#: inc/inbox_settings.php:691
+#: inc/inbox_settings.php:696
 msgid "Web Services"
 msgstr "Internetdienste"
 
-#: inc/inbox_settings.php:691
+#: inc/inbox_settings.php:696
 msgid "Directions API"
 msgstr "Wegbeschreibung API"
 
-#: inc/inbox_settings.php:691
+#: inc/inbox_settings.php:696
 msgid "Get API Key"
 msgstr "API-Schlüssel abrufen"
 
-#: inc/inbox_settings.php:715
+#: inc/inbox_settings.php:720
 msgid "Following plugins are (maybe) required to be installed and activated."
 msgstr ""
 "Folgende Plugins müssen (möglicherweise) installiert und aktiviert werden."
 
-#: inc/inbox_settings.php:747
+#: inc/inbox_settings.php:752
 msgid "Click here to activate"
 msgstr "Klicken Sie hier, um zu aktivieren"
 
-#: inc/inbox_settings.php:759
+#: inc/inbox_settings.php:764
 msgid "Click here to install"
 msgstr "Klicken Sie hier, um zu installieren"
 
-#: inc/inbox_settings.php:771
+#: inc/inbox_settings.php:776
 msgid "Installed"
 msgstr "Eingerichtet"
 
-#: inc/inbox_settings.php:771
+#: inc/inbox_settings.php:776
 msgid "Activated"
 msgstr "Aktiviert"
+
+#: inc/inbox_settings.php:809
+msgid "Premium"
+msgstr "Prämie"
+
+#: inc/inbox_settings.php:809
+msgid "Shortcodes"
+msgstr "Kurzwahlnummern"
+
+#: inc/inbox_settings.php:815
+msgid "This shortcode will provide a search bar filter to find user profiles."
+msgstr ""
+"Dieser Kurzcode bietet einen Suchleistenfilter zum Suchen von "
+"Benutzerprofilen."
+
+#: inc/inbox_settings.php:815
+msgid "It can be used on any page, initially it is developed for inbox."
+msgstr ""
+"Es kann auf jeder Seite verwendet werden, zunächst wurde es für den "
+"Posteingang entwickelt."
+
+#: inc/inbox_settings.php:823
+msgid "This shortcode will provide a list of user profiles."
+msgstr "Dieser Kurzcode enthält eine Liste von Benutzerprofilen."
+
+#: inc/inbox_settings.php:823
+msgid "It can be used on any page."
+msgstr "Es kann auf jeder Seite verwendet werden."
 
 #: inc/inbox_view.php:13
 msgid "Conversations"
