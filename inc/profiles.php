@@ -32,29 +32,29 @@
 			$address = $wp_user_address['address'];
 			
 		}else{
-			
+
 			$address = array();
 			$addresses = '';
-			
-			if($billing_address_1)
+
+			if(isset($billing_address_1) && $billing_address_1)
 			$addresses .= $billing_address_1;
 			
-			if($billing_address_2)
+			if(isset($billing_address_2) && $billing_address_2)
 			$addresses .= ' '.$billing_address_2;
 			
-			if(trim($addresses))
+			if(isset($addresses) && trim($addresses))
 			$address[] = $addresses;
 			
-			if($billing_city)
+			if(isset($billing_city) && $billing_city)
 			$address[] = $billing_city;
 			
-			if($billing_state)
+			if(isset($billing_state) && $billing_state)
 			$address[] = $billing_state;
 			
-			if($billing_postcode)
+			if(isset($billing_postcode) && $billing_postcode)
 			$address[] = $billing_postcode;
 			
-			if($billing_country)
+			if(isset($billing_country) && $billing_country)
 			$address[] = $billing_country;		
 			
 			

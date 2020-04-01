@@ -2,8 +2,8 @@
 Contributors: fahadmahmood
 Tags: inbox, messages, users, administrators, departments, support, tickets, resolution center, disputes, alerts, chat, help desk, woocommerce, vendors
 Requires at least: 4.4
-Tested up to: 5.2
-Stable tag: 1.0.6
+Tested up to: 5.4
+Stable tag: 1.0.7
 License: GPL2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -11,7 +11,7 @@ All types of messages among users and admin including support departments are po
 
 == Description ==
 
-All types of messages among users and admin including support departments are possible with this plugin. WooCommerce vendors can manage their own communication threads privately with this plugin.
+WooCommerce vendors can manage their own communication threads privately with this plugin. Any user who is logged in can ask a question or put any query through help section. User will select the department from list to which he has some query and provide his email which is optional and his message. These messages will appear in admin panel and will be replied by the relevant department. Admin can add new departments and can manage staff by department-wise. Admin can also view all communication threads and apply filters to give an alert.
 
 
 * Author: [Fahad Mahmood](https://profiles.wordpress.org/fahadmahmood)
@@ -25,10 +25,73 @@ All types of messages among users and admin including support departments are po
 
 == Frequently Asked Questions ==
 
+= Is this compatible with all WordPress themes? =
+
+Yes, it is compatible with all WordPress themes which are developed according to the WordPress theme development standards.
+
+= How can we use it? =
+I.	Install the Plugin and Activate it
+II.	Go to Admin Panel > Settings > Inbox
+III. There are two readymade pages available in Pages & Short codes tab which can be inserted in relevant areas.
+IV.	You can also use short code available in settings page, as per your requirements.
+V.	In Communication tab, admin can view all conversations.
+VI.	In Support Department tab you can add departments and manage staff as per departments.
+VII. In Google API tab you can add your Location API, which will help customers to find you easily through Google Maps API. Latitude and Longitude will be calculated from your location string.
+VIII. In Install Plugin tab you can install plugins which are required for this plugin. Mandatory and Optional are included.
+IX.	In Advance Settings tab there are some advance short codes available.
+
+= Is any other plugin required to use it? =
+
+WordPress Bootstrap CSS plugin required for this plugin mainly.
+
+= Can we communicate to multiple platform with this? =
+
+It Can be used only for the same platform users.
+
+= How can we select the user we want to send message? =
+
+If You are a seller then on your product & profile/author page a contact button will be appeared. If you belong to support, admin or HR department then people will approach you through contact or help page. This plugin can be used for communication between seller and user + admin and user. 
+
+= Does email address required to send messages? =
+
+No, Email is optional for support page but account registration is required for the communication between seller and customer.
+
+= Can we use it on any page or only on a specified page? =
+
+Yes, you can use it on any page by just adding the short code to any page.
+
+= Does it support instant chat feature? =
+
+No Instant chat is not available in this version.
+
+= Can non-registered user send any query or message by using this? =
+
+Users can't send messages to each other without login, but a visitor can send message to support or admin from help page.
+
+= Are all features being free in this plugin? =
+
+Yes, all basic/required features are free in this plugin.
+
+= What is the function of Google+ API? =
+
+If you are a seller so you can add your location by Google Maps API. Customers can find you by distance preferences through your latitude and longitude values.
+
+
+
+
+
 == Screenshots ==
 1. A few features described in communication board style.
+2. Communication tab
+3. Support/Help Page Management
+4. Google+ API for Maps Display on Seller Profile
+5. Required or Optional plugins list
+6. A few extra short codes available here
+7. Automatically added two pages, Inbox and Help with relevant short codes
 
 == Changelog ==
+= 1.0.7 =
+* A few additions and imrprovements.
 = 1.0.6 =
 = 1.0.5 =
 = 1.0.4 =
@@ -43,6 +106,8 @@ All types of messages among users and admin including support departments are po
 * Initial Commit
 
 == Upgrade Notice ==
+= 1.0.7 =
+A few additions and imrprovements.
 = 1.0.6 =
 = 1.0.5 =
 = 1.0.4 =

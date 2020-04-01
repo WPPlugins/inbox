@@ -1,9 +1,9 @@
 <?php
 /*
 	Plugin Name: Inbox
-	Plugin URI: https://profiles.wordpress.org/fahadmahmood/inbox
+	Plugin URI: https://profiles.wordpress.org/fahadmahmood/#content-plugins
 	Description: All types of messages among users and admin including support departments are possible with this plugin.
-	Version: 1.0.6
+	Version: 1.0.7
 	Author: Fahad Mahmood
 	Author URI: http://www.androidbubble.com/blog
 	Text Domain: inbox
