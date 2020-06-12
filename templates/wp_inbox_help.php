@@ -1,4 +1,4 @@
-<form class="form-horizontal wp_inbox_help_page">
+<form class="col col-md-12 form-horizontal wp_inbox_help_page">
   <input type="hidden" value="" name="wp_inbox_dept" id="wp_inbox_dept" />
   <div class="form-group">
     <h2><?php the_title(); ?></h2>
@@ -7,11 +7,12 @@
 
   <div class="form-group">
     <div class="dropdown help-dept-selection">
-      <button class="btn btn-danger dropdown-toggle btn-sm" type="button" data-toggle="dropdown"><?php _e('Select the relevant department', 'inbox'); ?>
+      <button class="btn btn-danger btn-sm" type="button" data-toggle="dropdown"><?php _e('Select the relevant department', 'inbox'); ?>
         <span class="caret"></span></button>
       <ul class="dropdown-menu">
         <?php
         $items = array();
+		
         if (!empty($departments)) :
           foreach ($departments as $key => $d_item) : list($id, $title, $description) = $d_item;
             //$key = wp_inbox_underscore($title);
@@ -51,10 +52,10 @@
 
 </form>
 
-<div class="alert alert-success hides"><strong><?php _e('Thank you', 'inbox'); ?>!</strong> <?php _e('Our team will respond you shortly.', 'inbox'); ?></div>
-<div class="alert alert-warning hides">
+<div class="alert alert-success hides clear-fix"><strong><?php _e('Thank you', 'inbox'); ?>!</strong> <?php _e('Our team will respond you shortly.', 'inbox'); ?></div>
+<div class="alert alert-warning hides clear-fix">
   <strong><?php _e('Warning', 'inbox'); ?>!</strong> <?php _e('Please write something before submit.', 'inbox'); ?>
 </div>
-<div class="alert alert-danger hides">
+<div class="alert alert-danger hides clear-fix">
   <strong><?php _e('Alert', 'inbox'); ?>!</strong> <?php _e('Please select a relevant department to contact.', 'inbox'); ?>
 </div>

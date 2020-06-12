@@ -3,7 +3,7 @@ Contributors: fahadmahmood
 Tags: inbox, messages, users, administrators, departments, support, tickets, resolution center, disputes, alerts, chat, help desk, woocommerce, vendors
 Requires at least: 4.4
 Tested up to: 5.4
-Stable tag: 1.0.8
+Stable tag: 1.0.9
 License: GPL2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,6 +14,8 @@ All types of messages among users and admin including support departments are po
 * Author: [Fahad Mahmood](http://www.androidbubbles.com/contact)
 
 * Project URI: <http://androidbubble.com/blog/wordpress/plugins/inbox>
+
+* Demo URI: <http://demo.androidbubble.com/help>
 
 * License: GPL 3. See License below for copyright jots and titles.
 
@@ -95,6 +97,8 @@ If you are a seller so you can add your location by Google Maps API. Customers c
 7. Automatically added two pages, Inbox and Help with relevant short codes
 
 == Changelog ==
+= 1.0.9 =
+* A few UI/UX improvements. [Thanks to @gusakdmitry]
 = 1.0.8 =
 * A few warnings are fixed. [Thanks to @gusakdmitry]
 = 1.0.7 =
@@ -113,6 +117,8 @@ If you are a seller so you can add your location by Google Maps API. Customers c
 * Initial Commit
 
 == Upgrade Notice ==
+= 1.0.9 =
+A few UI/UX improvements.
 = 1.0.8 =
 A few warnings are fixed.
 = 1.0.7 =

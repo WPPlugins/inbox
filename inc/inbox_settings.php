@@ -22,7 +22,7 @@
 
 
 
-<div class="wrap wc_settings_div">
+<div class="wrap wpinbox_settings_div">
 
 
 

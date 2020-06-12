@@ -321,8 +321,6 @@
 
 }
 
-
-
-
-
-
+.clear-fix{
+	clear:both;
+}

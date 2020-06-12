@@ -6,11 +6,11 @@
 
 
 
-	div.wc_settings_div {
+	div.wpinbox_settings_div {
 
 	}
 
-	div.wc_settings_div h2{
+	div.wpinbox_settings_div h2{
 
 		text-align: left;
 
@@ -36,7 +36,7 @@
 
 
 
-	.wc_settings_div table{
+	.wpinbox_settings_div table{
 
 		margin-top:30px;
 
@@ -46,13 +46,13 @@
 
 	
 
-	.wc_settings_div table thead{
+	.wpinbox_settings_div table thead{
 
 	}
 
 
 
-	.wc_settings_div table thead th{
+	.wpinbox_settings_div table thead th{
 
 		text-align:left;
 
@@ -64,19 +64,19 @@
 
 
 
-	.wc_settings_div a.nav-tab{
+	.wpinbox_settings_div a.nav-tab{
 
 		cursor:pointer;
 
 	}
 
-	.wc_settings_div .hides{
+	.wpinbox_settings_div .hides{
 
 		display:none;
 
 	}
 
-	.wc_settings_div .wp_inbox_notes{
+	.wpinbox_settings_div .wp_inbox_notes{
 
 		padding:10px 0 0 0;
 
@@ -202,15 +202,15 @@
 
 	}
 	
-	.wc_settings_div .advance_settings ul{
+	.wpinbox_settings_div .advance_settings ul{
 		margin:0;
 		padding:0;
 	}
-	.wc_settings_div .advance_settings ul li{
+	.wpinbox_settings_div .advance_settings ul li{
 		list-style:none;
 		line-height:30px;
 	}
-	.wc_settings_div .advance_settings ul li div{
+	.wpinbox_settings_div .advance_settings ul li div{
 		width:100%;		
 		background-color:rgba(233,223,153,0.5);		
 		float:left;
@@ -218,14 +218,14 @@
 		text-align:center;
 		padding:40px 20px;
 	}
-	.wc_settings_div .advance_settings ul li a{
+	.wpinbox_settings_div .advance_settings ul li a{
 		cursor:pointer;
 		font-size:14px;
 		text-align:left;
 		float:left;
 		width:100%;
 	}
-	.wc_settings_div .advance_settings ul li div img{
+	.wpinbox_settings_div .advance_settings ul li div img{
 		margin:0 auto;
 		height:200px;		
 		cursor:pointer;

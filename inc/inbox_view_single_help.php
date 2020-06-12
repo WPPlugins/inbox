@@ -2,8 +2,10 @@
 
 <div class="container nopadding">
 	<div class="row">
+    	
 
 		<section class="content col-md-12 nopadding">
+        	<a class="btn btn-info" href="<?php echo get_permalink($wp_inbox_pages['Inbox']); ?>"><?php _e('Back', 'inbox'); ?></a>
 			<h1><?php echo $dept_name; ?></h1>
 			<div class="col-md-12">
 				<div class="panel panel-default">

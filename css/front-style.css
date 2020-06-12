@@ -258,3 +258,6 @@ ul.wp_inbox_user_list li img {
 	padding: 4px;
 	float: left;
 }
+.btn.btn-info:hover{
+	color:#FFF;
+}

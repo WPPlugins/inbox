@@ -270,7 +270,7 @@
 
 
 
-		$id = esc_attr($_GET['id']);
+		$id = (isset($_GET['id'])?esc_attr($_GET['id']):0);
 
 		$hid = isset($_GET['h'])?esc_attr($_GET['h']):0;
 
@@ -1185,7 +1185,7 @@
 
 					}else{						
 
-						$('<div class="wp_inbox_message_alert alert alert-danger">'+alarming_words_alert+'</div>').insertAfter($('textarea[name="wp_inbox_message"]'));
+						$('<div class="wp_inbox_message_alert alert alert-danger clear-fix">'+alarming_words_alert+'</div>').insertAfter($('textarea[name="wp_inbox_message"]'));
 
 					}												
 
@@ -1384,10 +1384,7 @@
 
 						
 
-	?>		
-
-	<a class="btn btn-info" href="<?php echo get_permalink($wp_inbox_pages['Inbox']); ?>"><?php _e('Back', 'inbox'); ?></a>
-
+	?>	
 <?php
 
 		
@@ -1527,9 +1524,7 @@
 						
 
 	?>		
-
-	<a class="btn btn-info" href="<?php echo get_permalink($wp_inbox_pages['Inbox']); ?>"><?php _e('Back', 'inbox'); ?></a>
-
+  
 <?php
 
 		
@@ -1667,7 +1662,7 @@
 
 		$res = $wpdb->get_results("SELECT * FROM $wpdb->options WHERE option_name LIKE '%wp_inbox_departments_%'");
 
-		
+		//pree($res);
 
 		if(!empty($res)){
 
@@ -1688,7 +1683,7 @@
 		}
 
 		
-
+		//pree($ret);
 		
 
 		
@@ -1705,9 +1700,7 @@
 
 		global $wp_inbox_dir;
 
-		$departments = get_inbox_departments();//get_option("wp_inbox_departments", array());
-
-		
+		$departments = get_inbox_departments();		
 
 		ob_start();
 
@@ -1873,7 +1866,7 @@
 
 <?php endif; ?>
 
-<div class="wp_inbox_message_success alert alert-success"></div>
+<div class="wp_inbox_message_success alert alert-success clear-fix"></div>
 
 </div>
 
@@ -1927,7 +1920,7 @@ else:
 
 <?php endif; ?>
 
-<div class="wp_inbox_message_success alert alert-success"></div>
+<div class="wp_inbox_message_success alert alert-success clear-fix"></div>
 
 </div>
 
@@ -1957,7 +1950,7 @@ else:
 
 <input type="hidden" id="wp_nonces" value="<?php echo wp_inbox_encode($sender_id); ?>" />
 
-<div class="wp_inbox_message_success alert alert-success"></div>
+<div class="wp_inbox_message_success alert alert-success clear-fix"></div>
 
 <?php		
 
@@ -2230,7 +2223,7 @@ else:
 
 
 
-		$ret = array('desc'=>__('Please login, only registered users allowed to contact.', 'inbox'), 'msg'=>false);
+		$ret = array('desc'=>'<strong>'.__('Sorry!', 'inbox').'</strong> '.__('Please login, only registered users are allowed to contact.', 'inbox'), 'msg'=>false);
 
 		
 
@@ -2275,6 +2268,7 @@ else:
 	
 
 	add_action( 'wp_ajax_wpinboxhelppage', 'wp_inbox_help_page' );
+	add_action( 'wp_ajax_nopriv_wpinboxhelppage', 'wp_inbox_help_page' );
 
 	
 

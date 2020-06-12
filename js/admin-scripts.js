@@ -30,7 +30,7 @@ jQuery(document).ready(function ($) {
 		}
 	});
 
-	$('.wc_settings_div a.nav-tab').click(function () {
+	$('.wpinbox_settings_div a.nav-tab').click(function () {
 		$(this).siblings().removeClass('nav-tab-active');
 		$(this).addClass('nav-tab-active');
 		$('.nav-tab-content').hide();
@@ -56,7 +56,7 @@ jQuery(document).ready(function ($) {
 			$.post(ajaxurl, data, function (response) {
 
 				$('#wp_inbox_dept_title, #wp_inbox_dept_desc').val('');
-				document.location.href = wp_inbox.this_url + '&t=' + $('.wc_settings_div a.nav-tab-active').index();
+				document.location.href = wp_inbox.this_url + '&t=' + $('.wpinbox_settings_div a.nav-tab-active').index();
 
 			});
 		}
@@ -158,15 +158,15 @@ jQuery(document).ready(function ($) {
 	var query = window.location.search.substring(1);
 	var qs = parse_query_string(query);
 	if (typeof (qs.t) != 'undefined') {
-		$('.wc_settings_div a.nav-tab').eq(qs.t).click();
+		$('.wpinbox_settings_div a.nav-tab').eq(qs.t).click();
 	}
-	if ($('.wc_settings_div').length > 0)
-		$('.wc_settings_div').show();
+	if ($('.wpinbox_settings_div').length > 0)
+		$('.wpinbox_settings_div').show();
 
-	$('.wc_settings_div').on('click', '.advance_settings ul li > a', function () {
+	$('.wpinbox_settings_div').on('click', '.advance_settings ul li > a', function () {
 		$(this).parent().find('div').toggle();
 	});
-	$('.wc_settings_div').on('click', '.advance_settings ul li > div img', function () {
+	$('.wpinbox_settings_div').on('click', '.advance_settings ul li > div img', function () {
 		window.open($(this).attr('src'));
 	});
 

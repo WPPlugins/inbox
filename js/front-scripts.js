@@ -182,7 +182,7 @@ jQuery(document).ready(function($){
 		if($.trim(wp_inbox_help_description)){
 
 			$('div.alert').fadeOut();
-
+			$('.wpinbox-errresp').remove();
 			
 
 			var wp_inbox_dept = $('#wp_inbox_dept').val();
@@ -212,13 +212,16 @@ jQuery(document).ready(function($){
 					
 
 					response = $.parseJSON(response);
-					console.log(response);
+					//console.log(response);
 					if(response.msg){
 
 						$('.wp_inbox_help_page').slideUp();
 
 						$('.alert-success').fadeIn();
 
+					}else{
+						$('<div class="alert alert-danger clear-fix wpinbox-errresp">'+response.desc+'</div>').insertAfter($('.wp_inbox_help_page'));
+						
 					}
 
 	
