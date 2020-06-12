@@ -3,7 +3,7 @@
 	Plugin Name: Inbox
 	Plugin URI: https://profiles.wordpress.org/fahadmahmood/#content-plugins
 	Description: All types of messages among users and admin including support departments are possible with this plugin.
-	Version: 1.0.7
+	Version: 1.0.8
 	Author: Fahad Mahmood
 	Author URI: http://www.androidbubble.com/blog
 	Text Domain: inbox
@@ -11,18 +11,7 @@
 	License: GPL2
 	
 	
-	This WordPress plugin is free software: you can redistribute it and/or modify
-	it under the terms of the GNU General Public License as published by
-	the Free Software Foundation, either version 2 of the License, or
-	any later version.
-	 
-	This WordPress plugin is distributed in the hope that it will be useful,
-	but WITHOUT ANY WARRANTY; without even the implied warranty of
-	MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-	GNU General Public License for more details.
-	 
-	You should have received a copy of the GNU General Public License
-	along with this WordPress plugin. If not, see http://www.gnu.org/licenses/gpl-2.0.html.
+	This WordPress plugin is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 2 of the License, or any later version. This WordPress plugin is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details. You should have received a copy of the GNU General Public License	along with this WordPress plugin. If not, see http://www.gnu.org/licenses/gpl-2.0.html.
 */
 
 	if ( ! defined( 'ABSPATH' ) ) {

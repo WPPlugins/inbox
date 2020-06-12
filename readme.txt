@@ -3,7 +3,7 @@ Contributors: fahadmahmood
 Tags: inbox, messages, users, administrators, departments, support, tickets, resolution center, disputes, alerts, chat, help desk, woocommerce, vendors
 Requires at least: 4.4
 Tested up to: 5.4
-Stable tag: 1.0.7
+Stable tag: 1.0.8
 License: GPL2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -11,10 +11,15 @@ All types of messages among users and admin including support departments are po
 
 == Description ==
 
+* Author: [Fahad Mahmood](http://www.androidbubbles.com/contact)
+
+* Project URI: <http://androidbubble.com/blog/wordpress/plugins/inbox>
+
+* License: GPL 3. See License below for copyright jots and titles.
+
+
 WooCommerce vendors can manage their own communication threads privately with this plugin. Any user who is logged in can ask a question or put any query through help section. User will select the department from list to which he has some query and provide his email which is optional and his message. These messages will appear in admin panel and will be replied by the relevant department. Admin can add new departments and can manage staff by department-wise. Admin can also view all communication threads and apply filters to give an alert.
 
-
-* Author: [Fahad Mahmood](https://profiles.wordpress.org/fahadmahmood)
  
 == Installation ==
 
@@ -90,6 +95,8 @@ If you are a seller so you can add your location by Google Maps API. Customers c
 7. Automatically added two pages, Inbox and Help with relevant short codes
 
 == Changelog ==
+= 1.0.8 =
+* A few warnings are fixed. [Thanks to @gusakdmitry]
 = 1.0.7 =
 * A few additions and imrprovements.
 = 1.0.6 =
@@ -106,6 +113,8 @@ If you are a seller so you can add your location by Google Maps API. Customers c
 * Initial Commit
 
 == Upgrade Notice ==
+= 1.0.8 =
+A few warnings are fixed.
 = 1.0.7 =
 A few additions and imrprovements.
 = 1.0.6 =
@@ -122,15 +131,4 @@ Bootstrap installation tab and WooCommerce activation check added.
 Initial Commit
 
 == License ==
-This WordPress plugin is a free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 2 of the License, or
-any later version.
- 
-This WordPress plugin is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-GNU General Public License for more details.
- 
-You should have received a copy of the GNU General Public License
-along with this WordPress plugin. If not, see http://www.gnu.org/licenses/gpl-2.0.html.
+This WordPress plugin is a free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 2 of the License, or any later version. This WordPress plugin is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details. You should have received a copy of the GNU General Public License along with this WordPress plugin. If not, see http://www.gnu.org/licenses/gpl-2.0.html.

@@ -39,7 +39,7 @@
 								
 								
 							}else{
-								$display_name = $sender->display_name;
+								$display_name = (isset($sender->display_name)?$sender->display_name:'');
 								$me = ($user_id==get_current_user_id());
 								
 							}
@@ -83,7 +83,7 @@
             
                 
                 
-                <tr><td colspan="3"><?php 
+                <!-- <tr><td colspan="3"><?php 
 				
 				if(!is_admin()){
 					//pree($sender_id);
@@ -99,7 +99,7 @@
 					}
 				}
 				
-				?></td></tr>
+				?></td></tr> -->
 			
 			
 	
@@ -112,6 +112,30 @@
 							</table>
 						</div>
 					</div>
+
+					<div class="panel-footer">
+
+					<?php 
+				
+				if(!is_admin()){
+					//pree($sender_id);
+					if($umeta_results->user_id==get_current_user_id()){
+						
+						wp_help_message_box($dept_id, $umeta_results->user_id); 
+					
+					}else{
+						//DEPARTMENT VIEW
+					
+						wp_help_message_box($umeta_results->user_id, $dept_id); 
+						
+					}
+				}
+				
+				?>
+
+					</div>
+
+
 				</div>
 				
 			</div>

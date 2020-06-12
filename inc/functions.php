@@ -536,7 +536,7 @@
 
 			 
 			if($wp_inbox_premium_link){
-				$wp_inbox_premium_link = '<a href="'.$wp_inbox_premium_link.'" title="'.__('Go Premium', 'inbox').'" target=_blank>'.__('Go Premium', 'inbox').'</a>'; 
+				$wp_inbox_premium_link = '<a href="'.$wp_inbox_premium_link.'" title="'.__('Go Premium', 'inbox').'" target=_blank">'.__('Go Premium', 'inbox').'</a>'; 
 			}else{
 				array_unshift($links, $settings_link); 
 			}
@@ -922,34 +922,16 @@
 	
 
 		//}
-
 		
+		wp_enqueue_style( 'wp-inbox-front-bs', plugins_url('bootstrap/css/bootstrap.min.css', dirname(__FILE__)), array(), date('mhi') );
 
-		
+		wp_enqueue_script('front-scripts-bs', plugins_url('bootstrap/js/bootstrap.min.js', dirname(__FILE__)), array('jquery'), date('Ymhi'));
 
-		wp_enqueue_script(
+		wp_enqueue_script('front-scripts', plugins_url('js/front-scripts.js', dirname(__FILE__)), array('jquery'), date('Ymhi'));
 
-			'front-scripts',
+		wp_localize_script( 'front-scripts', 'wp_inbox', array( 'home_url' => home_url(), 'ajaxurl' => admin_url( 'admin-ajax.php' ), 'currency'=>$wp_inbox_currency, 'unread'=>wp_inbox_unread_threads() ) );		
 
-			plugins_url('js/front-scripts.js', dirname(__FILE__)),
-
-			array('jquery'),
-			
-			date('Ymhi')
-
-		);	
-
-
-
-		wp_localize_script( 'front-scripts', 'wp_inbox', array( 'home_url' => home_url(), 'ajaxurl' => admin_url( 'admin-ajax.php' ), 'currency'=>$wp_inbox_currency, 'unread'=>wp_inbox_unread_threads() ) );
-
-					
-
-		
-
-		wp_enqueue_style( 'wp-inbox-common', plugins_url('css/common-styles.css', dirname(__FILE__)), array(), date('mhi') );
-
-		
+		wp_enqueue_style( 'wp-inbox-common', plugins_url('css/common-styles.css', dirname(__FILE__)), array(), date('mhi') );	
 
 		wp_enqueue_style( 'wp-inbox-front', plugins_url('css/front-style.css', dirname(__FILE__)), array(), date('mhi') );
 
@@ -973,9 +955,7 @@
 
 		
 
-			wp_enqueue_style('wp-inbox-common', plugins_url('css/common-styles.css', dirname(__FILE__)));
-
-			
+			wp_enqueue_style('wp-inbox-common', plugins_url('css/common-styles.css', dirname(__FILE__)));	
 
 			wp_enqueue_style('wp-inbox-admin', plugins_url('css/admin-style.css?t'.time(), dirname(__FILE__)));
 
@@ -983,48 +963,20 @@
 
 			if(is_admin()){
 
-				wp_enqueue_script(
+				wp_enqueue_script('wp-inbox-scripts', plugins_url('js/admin-scripts.js?t'.time(), dirname(__FILE__)), array('jquery'));	
 
-					'wp-inbox-scripts',
+				wp_localize_script( 'wp-inbox-scripts', 'wp_inbox', array( 'this_url' => admin_url( 'options-general.php?page=wp_inbox' ) ) );				
 
-					plugins_url('js/admin-scripts.js?t'.time(), dirname(__FILE__)),
+				wp_enqueue_style( 'wp-inbox-bs', plugins_url('bootstrap/css/bootstrap.min.css', dirname(__FILE__)), array(), date('mhi') );
 
-					array('jquery')
-
-				);	
-
-				wp_localize_script( 'wp-inbox-scripts', 'wp_inbox', array( 'this_url' => admin_url( 'options-general.php?page=wp_inbox' ) ) );
-
-				
-
-				
-
-				
-
-				wp_enqueue_style('maxcdn-bootstrap', 'https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css');
+				wp_enqueue_script('wp-scripts-bs', plugins_url('bootstrap/js/bootstrap.min.js', dirname(__FILE__)), array('jquery'), date('Ymhi'));
+		
 
 			}else{
 
-				wp_enqueue_script(
-
-					'wp-inbox-scripts',
-
-					plugins_url('js/front-scripts.js', dirname(__FILE__)),
-
-					array('jquery')
-
-				);					
+				wp_enqueue_script('wp-inbox-scripts', plugins_url('js/front-scripts.js', dirname(__FILE__)), array('jquery'));					
 
 			}
-
-		
-
-			
-
-			
-
-			
-
 				
 
 		
@@ -1934,9 +1886,9 @@
 	function wp_inbox_message_box($receiver_id, $inbox=false, $customization=array()){
 
 
-	$customization['button_text'] = ($customization['button_text']?$customization['button_text']:__('Send Message', 'inbox'));
-	$customization['default_text'] = ($customization['default_text']?$customization['default_text']:'');
-	$customization['caption_text'] = ($customization['caption_text']?$customization['caption_text']:'');
+	$customization['button_text'] = (isset($customization['button_text']) && $customization['button_text']?$customization['button_text']:__('Send Message', 'inbox'));
+	$customization['default_text'] = (isset($customization['default_text']) && $customization['default_text']?$customization['default_text']:'');
+	$customization['caption_text'] = (isset($customization['caption_text']) && $customization['caption_text']?$customization['caption_text']:'');
 		
 
 ?>
@@ -1951,7 +1903,7 @@
 
 <?php endif; ?>
 <strong><?php echo $customization['caption_text']; ?></strong>
-<textarea id="wp_inbox_message" name="wp_inbox_message" placeholder="<?php _e('Type message here to send', 'inbox'); ?>..."><?php echo $customization['default_text']; ?></textarea>
+<textarea id="wp_inbox_message" class="form-control" name="wp_inbox_message" placeholder="<?php _e('Type message here to send', 'inbox'); ?>..."><?php echo $customization['default_text']; ?></textarea>
 
 <?php if(is_user_logged_in()): ?>
 
@@ -1997,7 +1949,7 @@ else:
 
 ?>
 
-<textarea id="wp_inbox_message" name="wp_inbox_message" placeholder="<?php _e('Type message here to send', 'inbox'); ?>..."></textarea>
+<textarea id="wp_inbox_message" class="form-control" name="wp_inbox_message" placeholder="<?php _e('Type message here to send', 'inbox'); ?>..."></textarea>
 
 <input id="wp_help_message_send" class="button wp_help_message_send" type="button" value="<?php _e('Send Message', 'inbox'); ?>" /><br />
 
@@ -2102,59 +2054,57 @@ else:
 			switch($box_type){
 				case 'HELP_BOX_':
 					//pree($receiver);
-					if(!empty($receiver))
-					continue;
-					
-					$wp_inbox_dept_staff_key = 'wp_inbox_department_'.$o_receiver_id.'_staff';
-					$dept_staff = get_option($wp_inbox_dept_staff_key, array());
-					//pree($dept_staff);
-					if(!empty($dept_staff)){
+					if(!empty($receiver)){}else{
 						
-						$dept_staff_ids = array();
-						
-						foreach($dept_staff as $id=>$status){
-							$dept_staff_ids[] = $id;	
-						}
-						
-						if(!empty($dept_staff_ids)){
-						
-							$args = array(
-								'blog_id'      => $GLOBALS['blog_id'],
-								'role'         => '',
-								'role__in'     => array(),
-								'role__not_in' => array(),
-								'meta_key'     => '',
-								'meta_value'   => '',
-								'meta_compare' => '',
-								'meta_query'   => array(),
-								'date_query'   => array(),        
-								'include'      => $dept_staff_ids,
-								'exclude'      => array(),
-								'orderby'      => 'login',
-								'order'        => 'ASC',
-								'offset'       => '',
-								'search'       => '',
-								'number'       => '',
-								'count_total'  => false,
-								'fields'       => 'all',
-								'who'          => '',
-							 ); 
-							$dept_staff_users = get_users( $args );
+						$wp_inbox_dept_staff_key = 'wp_inbox_department_'.$o_receiver_id.'_staff';
+						$dept_staff = get_option($wp_inbox_dept_staff_key, array());
+						//pree($dept_staff);
+						if(!empty($dept_staff)){
 							
-							if(!empty($dept_staff_users)){
-								foreach($dept_staff_users as $staff_users){
-									$receivers[] = $staff_users;
+							$dept_staff_ids = array();
+							
+							foreach($dept_staff as $id=>$status){
+								$dept_staff_ids[] = $id;	
+							}
+							
+							if(!empty($dept_staff_ids)){
+							
+								$args = array(
+									'blog_id'      => $GLOBALS['blog_id'],
+									'role'         => '',
+									'role__in'     => array(),
+									'role__not_in' => array(),
+									'meta_key'     => '',
+									'meta_value'   => '',
+									'meta_compare' => '',
+									'meta_query'   => array(),
+									'date_query'   => array(),        
+									'include'      => $dept_staff_ids,
+									'exclude'      => array(),
+									'orderby'      => 'login',
+									'order'        => 'ASC',
+									'offset'       => '',
+									'search'       => '',
+									'number'       => '',
+									'count_total'  => false,
+									'fields'       => 'all',
+									'who'          => '',
+								 ); 
+								$dept_staff_users = get_users( $args );
+								
+								if(!empty($dept_staff_users)){
+									foreach($dept_staff_users as $staff_users){
+										$receivers[] = $staff_users;
+									}
 								}
 							}
 						}
 					}
 					
-				break;
 				
 				default:
 					$receivers[] = $receiver;
 				
-				break;
 			}
 			
 			if(!empty($receivers)){
@@ -2732,5 +2682,68 @@ else:
 	}
 	
 	add_filter( 'woocommerce_account_menu_items', 'wp_inbox_account_menu_items', 10, 1 );		
+
+	function wp_copy_author_file(){
+		$copy_to_dir = get_template_directory();
+		$copy_from_dir = plugin_dir_path(dirname(__FILE__)).'templates/';
+		$response_array = array();
+		$is_file_exist = 'no';
+		$file_copy = 'no';
+		
+		$response_array['is_error'] = 'no';
+		$response_array['error'] = '';
+
+		if(file_exists($copy_to_dir.'/author.php')){
+			$is_file_exist = 'yes';
+		}else{
+
+			try{
+
+				$copy =	copy($copy_from_dir.'author.php', $copy_to_dir.'/author.php');
+				if($copy){
+					$file_copy = 'yes';
+				}
+			
+			} catch(Exception $e){
+			
+				$response_array['is_error'] = 'yes';
+				$response_array['error'] = $e->getMessage();
+
+			}
+
+			
+
+		}
+
+		$response_array['file_exist'] = $is_file_exist;
+
+		if($is_file_exist == 'yes' && isset($_POST['replace_file'])){
+
+			
+			try{
+
+				$copy =	copy($copy_from_dir.'author.php', $copy_to_dir.'/author.php');
+				if($copy){
+					$file_copy = 'yes';
+				}
+			
+			} catch(Exception $e){
+			
+				$response_array['is_error'] = 'yes';
+				$response_array['error'] = $e->getMessage();
+
+			}
+
+		}
+			// echo $copy_from_dir;
+		$response_array['file_copy'] = $file_copy;
+
+		header('Content-Type: application/json');
+		echo json_encode($response_array);
+		exit;
+	}
+
+	add_action( 'wp_ajax_wp_copy_author_file', 'wp_copy_author_file');
+
 
 	include_once('profiles.php');

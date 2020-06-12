@@ -22,6 +22,7 @@ jQuery(document).ready(function($){
 		$(this).parent().hide();
 		
 	});
+
 	$('.wp_inbox_message_send.lin').on('click', function(){
 
 		var btn = $(this);
@@ -154,9 +155,7 @@ jQuery(document).ready(function($){
 			
 		}
 
-	}, 1000);	
-
-	
+	}, 1000);
 
 	
 
@@ -213,7 +212,7 @@ jQuery(document).ready(function($){
 					
 
 					response = $.parseJSON(response);
-
+					console.log(response);
 					if(response.msg){
 
 						$('.wp_inbox_help_page').slideUp();
@@ -246,8 +245,6 @@ jQuery(document).ready(function($){
 
 	
 
-	
-
 	$('.star').on('click', function () {
 
       $(this).toggleClass('star-checked');
@@ -261,8 +258,6 @@ jQuery(document).ready(function($){
       $(this).parents('tr').toggleClass('selected');
 
     });
-
-
 
     $('.btn-filter').on('click', function () {
 
@@ -280,11 +275,7 @@ jQuery(document).ready(function($){
 
       }
 
-    });
-
-	
-
-	
+    });	
 
 	$('.tl-messages').on('click', '.media-bodi', function(){
 

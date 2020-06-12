@@ -54,6 +54,63 @@
 
 }
 
+.wp-inbox-messages, 
+.entry-content .wp-inbox-messages,
+.entry-content .wp_inbox_help_page
+{
+	width:100%;
+	max-width: none;
+}
+
+.wp-inbox-messages table.table-filter tr td{
+	border: 1px solid #e0dede;
+}
+
+.wp-inbox-messages .panel-footer .wp_inbox_message_box_toggle_div
+{
+	clear: none;
+	margin: 0;
+	float: none;
+}
+
+.wp-inbox-messages .panel-body
+{
+	max-height: 75vh;
+	overflow-y: auto;
+}
+
+.wp-inbox-messages .panel-body::-webkit-scrollbar {
+	width: 10px;
+  }
+
+.wp-inbox-messages .panel-body::-webkit-scrollbar-thumb {
+background: rgb(139, 157, 177); 
+border-radius: 5px;
+}
+
+.wp-inbox-messages .panel-footer .wp_inbox_message_success
+{
+	margin-top: 10px;
+}
+
+
+
+.entry-content .wp_inbox_help_page .form-group
+{
+
+	margin-bottom: 20px;
+}
+
+.wp_inbox_message_box_toggle_div .button,
+.wp_help_message_send{
+
+	margin-top: 10px;
+}
+
+.wp_inbox_message_box_toggle_div .button.wp_inbox_message_cancel{
+	margin-left: 10px;
+}
+
 .wp-inbox-messages .pull-right{
 
 	margin-right:14px !important;
@@ -76,6 +133,9 @@
 	float:right;
 
 }
+
+
+
 .wp_inbox_message_box_toggle_div,
 .wp_inbox_message_box_toggle_div textarea{
 	width:100%;
@@ -104,9 +164,9 @@
 .help-dept-selection ul li{
 	list-style:none;
 }
-.form-horizontal.form-horizontal .form-group{
+/* .form-horizontal.form-horizontal .form-group{
 	margin:0;
-}
+} */
 
 ul.wp_inbox_user_strip,
 ul.wp_inbox_user_list{

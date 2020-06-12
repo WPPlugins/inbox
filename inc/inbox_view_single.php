@@ -118,7 +118,7 @@
 
                 
 
-                <tr><td colspan="3"><?php 
+                <!-- <tr><td colspan="3"><?php 
 
 				
 
@@ -128,7 +128,7 @@
 
 				if(!is_admin())
 
-				wp_inbox_message_box($sender_id, true); ?></td></tr>
+				wp_inbox_message_box($sender_id, true); ?></td></tr> -->
 
 			
 
@@ -152,6 +152,20 @@
 
 						</div>
 
+					</div>
+					<div class="panel-footer">
+						
+					<?php 
+
+				
+
+				
+
+						//pree($sender_id);
+
+						if(!is_admin())
+
+						wp_inbox_message_box($sender_id, true); ?>
 					</div>
 
 				</div>

@@ -1,446 +1,459 @@
 <div class="wp-inbox-messages">
-<?php $mail_notification = get_inbox_mail_notification(); ?>
+	<?php $mail_notification = get_inbox_mail_notification(); ?>
 
 
-<div class="container nopadding">
+	<div class="container nopadding">
 
-	<div class="row">
+		<div class="row">
+
+			<section class="content col-lg-12 nopadding">
+
+				<h1><?php _e('Conversations', 'inbox'); ?></h1>
+
+				<div class="col-md-12 nopadding">
+
+					<div class="panel panel-default">
+
+						<div class="panel-heading">
+							<div class="row">
+							<div class="col-sm-6">
+							<div class="pull-left wp_inbox_email_notifications">
+
+								<strong><?php _e('Email Notifications', 'inbox'); ?></strong>
+								<div class="onoffswitch">
+									<div class="btn-group btn-toggle">
+										<button data-switch="on" class="btn btn-xs <?php echo ($mail_notification ? 'active btn-info' : 'btn-default'); ?>"><?php _e('ON', 'inbox'); ?></button>
+										<button data-switch="off" class="btn btn-xs <?php echo (!$mail_notification ? 'active btn-info' : 'btn-default'); ?>"><?php _e('OFF', 'inbox'); ?></button>
+									</div>
+								</div>
 
 
 
-		<section class="content col-lg-12 nopadding">
+							</div>
+							</div>
+							<div class="col-sm-6">
+							<div class="pull-right">
 
-			<h1><?php _e('Conversations', 'inbox'); ?></h1>
+								<div class="btn-group">
 
-			<div class="col-md-12 nopadding">
+									<button type="button" class="btn btn-success btn-filter btn-xs" data-target="messages"><?php _e('Messages', 'inbox'); ?></button>
 
-				<div class="panel panel-default">
+									<button type="button" class="btn btn-warning btn-filter btn-xs" data-target="support"><?php _e('Support', 'inbox'); ?></button>
 
-					<div class="panel-body">
-                    
-                    <div class="pull-left wp_inbox_email_notifications">
+									<button type="button" class="btn btn-default btn-filter btn-xs" data-target="all"><?php _e('All', 'inbox'); ?></button>
 
-	<strong><?php _e('Email Notifications', 'inbox'); ?></strong>
-    <div class="onoffswitch">
-      <div class="btn-group btn-toggle"> 
-        <button data-switch="on" class="btn btn-xs <?php echo ($mail_notification?'active btn-info':'btn-default'); ?>"><?php _e('ON', 'inbox'); ?></button>
-        <button data-switch="off" class="btn btn-xs <?php echo (!$mail_notification?'active btn-info':'btn-default'); ?>"><?php _e('OFF', 'inbox'); ?></button>
-      </div>
-    </div>
-    
-   
+								</div>
 
-                    </div>
-
-						<div class="pull-right">
-
-							<div class="btn-group">
-
-								<button type="button" class="btn btn-success btn-filter btn-xs" data-target="messages"><?php _e('Messages', 'inbox'); ?></button>
-
-								<button type="button" class="btn btn-warning btn-filter btn-xs" data-target="support"><?php _e('Support', 'inbox'); ?></button>
-
-								<button type="button" class="btn btn-default btn-filter btn-xs" data-target="all"><?php _e('All', 'inbox'); ?></button>
+							</div>
+							</div>
 
 							</div>
 
 						</div>
 
-						<div class="table-container">
+						<div class="panel-body">
 
-							<table class="table table-filter tl-messages">
 
-								<tbody>
 
-<?php                                
+							<div class="table-container">
 
-                                
+								<table class="table table-filter tl-messages">
 
-				if(!empty($res)){
+									<tbody>
 
-					
+										<?php
 
-				
 
-					
 
-				foreach($res as $data):
+										if (!empty($res)) {
 
-				$str = $time = $sender_id = '';
 
-				
 
-				$meta_value = maybe_unserialize($data->meta_value);
 
-				
 
-				$last = end($meta_value);
 
-				list($str, $sender_id, $time) = $last;
 
-				
+											foreach ($res as $data) :
 
-				$other_user = (get_current_user_id()==$data->user_id?str_replace('INBOX_', '', $data->meta_key):$data->user_id);
 
-				
+												$str = $time = $sender_id = '';
 
-				
 
-				$sender = get_user_by( 'id', $other_user );
 
-				
+												$meta_value = maybe_unserialize($data->meta_value);
 
-				
 
-				$me = ($sender_id==get_current_user_id());
 
-				
+												$last = end($meta_value);
 
-				
+												list($str, $sender_id, $time) = $last;
 
-				$photo2 = get_avatar_url($other_user);				
 
-				
 
-				
+												$other_user = (get_current_user_id() == $data->user_id ? str_replace('INBOX_', '', $data->meta_key) : $data->user_id);
 
-				
 
-				$urquery = "SELECT * FROM $wpdb->usermeta WHERE (meta_key = '_unread_status_$other_user' AND user_id=".get_current_user_id().") LIMIT 1";
 
-				
 
-				
 
-				//pree($urquery);
+												$sender = get_user_by('id', $other_user);
 
-				$_unread_status = $wpdb->get_row($urquery);				
 
-							
 
-			?>
 
-            
 
-                
+												$me = ($sender_id == get_current_user_id());
 
-                
 
-<tr data-status="messages" class="<?php echo $_unread_status->meta_value?'selected':''; ?> tl-msg fi inbox" style="" data-template="<?php echo $data->umeta_id; ?>">
 
-										<td>
 
-											<div class="ckbox">
 
-												<input type="checkbox" id="checkbox<?php echo $data->umeta_id; ?>">
+												$photo2 = get_avatar_url($other_user);
 
-												<label for="checkbox<?php echo $data->umeta_id; ?>"></label>
 
-											</div>
 
-										</td>
 
-										<td>
 
-											<a href="javascript:;" class="star hide">
 
-												<i class="glyphicon glyphicon-star"></i>
 
-											</a>
+												$urquery = "SELECT * FROM $wpdb->usermeta WHERE (meta_key = '_unread_status_$other_user' AND user_id=" . get_current_user_id() . ") LIMIT 1";
 
-										</td>
 
-										<td>
 
-											<div class="media">
 
-												<a class="pull-left">
 
-													<img src="<?php echo ($photo2); ?>" class="media-photo" />
+												//pree($urquery);
 
-												</a>
+												$_unread_status = $wpdb->get_row($urquery);
 
-												<div class="media-bodi" data-href="?i=<?php echo $data->umeta_id; ?>">
 
-													<span class="media-meta pull-right"><?php echo wp_inbox_date($time); ?></span>
 
-													<h4 class="title">
+												?>
 
-														
 
-                                                        <?php echo $sender->display_name; ?>
 
-														<span class="pull-right pagado hide">(Pagado)</span>
 
-													</h4>
 
-													<p class="summary"><?php echo ($me?'Me: ':'').wp_trim_words($str, 13); ?></p>
 
-												</div>
 
-											</div>
+												<tr data-status="messages" class="<?php echo $_unread_status->meta_value ? 'selected' : ''; ?> tl-msg fi inbox" style="" data-template="<?php echo $data->umeta_id; ?>">
 
-										</td>
+													<td>
 
-									</tr>                
+														<div class="ckbox">
 
-			<?php endforeach; 
+															<input type="checkbox" id="checkbox<?php echo $data->umeta_id; ?>">
 
-			
+															<label for="checkbox<?php echo $data->umeta_id; ?>"></label>
 
-				}else{
+														</div>
 
-?>
+													</td>
 
-				<tr><td colspan="3"><?php _e('There are no messages in your inbox.', 'inbox'); ?></td></tr>
+													<td>
 
-<?php					
+														<a href="javascript:;" class="star hide">
 
-				}
+															<i class="glyphicon glyphicon-star"></i>
 
-			?>
+														</a>
 
+													</td>
 
+													<td>
 
-<?php                                
+														<div class="media">
 
-                                
+															<a class="pull-left">
 
-				if(!empty($res_help)){
+																<img src="<?php echo ($photo2); ?>" class="media-photo" />
 
-					
+															</a>
 
-				
+															<div class="media-bodi" data-href="?i=<?php echo $data->umeta_id; ?>">
 
+																<span class="media-meta pull-right"><?php echo wp_inbox_date($time); ?></span>
 
+																<h4 class="title">
 
-					
 
-				foreach($res_help as $data):
 
-				
+																	<?php echo $sender->display_name; ?>
 
-				
+																	<span class="pull-right pagado hide">(Pagado)</span>
 
-					$str = $time = $sender_id = '';
+																</h4>
 
-					
+																<p class="summary"><?php echo ($me ? 'Me: ' : '') . wp_trim_words($str, 13); ?></p>
 
-					
+															</div>
 
-					$meta_value = maybe_unserialize($data->meta_value);
+														</div>
 
-					
+													</td>
 
-					
+												</tr>
 
-					$last = end($meta_value);
+											<?php endforeach;
+											} else {
 
-					
+												?>
 
-					
+											<tr>
+												<td colspan="3"><?php _e('There are no messages in your inbox.', 'inbox'); ?></td>
+											</tr>
 
-					list($str, $sender_id, $time) = $last;
+										<?php
 
-					
+										}
 
-					
+										?>
 
-					$str = (is_array($str)?array_filter($str, 'strlen'):array($str));
 
-					
 
-					
+										<?php
 
-					$str = implode(', ', $str);
 
-					
 
-					
+										if (!empty($res_help)) {
 
-					$dept = '';
 
-					
 
-					if(!empty($depts)){
 
-						$dept = str_replace('HELP_BOX_', '', $data->meta_key);
+											function sort_by_time($a, $b)
+											{
 
-					}else{
+												$a = maybe_unserialize($a->meta_value);
+												$b = maybe_unserialize($b->meta_value);
 
-						//$dept = $data->user_id;
+												$last_a = end($a);
+												$last_b = end($b);
 
-					}
+												list($str_a, $sender_id_a, $time_a) = $last_a;
+												list($str_b, $sender_id_b, $time_b) = $last_b;
 
-					
+												return $time_b - $time_a;
+											}
 
-					$other_user = (get_current_user_id()==$data->user_id?str_replace('HELP_BOX_', '', $data->meta_key):$data->user_id);
+											usort($res_help, 'sort_by_time');
 
-					//pree($other_user);
 
-					
+											foreach ($res_help as $data) :
 
-					$sender = get_user_by( 'id', $other_user );
 
-					
 
-					
 
-					$me = ($sender_id==get_current_user_id());
 
-					
 
-					
+												$str = $time = $sender_id = '';
 
-					$photo2 = get_avatar_url($other_user);			
 
-					
 
-					
 
-					$dept_data = get_option(wp_inbox_option_by_id(($dept!=''?$dept:$other_user)));
+												$meta_value = maybe_unserialize($data->meta_value);
 
-					//pree($dept_data);
 
-					list($dept_name, $dept_desc) = $dept_data;
 
-					
 
-					
 
-					if(empty($depts))
+												$last = end($meta_value);
 
-					$urquery = "SELECT * FROM $wpdb->usermeta WHERE (meta_key = '_unread_status_".$other_user."' AND user_id=".get_current_user_id().") LIMIT 1";
 
-					else
 
-					$urquery = "SELECT * FROM $wpdb->usermeta WHERE (meta_key = '_unread_status_".$other_user."' AND user_id=$dept) LIMIT 1";
 
-					
 
-					//pree($urquery);
+												list($str, $sender_id, $time) = $last;
 
-					
 
-					$_unread_status = $wpdb->get_row($urquery);
 
-					
 
-					
 
-					//pree($_unread_status);
+												$str = (is_array($str) ? array_filter($str, 'strlen') : array($str));
 
-							
 
-			?>
 
-            
 
-                
 
-                
+												$str = implode(', ', $str);
 
-<tr data-status="support" class="<?php echo $_unread_status->meta_value?'selected':''; ?> tl-msg fi help" style="" data-template="<?php echo $data->umeta_id; ?>">
 
-										<td>
 
-											<div class="ckbox">
 
-												<input type="checkbox" id="checkbox<?php echo $data->umeta_id; ?>">
 
-												<label for="checkbox<?php echo $data->umeta_id; ?>"></label>
+												$dept = '';
 
-											</div>
 
-										</td>
 
-										<td>
+												if (!empty($depts)) {
 
-											<a href="javascript:;" class="star">
+													$dept = str_replace('HELP_BOX_', '', $data->meta_key);
+												} else {
 
-												<i class="glyphicon glyphicon-star"></i>
+													//$dept = $data->user_id;
 
-											</a>
+												}
 
-										</td>
 
-										<td>
+												$other_user = (get_current_user_id() == $data->user_id ? str_replace('HELP_BOX_', '', $data->meta_key) : $data->user_id);
 
-											<div class="media">
+												//pree($other_user);
 
-												<a class="pull-left">
 
-													<img src="<?php echo ($photo2); ?>" class="media-photo" />
 
-												</a>
+												$sender = get_user_by('id', $other_user);
 
-												<div class="media-bodi" data-href="?h=<?php echo $data->umeta_id; ?>">
 
-													<span class="media-meta pull-right"><?php echo wp_inbox_date($time); ?></span>
 
-													<h4 class="title" title="<?php echo $dept_desc; ?>">
 
-														
 
-                                                        <?php echo $dept_name; ?>
+												$me = ($sender_id == get_current_user_id());
 
-														<span class="pull-right pagado hide">(Pagado)</span>
 
-													</h4>
 
-													<p class="summary"><?php echo ($me?'Me: ':'').$str; ?></p>
 
-												</div>
 
-											</div>
+												$photo2 = get_avatar_url($other_user);
 
-										</td>
 
-									</tr>                
 
-			<?php endforeach; 
 
-			
 
-				}
+												$dept_data = get_option(wp_inbox_option_by_id(($dept != '' ? $dept : $other_user)));
 
-				
+												//pree($dept_data);
 
-			?>            
+												list($dept_name, $dept_desc) = $dept_data;
 
-			
 
-			
 
-	
 
-    						
 
-								
+												if (empty($depts))
 
-								</tbody>
+													$urquery = "SELECT * FROM $wpdb->usermeta WHERE (meta_key = '_unread_status_" . $other_user . "' AND user_id=" . get_current_user_id() . ") LIMIT 1";
 
-							</table>
+												else
+
+													$urquery = "SELECT * FROM $wpdb->usermeta WHERE (meta_key = '_unread_status_" . $other_user . "' AND user_id=$dept) LIMIT 1";
+
+
+
+												//pree($urquery);
+
+
+
+												$_unread_status = $wpdb->get_row($urquery);
+
+
+
+
+
+												//pree($_unread_status);
+
+
+
+												?>
+
+
+
+
+
+
+
+												<tr data-status="support" class="<?php echo $_unread_status->meta_value ? 'selected' : ''; ?> tl-msg fi help" style="" data-template="<?php echo $data->umeta_id; ?>">
+
+													<td>
+
+														<div class="ckbox">
+
+															<input type="checkbox" id="checkbox<?php echo $data->umeta_id; ?>">
+
+															<label for="checkbox<?php echo $data->umeta_id; ?>"></label>
+
+														</div>
+
+													</td>
+
+													<td>
+
+														<a href="javascript:;" class="star">
+
+															<i class="glyphicon glyphicon-star"></i>
+
+														</a>
+
+													</td>
+
+													<td>
+
+														<div class="media">
+
+															<a class="pull-left">
+
+																<img src="<?php echo ($photo2); ?>" class="media-photo" />
+
+															</a>
+
+															<div class="media-bodi" data-href="?h=<?php echo $data->umeta_id; ?>">
+
+																<span class="media-meta pull-right"><?php echo wp_inbox_date($time); ?></span>
+
+																<h4 class="title" title="<?php echo $dept_desc; ?>">
+
+
+
+																	<?php echo $dept_name; ?>
+
+																	<span class="pull-right pagado hide">(Pagado)</span>
+
+																</h4>
+
+																<p class="summary"><?php echo ($me ? 'Me: ' : '') . $str; ?></p>
+
+															</div>
+
+														</div>
+
+													</td>
+
+												</tr>
+
+										<?php endforeach;
+										}
+
+
+
+										?>
+
+
+
+
+
+
+
+
+
+
+
+									</tbody>
+
+								</table>
+
+							</div>
 
 						</div>
 
 					</div>
 
+
+
 				</div>
 
-				
+			</section>
 
-			</div>
-
-		</section>
-
-		
+		</div>
 
 	</div>
-
-</div>
-
-
 
 </div>
 
