@@ -536,7 +536,8 @@
 
 			 
 			if($wp_inbox_premium_link){
-				$wp_inbox_premium_link = '<a href="'.$wp_inbox_premium_link.'" title="'.__('Go Premium', 'inbox').'" target=_blank">'.__('Go Premium', 'inbox').'</a>'; 
+				$wp_inbox_premium_link = '<a href="'.$wp_inbox_premium_link.'" title="'.__('Go Premium', 'inbox').'" target="_blank">'.__('Go Premium', 'inbox').'</a>'; 
+				array_unshift($links, $settings_link, $wp_inbox_premium_link); 
 			}else{
 				array_unshift($links, $settings_link); 
 			}
@@ -761,10 +762,7 @@
 
 				   update_option($wp_inbox_dept_staff_key, $wp_inbox_dept);
 
-				   
-
 				   //pree($_POST);
-
 			   
 
 			   }
@@ -782,13 +780,6 @@
 		
 
 		if(!empty($_POST) && isset($_POST['wp_inbox_gplus_api'])){
-
-			 
-
-
-
-
-			
 
 				
 
@@ -853,8 +844,7 @@
 
 	
 
-	add_action('init', 'wp_inbox_init');	
-
+	add_action('init', 'wp_inbox_init');
 	
 
 
@@ -899,49 +889,76 @@
 
 		
 
-		global $wp_inbox_pages, $wp_inbox_currency;
+		global $wp_inbox_pages, $wp_inbox_currency, $wpdb, $post, $wp_inbox_pro, $is_chat_ajax_based;
 
-		
+
+        $inbox_page = 'no';
+
+        if($post && $post->post_type == 'page'&& has_shortcode($post->post_content, 'WP-INBOX')){
+
+            $inbox_page = 'yes';
+        }
+
 
 		$wp_ca_get_pages = function_exists('wp_ca_get_pages')?wp_ca_get_pages():array();
 
 		
 
-		//pree($wp_ca_get_pages);exit;
-
-		
-
-		
-
-		
-
-		//if(empty($_POST) && get_the_ID() && in_array(get_the_ID(), $wp_inbox_pages) || is_product() || array_key_exists(get_the_ID(), $wp_ca_get_pages)){
+		//pree($wp_ca_get_pages);exit;		//if(empty($_POST) && get_the_ID() && in_array(get_the_ID(), $wp_inbox_pages) || is_product() || array_key_exists(get_the_ID(), $wp_ca_get_pages)){
 
 		
 
 	
 
 		//}
-		
-		wp_enqueue_style( 'wp-inbox-front-bs', plugins_url('bootstrap/css/bootstrap.min.css', dirname(__FILE__)), array(), date('mhi') );
+
+        wp_enqueue_script('date-scripts', plugins_url('js/date.js', dirname(__FILE__)), array('jquery'), date('Ymhi'));
+
+        wp_enqueue_style( 'wp-inbox-front-bs', plugins_url('bootstrap/css/bootstrap.min.css', dirname(__FILE__)), array(), date('mhi') );
 
 		wp_enqueue_script('front-scripts-bs', plugins_url('bootstrap/js/bootstrap.min.js', dirname(__FILE__)), array('jquery'), date('Ymhi'));
 
-		wp_enqueue_script('front-scripts', plugins_url('js/front-scripts.js', dirname(__FILE__)), array('jquery'), date('Ymhi'));
 
-		wp_localize_script( 'front-scripts', 'wp_inbox', array( 'home_url' => home_url(), 'ajaxurl' => admin_url( 'admin-ajax.php' ), 'currency'=>$wp_inbox_currency, 'unread'=>wp_inbox_unread_threads() ) );		
+        if($wp_inbox_pro && !$is_chat_ajax_based){
+
+            wp_enqueue_script('chat-scripts', plugins_url('pro/chat.js', dirname(__FILE__)), array('jquery'), date('Ymhi'));
+
+
+        }
+
+		wp_enqueue_script('front-scripts', plugins_url('js/front-scripts.js', dirname(__FILE__)), array('jquery'), date('Ymhi'));
 
 		wp_enqueue_style( 'wp-inbox-common', plugins_url('css/common-styles.css', dirname(__FILE__)), array(), date('mhi') );	
 
 		wp_enqueue_style( 'wp-inbox-front', plugins_url('css/front-style.css', dirname(__FILE__)), array(), date('mhi') );
 
-		
+        $sender_receiver = wp_inbox_enqueue_chat_ids();
+        $sender_receiver = $sender_receiver ?? array();
 
-		
+        $translation_array = array(
 
-	
+            'home_url' => home_url(),
+            'ajaxurl' => admin_url( 'admin-ajax.php' ),
+            'currency'=>$wp_inbox_currency,
+            'unread'=>wp_inbox_unread_threads(),
+            'sender_id' => $sender_receiver['sender_id'] ?? -1,
+            'receiver_id' => $sender_receiver['receiver_id'] ?? -1,
+            'is_inbox_page' => $inbox_page,
+            'is_pro' => $wp_inbox_pro,
+            'is_chat_ajax_based' => $is_chat_ajax_based,
 
-	}
+        );
+
+
+        $pro_array = function_exists('wp_inbox_get_pro_array') ? wp_inbox_get_pro_array() : array();
+
+
+
+        $translation_array = array_merge($translation_array, $pro_array);
+        wp_localize_script( 'date-scripts', 'wp_inbox', $translation_array );
+
+
+    }
 
 	
 
@@ -963,9 +980,14 @@
 
 			if(is_admin()){
 
+			    $translation_array = array(
+			            'this_url' => admin_url( 'options-general.php?page=wp_inbox' ),
+                        'wp_inbox_nonce_field' => wp_create_nonce('wp_inbox_nonce_action'),
+                );
+
 				wp_enqueue_script('wp-inbox-scripts', plugins_url('js/admin-scripts.js?t'.time(), dirname(__FILE__)), array('jquery'));	
 
-				wp_localize_script( 'wp-inbox-scripts', 'wp_inbox', array( 'this_url' => admin_url( 'options-general.php?page=wp_inbox' ) ) );				
+				wp_localize_script( 'wp-inbox-scripts', 'wp_inbox', $translation_array );
 
 				wp_enqueue_style( 'wp-inbox-bs', plugins_url('bootstrap/css/bootstrap.min.css', dirname(__FILE__)), array(), date('mhi') );
 
@@ -1323,6 +1345,23 @@
 			$id = isset($_GET['i'])?esc_attr($_GET['i']):0;
 
 			$hid = isset($_GET['h'])?esc_attr($_GET['h']):0;
+
+
+
+			if(function_exists('wp_inbox_get_live_chat_meta_id')){
+
+                $chat_meta_id = wp_inbox_get_live_chat_meta_id();
+
+                if($hid == 0 && isset($_GET['receiver_h'])){
+                    $hid = $chat_meta_id;
+                }
+
+                if($id ==0 && isset($_GET['receiver_i'])){
+                    $id = $chat_meta_id;
+                }
+            }
+
+
 
 			
 
@@ -1728,7 +1767,7 @@
 
 	function wp_inbox_date($t){
 
-		return date('d M, Y h:i:s A', $t);
+		return date('d M, Y h:i A', $t);
 
 	}
 
@@ -1879,6 +1918,7 @@
 	function wp_inbox_message_box($receiver_id, $inbox=false, $customization=array()){
 
 
+
 	$customization['button_text'] = (isset($customization['button_text']) && $customization['button_text']?$customization['button_text']:__('Send Message', 'inbox'));
 	$customization['default_text'] = (isset($customization['default_text']) && $customization['default_text']?$customization['default_text']:'');
 	$customization['caption_text'] = (isset($customization['caption_text']) && $customization['caption_text']?$customization['caption_text']:'');
@@ -1963,6 +2003,7 @@ else:
 
 		$o_message = (is_array($str_arr)?array_filter($str_arr, 'strlen'):array($str_arr));
 
+
 		//pree($str_arr);
 		//pree("$obj_id, $user_id, $box_type");
 		$ret = false;
@@ -1973,9 +2014,9 @@ else:
 
 			$user_id = ($user_id?$user_id:get_current_user_id());
 
-			
 
-			//pree($obj_id);pree($user_id);exit;
+
+            //pree($obj_id);pree($user_id);exit;
 
 			
 
@@ -1983,7 +2024,6 @@ else:
 
 			$receiver_id = $obj_id;
 
-			
 
 			$key = $box_type.$sender_id;			
 
@@ -2137,13 +2177,17 @@ else:
 		$ret = __('Please wait, there is some problem in the system.', 'inbox');
 
 		$obj_id = wp_inbox_decode($_POST['obj_id']);
+
+
+
 		
 		if(!strpos($_POST['wp_inbox_ref_link'], '/inbox'))
 		$_POST['wp_inbox_message'] .= '<br /><br /><a target="_blank" href="'.$_POST['wp_inbox_ref_link'].'">'.$_POST['wp_inbox_ref_link'].'</a>';
 
 		$ret = $obj_id;
 
-		
+
+
 
 		$updated = update_wp_inbox($obj_id, nl2br($_POST['wp_inbox_message']), get_current_user_id());
 
@@ -2182,6 +2226,8 @@ else:
 		$obj_id = wp_inbox_decode($_POST['obj_id']);
 
 		$obj_id2 = wp_inbox_decode($_POST['obj_id2']);
+
+
 
 		$ret = $obj_id;
 
@@ -2238,8 +2284,6 @@ else:
 			$wp_inbox_help_subject = esc_attr($_POST['wp_inbox_help_subject']);
 
 			$wp_inbox_help_description = nl2br(esc_attr($_POST['wp_inbox_help_description']));
-
-			
 
 			
 
@@ -2738,6 +2782,154 @@ else:
 	}
 
 	add_action( 'wp_ajax_wp_copy_author_file', 'wp_copy_author_file');
+
+
+
+
+
+
+
+    if(!function_exists('wp_inbox_enqueue_chat_ids')){
+        function wp_inbox_enqueue_chat_ids(){
+
+            global $wpdb;
+
+            $receiver_h = isset($_GET['receiver_h']);
+
+            $receiver_i = isset($_GET['receiver_i']);
+
+
+            $h = isset($_GET['h']);
+
+            $i = isset($_GET['i']);
+
+            $get_array = array($receiver_h, $receiver_i, $h, $i);
+
+
+            if(!in_array(true, $get_array)) return;
+
+
+            $receiver_h  = $receiver_h ? esc_attr__($_GET['receiver_h']) : '';
+            $receiver_i  = $receiver_i ? esc_attr__($_GET['receiver_i']) : '';
+
+
+            $current_user_id = get_current_user_id();
+
+
+            if($receiver_h || $receiver_i){
+
+                if($receiver_h){
+
+                    $query_option = "SELECT * FROM $wpdb->options WHERE option_id = $receiver_h";
+                    $row = $wpdb->get_row($query_option);
+                    if(is_null($row)) return false;
+                    $receiver_id = esc_attr($_GET['receiver_h']);
+
+                }else{
+
+
+                    $user = get_user_by('id', $receiver_i);
+
+                    if(!$user) return;
+
+                    $receiver_id = esc_attr($_GET['receiver_i']);
+                }
+
+                $sender_id = $current_user_id;
+
+                return array('sender_id' => $sender_id, 'receiver_id' => $receiver_id);
+
+            }
+
+
+
+            if($h || $i){
+
+                $meta_id = $h ? esc_attr($_GET['h']) : esc_attr($_GET['i']);
+                $query_meta = "SELECT * FROM $wpdb->usermeta WHERE umeta_id = $meta_id";
+
+                $meta_row = $wpdb->get_row($query_meta);
+
+                if(is_null($meta_row)) {return;}
+
+
+                $user_id = $meta_row->user_id;
+                $meta_key = $meta_row->meta_key;
+
+
+                if($h){
+
+                    $receiver_id = str_replace('HELP_BOX_', '', $meta_key);
+
+                }else{
+
+                    $receiver_id = str_replace('INBOX_', '', $meta_key);
+                }
+
+
+                $sender_id = $current_user_id == $user_id ? $current_user_id : $receiver_id;
+                $receiver_id = $current_user_id == $user_id ? $receiver_id : $user_id;
+
+                return array('sender_id' => $sender_id, 'receiver_id' => $receiver_id);
+
+            }
+
+            //result from here
+
+
+
+        }
+    }
+
+
+
+    add_action('wp_ajax_wp_inbox_ajax_save_settings', 'wp_inbox_ajax_save_settings');
+
+    if(!function_exists('wp_inbox_ajax_save_settings')){
+
+        function wp_inbox_ajax_save_settings(){
+
+            if(isset($_POST['wp_inbox_live_chat_settings'])){
+
+
+                if (
+
+                    ! isset( $_POST['wp_inbox_nonce_field'] )
+
+                    || ! wp_verify_nonce( $_POST['wp_inbox_nonce_field'], 'wp_inbox_nonce_action' )
+
+                ) {
+
+
+
+                    _e( 'Sorry, your nonce did not verify.', 'inbox');
+
+                    exit;
+
+
+
+                } else {
+
+
+
+                        $wp_inbox_live_chat_settings = wp_inbox_sanitize_text_or_array_field($_POST['wp_inbox_live_chat_settings']);
+                        $result = update_option('wp_inbox_live_chat_settings', $wp_inbox_live_chat_settings);
+
+                        echo $result ? 'saved' : '';
+
+
+
+                }
+
+            }
+
+            wp_die();
+
+        }
+    }
+
+
+
 
 
 	include_once('profiles.php');

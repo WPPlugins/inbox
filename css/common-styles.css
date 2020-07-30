@@ -324,3 +324,49 @@
 .clear-fix{
 	clear:both;
 }
+
+#wp_inbox_chat_notify{
+
+	position: fixed;
+	bottom: 20px;
+	right: 20px;
+	width: 300px;
+	height: 100px;
+	background-color: #12368e;
+	z-index: 9999999999;
+	border-radius: 10px;
+	display: none;
+}
+
+#wp_inbox_chat_notify .title{
+	color: white;
+	margin: 10px 0 5px 10px;
+	font-size: 20px;
+}
+
+#wp_inbox_chat_notify .msg{
+	color: white;
+	margin: 10px 10px 5px 10px;
+	font-size: 15px;
+}
+
+#wp_inbox_chat_notify .msg a{
+	color: white;
+	font-size: 15px;
+	text-decoration: underline;
+}
+
+#wp_inbox_chat_notify span{
+	color: white;
+	font-size: 25px;
+	position: absolute;
+	right: 10px;
+	top: 0px;
+	display: inline-block;
+	cursor: pointer;
+	user-select: none;
+}
+
+.wp_inbox_message_success{
+	margin-top: 10px;
+}

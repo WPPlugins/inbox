@@ -1,8 +1,13 @@
 // JavaScript Document
 
+
+
+inbox_ws = typeof  inbox_ws == 'undefined' ? false : inbox_ws;
+
+
 jQuery(document).ready(function($){
 
-	
+
 
 	$('.wp_inbox_message_box_toggle').click(function(){
 
@@ -18,8 +23,10 @@ jQuery(document).ready(function($){
 
 
 	$('.wp_inbox_message_cancel').on('click', function(){
+
 		$('.wp_inbox_message_box_toggle, .request_custom').show();
 		$(this).parent().hide();
+		$('.wp_inbox_message_success').html('').hide();
 		
 	});
 
@@ -45,15 +52,31 @@ jQuery(document).ready(function($){
 
 			};
 
-	
+			if(wp_inbox.receiver_id != -1){
+				data.obj_id = btoa(wp_inbox.receiver_id);
+			}
 
+
+			if(typeof wp_inbox_send_msg == 'function' && inbox_ws != false){
+
+				wp_inbox_send_msg($);
+
+			}
+
+			$('#wp_inbox_message').val('');
 			$.post(wp_inbox.ajaxurl, data, function(response) {
 
 				
 
 				btn.parents().eq(1).find('textarea[name="wp_inbox_message"]').val('');
 
-				btn.parents().eq(1).find('.wp_inbox_message_success').html(response).show().delay(60000).fadeOut();
+
+
+				if(wp_inbox.is_chat_ajax_based || inbox_ws == false || wp_inbox.is_inbox_page != 'yes' || !wp_inbox.is_pro) {
+
+					btn.parents().eq(1).find('.wp_inbox_message_success').html(response).show().delay(60000).fadeOut();
+
+				}
 
 				btn.parents().eq(1).find('.wp_inbox_message_box_toggle').delay(60000).fadeIn();
 
@@ -124,23 +147,37 @@ jQuery(document).ready(function($){
 
 			};
 
-	
 
+
+
+			if(typeof  wp_inbox_send_msg == 'function' && inbox_ws != false){
+
+				wp_inbox_send_msg($);
+
+			}
+
+			$('#wp_inbox_message').val('');
 			$.post(wp_inbox.ajaxurl, data, function(response) {
 
-				
 
-				$('textarea[name="wp_inbox_message"]').val('');
 
-				$('.wp_inbox_message_success').html(response).show().delay(20000).fadeOut();
+				if(wp_inbox.is_chat_ajax_based || inbox_ws == false || !wp_inbox.is_pro) {
+
+					$('.wp_inbox_message_success').html(response).show().delay(20000).fadeOut();
+
+				}
 
 				setTimeout(function(){
 
-					window.location.reload();
+					if(wp_inbox.is_chat_ajax_based || inbox_ws == false || !wp_inbox.is_pro){
+
+						window.location.reload();
+
+					}
 
 				}, 6000);
 
-				
+
 
 			});
 
@@ -329,7 +366,11 @@ jQuery(document).ready(function($){
 		$('[aria-labelledby="'+id+'"]').toggle();
 	});
 
-			
+
+	if(typeof wp_inbox_ready_function == 'function'){
+
+		wp_inbox_ready_function($)
+	}
 
 });
 

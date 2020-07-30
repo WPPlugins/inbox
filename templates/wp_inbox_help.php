@@ -6,9 +6,10 @@
   </div>
 
   <div class="form-group">
-    <div class="dropdown help-dept-selection">
-      <button class="btn btn-danger btn-sm" type="button" data-toggle="dropdown"><?php _e('Select the relevant department', 'inbox'); ?>
-        <span class="caret"></span></button>
+    <div class="dropdown help-dept-selection department-dropdown">
+      <button class="btn btn-danger btn-sm " type="button" data-toggle="dropdown"><?php _e('Select the relevant department', 'inbox'); ?>
+        <span class="caret"></span>
+      </button>
       <ul class="dropdown-menu">
         <?php
         $items = array();
@@ -27,6 +28,12 @@
       </ul>
     </div>
   </div>
+
+    <div class="alert alert-success hides clear-fix dp_online_alert my-3">
+        <strong class="dp_name"></strong>
+        <?php _e(' department is online now ', 'inbox'); ?>
+        <a href=""><?php _e('Click Here ', 'inbox'); ?></a><?php _e('for live chat or leave a message below.', 'inbox'); ?>
+    </div>
 
   <div class="form-group <?php echo (is_user_logged_in() ? 'hide' : ''); ?>">
     <label for="wp_inbox_help_email"><?php _e('Email address', 'inbox'); ?></label>

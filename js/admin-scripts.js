@@ -233,6 +233,47 @@ jQuery(document).ready(function ($) {
 	});
 
 
+	$('.live_chat_settings_container input:checkbox.live_chat_settings').on('change', function(){
+
+		var wp_inbox_live_chat_settings =  {};
+		var checkboxes = $('.live_chat_settings_container input:checkbox.live_chat_settings');
+		var success_msg = $('.live_chat_settings_container .success_msg');
+
+		$.each(checkboxes, function(){
+
+			var value = $(this).prop('checked') ? 'on' : 'off';
+			var name = $(this).prop('name');
+
+			wp_inbox_live_chat_settings[name] = value;
+
+
+		});
+
+
+
+		var data = {
+			'action' : 'wp_inbox_ajax_save_settings',
+			'wp_inbox_live_chat_settings': wp_inbox_live_chat_settings,
+			'wp_inbox_nonce_field' : wp_inbox.wp_inbox_nonce_field
+
+		}
+
+		$.post(ajaxurl, data, function(response, code){
+
+			if(code == 'success' && response == 'saved'){
+
+				success_msg.show();
+
+				setTimeout(function(){
+					success_msg.fadeOut();
+				}, 5000);
+
+			}
+		});
+
+	});
+
+
 
 	
 });

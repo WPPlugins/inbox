@@ -8,7 +8,7 @@
 
 
 
-	global $wpdb, $wp_inbox_data, $wp_inbox_pro, $wp_inbox_pages, $wp_inbox_required_plugins, $wp_inbox_all_plugins, $wp_inbox_plugins_activated;
+	global $wpdb, $wp_inbox_data, $wp_inbox_pro, $wp_inbox_pages, $wp_inbox_required_plugins, $wp_inbox_all_plugins, $wp_inbox_plugins_activated, $wp_inbox_url, $wp_inbox_premium_link;
 
 	
 
@@ -57,7 +57,9 @@
 
             
             <a class="nav-tab"><?php _e("Advance Settings", 'inbox'); ?></a>
-            
+
+            <a class="nav-tab"><?php _e("Live Chat", 'inbox'); ?></a>
+
 
         </div>      
 
@@ -140,12 +142,17 @@
 </table>	
 
 
+<?php if(!$wp_inbox_pro): ?>
+<?php 
+		$banners  = array('banner-1.png', 'banner-0.gif'); 
+		$banner_index = array_rand($banners);
+		
 
+?>
 
+<a href="<?php echo $wp_inbox_premium_link; ?>" target="_blank"><img src="<?php echo $wp_inbox_url; ?>/img/<?php echo $banners[$banner_index]; ?>" style="max-width:70%; margin:60px auto 0 auto" /></a>
 
-
-
-
+<?php endif; ?>
 
 </form>
 
@@ -242,7 +249,7 @@
 
 			$sender = get_user_by('id', $sender_id);
 
-			$sender_name = $sender->display_name;
+			$sender_name = is_object($sender) ? $sender->display_name : '';
 
 			
 
@@ -428,7 +435,7 @@
 
 <div class="wp_inbox_notes">
 
-<?php _e('You may define different departments and assign your staff accordingly.', 'inbox'); ?>
+<?php _e('You may define different departments and assign your staff accordingly to manage support tickets', 'inbox'); ?> <a href="https://www.youtube.com/embed/VxPdVqViD9Y" target="_blank" style="float:right;"><?php _e('Video Tutorial', 'inbox'); ?></a>
 
 </div>
 
@@ -829,6 +836,25 @@ if(!empty($wp_inbox_required_plugins)){
 
 <a class="btn btn-primary wp_copy_author" ><?php _e('Copy', 'inbox'); ?> <?php _e('Author', 'inbox'); ?>.php</a>
 </form>
+
+<div class="nav-tab-content hides live_chat_settings_container">
+    <h3><?php _e('Live Chat Settings', 'inbox'); ?></h3>
+
+    <?php
+
+        global  $is_chat_ajax_based;
+
+    ?>
+
+    <div class="alert alert-success success_msg" style="display: none;">
+        <?php _e('Settings saved successfully.', 'inbox'); ?>
+    </div>
+
+    <label for="wp_inbox_ajax_based_chat"><?php _e('Ajax based chat', 'inbox'); ?></label>
+    <input type="checkbox" <?php echo $is_chat_ajax_based ? 'checked' : ''; ?>  name="wp_inbox_ajax_based_chat" id="wp_inbox_ajax_based_chat" class="live_chat_settings" title="<?php _e('If checkbox is checked messages will send through ajax and on each message page will refresh.', 'inbox'); ?>">
+
+
+</div>
 
 
 

@@ -1,19 +1,22 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2019-03-12 09:08+0500\n"
-"PO-Revision-Date: 2019-03-12 09:09+0500\n"
+"POT-Creation-Date: 2020-07-24 10:29+0500\n"
+"PO-Revision-Date: 2020-07-24 10:29+0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 2.2.1\n"
-"X-Poedit-Basepath: ..\n"
+"X-Generator: Poedit 2.3.1\n"
+"X-Poedit-Basepath: H:/wamp64/www/plugins/inbox\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Poedit-KeywordsList: __;_e\n"
-"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPath-0: inc\n"
+"X-Poedit-SearchPath-1: pro/inbox-pro.php\n"
+"X-Poedit-SearchPath-2: index.php\n"
+"X-Poedit-SearchPath-3: pro/templates\n"
 
 #: inc/functions.php:143
 msgid "You've received a message from"
@@ -28,17 +31,17 @@ msgid ""
 "Terms of Service reminder: Providing email, Skype, or phone number is only "
 "allowed if it is needed as part of the service."
 msgstr ""
-"Rappel des conditions d'utilisation: la fourniture d'un courrier "
-"électronique, de Skype ou d'un numéro de téléphone n'est autorisée que si "
-"cela est nécessaire dans le cadre du service."
+"Rappel des conditions d'utilisation: fournir un e-mail, un Skype ou un "
+"numéro de téléphone n'est autorisé que si cela est nécessaire dans le cadre "
+"du service."
 
 #: inc/functions.php:203
 msgid "Otherwise, all communication must go through "
-msgstr "Sinon, toutes les communications doivent passer par "
+msgstr "Sinon, toute communication doit passer par "
 
 #: inc/functions.php:229
 msgid "Threads"
-msgstr "Les fils"
+msgstr "Fils"
 
 #: inc/functions.php:261 inc/functions.php:475 inc/inbox_settings.php:5
 msgid "You do not have sufficient permissions to access this page."
@@ -47,7 +50,7 @@ msgstr ""
 
 #: inc/functions.php:525 inc/inbox_settings.php:37
 msgid "Settings"
-msgstr "Réglages"
+msgstr "Paramètres"
 
 #: inc/functions.php:539
 msgid "Go Premium"
@@ -55,74 +58,72 @@ msgstr "Passer en Premium"
 
 #: inc/functions.php:684 inc/functions.php:730 inc/functions.php:805
 msgid "Sorry, your nonce did not verify."
-msgstr "Désolé, votre nonce n'a pas vérifié."
+msgstr "Désolé, votre nonce n'a pas été vérifié."
 
-#: inc/functions.php:1437 inc/functions.php:1579
-msgid "Back"
-msgstr "Retour"
-
-#: inc/functions.php:1453 inc/functions.php:1643
+#: inc/functions.php:1402 inc/functions.php:1590
 msgid "Sorry, you are not allowed to access this thread."
-msgstr "Désolé, vous n'êtes pas autorisé à accéder à ce fil."
+msgstr "Désolé, vous n'êtes pas autorisé à accéder à ce fil de discussion."
 
-#: inc/functions.php:1679 inc/functions.php:1695
+#: inc/functions.php:1626 inc/functions.php:1642
 msgid "Sorry, you are not allowed to access the premium features."
 msgstr ""
 "Désolé, vous n'êtes pas autorisé à accéder aux fonctionnalités premium."
 
-#: inc/functions.php:1882
+#: inc/functions.php:1827
 msgid "Contact"
 msgstr "Contact"
 
-#: inc/functions.php:1908 inc/functions.php:1954 inc/functions.php:2000
+#: inc/functions.php:1853 inc/functions.php:1899 inc/functions.php:1945
 msgid "Type message here to send"
-msgstr "Tapez le message ici pour envoyer"
+msgstr "Tapez le message ici pour l'envoyer"
 
-#: inc/functions.php:1910 inc/functions.php:1937 inc/functions.php:2002
+#: inc/functions.php:1855 inc/functions.php:1882 inc/functions.php:1947
 msgid "Send Message"
 msgstr "Envoyer le message"
 
-#: inc/functions.php:1910 inc/functions.php:1958
+#: inc/functions.php:1855 inc/functions.php:1903
 msgid "Cancel"
 msgstr "Annuler"
 
-#: inc/functions.php:1948
+#: inc/functions.php:1893
 msgid "Contact Seller"
 msgstr "Contacter le vendeur"
 
-#: inc/functions.php:1966
+#: inc/functions.php:1911
 msgid "Login to Send Message"
 msgstr "Connectez-vous pour envoyer un message"
 
-#: inc/functions.php:2194 inc/functions.php:2237 inc/functions.php:2553
+#: inc/functions.php:2137 inc/functions.php:2180 inc/functions.php:2497
 msgid "Please wait, there is some problem in the system."
 msgstr "Veuillez patienter, il y a un problème dans le système."
 
-#: inc/functions.php:2211 inc/functions.php:2255 inc/functions.php:2309
+#: inc/functions.php:2154 inc/functions.php:2198 inc/functions.php:2252
 msgid "Your message has been sent successfully."
 msgstr "Votre message a été envoyé avec succès."
 
-#: inc/functions.php:2283
-msgid "Please login, only registered users allowed to contact."
-msgstr ""
-"Veuillez vous connecter, seuls les utilisateurs enregistrés sont autorisés à "
-"contacter."
+#: inc/functions.php:2226
+msgid "Sorry!"
+msgstr "Désolé!"
 
-#: inc/functions.php:2611
+#: inc/functions.php:2226
+msgid "Please login, only registered users are allowed to contact."
+msgstr "Please login, only registered users are allowed to contact."
+
+#: inc/functions.php:2555
 msgid "Your request has been completed successfully."
-msgstr "Votre demande a été complétée avec succès."
+msgstr "Votre demande a été traitée avec succès."
 
-#: inc/functions.php:2679
+#: inc/functions.php:2623
 msgid "Need to contact sellers?"
 msgstr "Besoin de contacter les vendeurs?"
 
-#: inc/functions.php:2679
+#: inc/functions.php:2623
 msgid "Need to contact seller?"
 msgstr "Besoin de contacter le vendeur?"
 
 #: inc/inbox_settings.php:1
 msgid "No script kiddies please!"
-msgstr "Pas de script pour les enfants s'il vous plait!"
+msgstr "Pas de script kiddies s'il vous plaît!"
 
 #: inc/inbox_settings.php:47
 msgid "Pages & Shortcodes"
@@ -172,11 +173,11 @@ msgstr "Petit code"
 #: inc/inbox_settings.php:114 inc/inbox_settings.php:209
 #: inc/inbox_settings.php:325 inc/inbox_settings.php:613
 msgid "Actions"
-msgstr "actes"
+msgstr "Actions"
 
 #: inc/inbox_settings.php:128 inc/inbox_settings.php:641
 msgid "Edit"
-msgstr "modifier"
+msgstr "Éditer"
 
 #: inc/inbox_settings.php:128 inc/inbox_settings.php:269
 #: inc/inbox_settings.php:401
@@ -205,7 +206,7 @@ msgstr "Fils de communication de tous les utilisateurs."
 
 #: inc/inbox_settings.php:203 inc/inbox_settings.php:319
 msgid "Participants"
-msgstr "Participants"
+msgstr "Les participants"
 
 #: inc/inbox_settings.php:205 inc/inbox_settings.php:321
 msgid "Last Message"
@@ -213,7 +214,7 @@ msgstr "Dernier message"
 
 #: inc/inbox_settings.php:207 inc/inbox_settings.php:323
 msgid "Date"
-msgstr "Rendez-vous amoureux"
+msgstr "Date"
 
 #: inc/inbox_settings.php:312
 msgid "Communication threads from all departments."
@@ -226,7 +227,6 @@ msgstr ""
 "conséquence."
 
 #: inc/inbox_settings.php:459 inc/inbox_settings.php:609
-#: templates/wp_inbox_help.php:42
 msgid "Description"
 msgstr "La description"
 
@@ -256,12 +256,12 @@ msgstr "Personnel"
 
 #: inc/inbox_settings.php:641
 msgid "Delete"
-msgstr "Effacer"
+msgstr "Supprimer"
 
 #: inc/inbox_settings.php:692
 msgid "Please enter your API key to make Google Maps work on relevant pages."
 msgstr ""
-"Veuillez entrer votre clé API pour que Google Maps fonctionne sur les pages "
+"Veuillez saisir votre clé API pour que Google Maps fonctionne sur les pages "
 "pertinentes."
 
 #: inc/inbox_settings.php:696
@@ -270,11 +270,11 @@ msgstr "Services Web"
 
 #: inc/inbox_settings.php:696
 msgid "Directions API"
-msgstr "API d'itinéraire"
+msgstr "API Directions"
 
 #: inc/inbox_settings.php:696
 msgid "Get API Key"
-msgstr "Obtenir la clé de l'API"
+msgstr "Obtenir la clé API"
 
 #: inc/inbox_settings.php:720
 msgid "Following plugins are (maybe) required to be installed and activated."
@@ -313,7 +313,7 @@ msgstr ""
 #: inc/inbox_settings.php:815
 msgid "It can be used on any page, initially it is developed for inbox."
 msgstr ""
-"Il peut être utilisé sur n’importe quelle page, initialement il est "
+"Il peut être utilisé sur n'importe quelle page, initialement il est "
 "développé pour la boîte de réception."
 
 #: inc/inbox_settings.php:823
@@ -322,21 +322,29 @@ msgstr "Ce shortcode fournira une liste de profils d'utilisateurs."
 
 #: inc/inbox_settings.php:823
 msgid "It can be used on any page."
-msgstr "Il peut être utilisé sur n’importe quelle page."
+msgstr "Il peut être utilisé sur n'importe quelle page."
 
-#: inc/inbox_view.php:13
+#: inc/inbox_settings.php:830
+msgid "Copy"
+msgstr "Copie"
+
+#: inc/inbox_settings.php:830
+msgid "Author"
+msgstr "Auteur"
+
+#: inc/inbox_view.php:11
 msgid "Conversations"
-msgstr "Les conversations"
+msgstr "Des conversations"
 
-#: inc/inbox_view.php:23
+#: inc/inbox_view.php:22
 msgid "Email Notifications"
 msgstr "Notifications par email"
 
-#: inc/inbox_view.php:26
+#: inc/inbox_view.php:25
 msgid "ON"
 msgstr "SUR"
 
-#: inc/inbox_view.php:27
+#: inc/inbox_view.php:26
 msgid "OFF"
 msgstr "DE"
 
@@ -352,66 +360,56 @@ msgstr "Soutien"
 msgid "All"
 msgstr "Tout"
 
-#: inc/inbox_view.php:195
+#: inc/inbox_view.php:203
 msgid "There are no messages in your inbox."
-msgstr "Il n'y a pas de message dans votre boîte de réception."
+msgstr "Il n'y a aucun message dans votre boîte de réception."
+
+#: inc/inbox_view_single.php:13 inc/inbox_view_single_help.php:8
+msgid "Back"
+msgstr "Arrière"
 
 #: inc/profiles.php:186
 msgid "Type any location here to filter the results"
-msgstr "Tapez n'importe quel endroit ici pour filtrer les résultats"
+msgstr "Tapez n'importe quel emplacement ici pour filtrer les résultats"
 
 #: inc/profiles.php:186
 msgid "Filter"
 msgstr "Filtre"
 
-#: templates/wp_inbox_help.php:5
-msgid "Submit a request"
-msgstr "Soumettre une demande"
+#: pro/templates/users_list.php:52 pro/templates/users_strip.php:52
+msgid "Search"
+msgstr "Chercher"
 
-#: templates/wp_inbox_help.php:10
-msgid "Select the relevant department"
-msgstr "Sélectionnez le département concerné"
+#: pro/templates/users_list.php:52 pro/templates/users_strip.php:52
+msgid "Profiles"
+msgstr "Profils"
 
-#: templates/wp_inbox_help.php:31
-msgid "Email address"
-msgstr "Adresse électronique"
+#: pro/templates/users_list.php:58 pro/templates/users_strip.php:58
+msgid "Visit profiles, check services and other items."
+msgstr "Visitez les profils, vérifiez les services et autres éléments."
 
-#: templates/wp_inbox_help.php:32
-msgid "Enter email"
-msgstr "Entrer email"
+#: pro/templates/users_list.php:58 pro/templates/users_strip.php:58
+msgid "Contact or request custom orders, do not spam or bother anybody."
+msgstr ""
+"Contactez ou demandez des commandes personnalisées, ne spammez pas et ne "
+"dérangez personne."
 
-#: templates/wp_inbox_help.php:33
-msgid "We'll never share your email with anyone else."
-msgstr "Nous ne partagerons jamais votre email avec qui que ce soit."
+#: pro/templates/users_list.php:81
+msgid "Name"
+msgstr "Nom"
 
-#: templates/wp_inbox_help.php:36
-msgid "Subject"
-msgstr "Assujettir"
+#: pro/templates/users_list.php:82
+msgid "Age"
+msgstr "Âge"
 
-#: templates/wp_inbox_help.php:48
-msgid "Submit"
-msgstr "Soumettre"
+#: pro/templates/users_list.php:83
+msgid "Services/Products"
+msgstr "Services / Produits"
 
-#: templates/wp_inbox_help.php:51
-msgid "Thank you"
-msgstr "Je vous remercie"
+#: pro/templates/users_list.php:84
+msgid "Company"
+msgstr "Compagnie"
 
-#: templates/wp_inbox_help.php:51
-msgid "Our team will respond you shortly."
-msgstr "Notre équipe vous répondra sous peu."
-
-#: templates/wp_inbox_help.php:53
-msgid "Warning"
-msgstr "Attention"
-
-#: templates/wp_inbox_help.php:53
-msgid "Please write something before submit."
-msgstr "S'il vous plaît écrivez quelque chose avant de soumettre."
-
-#: templates/wp_inbox_help.php:56
-msgid "Alert"
-msgstr "Alerte"
-
-#: templates/wp_inbox_help.php:56
-msgid "Please select a relevant department to contact."
-msgstr "Veuillez sélectionner un département pertinent à contacter."
+#: pro/templates/users_list.php:85
+msgid "Location"
+msgstr "Emplacement"

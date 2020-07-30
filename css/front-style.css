@@ -261,3 +261,14 @@ ul.wp_inbox_user_list li img {
 .btn.btn-info:hover{
 	color:#FFF;
 }
+
+.wp_inbox_help_page .department-dropdown .btn,
+.wp_inbox_help_page .department-dropdown ul
+{
+	min-width: 200px;
+}
+
+.wp_inbox_help_page .dp_online_alert{
+	margin-left: -15px;
+	margin-right: -15px;
+}

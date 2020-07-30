@@ -236,3 +236,17 @@
 		
 
 	}
+
+	.live_chat_settings_container #wp_inbox_ajax_based_chat{
+
+		margin: 5px 0 10px 5px;
+		width: 15px;
+		height: 15px;
+	}
+
+.live_chat_settings_container #wp_inbox_ajax_based_chat:checked:before{
+
+	margin: -3px 0 0 -4px;
+	width: 20px;
+	height: 20px;
+}
