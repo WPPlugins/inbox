@@ -3,7 +3,7 @@
 	Plugin Name: Inbox
 	Plugin URI: https://profiles.wordpress.org/fahadmahmood/#content-plugins
 	Description: All types of messages among users and admin including support departments are possible with this plugin.
-	Version: 1.1.0
+	Version: 1.1.1
 	Author: Fahad Mahmood
 	Author URI: http://www.androidbubble.com/blog
 	Text Domain: inbox
@@ -24,7 +24,7 @@
 	require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
 	
 	
-	global $wp_inbox_data, $wp_inbox_pro, $wp_inbox_pages, $wp_inbox_premium_link, $wp_inbox_dir, $wp_inbox_plugins_activated, $wp_inbox_all_plugins, $wp_inbox_woo_activated, $wp_inbox_required_plugins, $is_chat_ajax_based, $wp_inbox_url;
+	global $wp_inbox_data, $wp_inbox_pro, $wp_inbox_pages, $wp_inbox_premium_link, $wp_inbox_dir, $wp_inbox_plugins_activated, $wp_inbox_all_plugins, $wp_inbox_woo_activated, $wp_inbox_required_plugins, $is_chat_ajax_based, $wp_inbox_url, $wp_inbox_timezone;
 	
 	$wp_inbox_premium_link = 'http://shop.androidbubbles.com/product/inbox/';
 	
@@ -82,5 +82,6 @@
 		add_filter("plugin_action_links_$plugin", 'wp_inbox_plugin_links' );	
 		add_action( 'admin_enqueue_scripts', 'wp_inbox_admin_scripts', 99 );			
 	}else{		
-		add_action( 'wp_enqueue_scripts', 'wp_inbox_front_scripts', 99 );			
+		add_action( 'wp_enqueue_scripts', 'wp_inbox_front_scripts', 99 );	
+		
 	}

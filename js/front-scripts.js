@@ -372,5 +372,35 @@ jQuery(document).ready(function($){
 		wp_inbox_ready_function($)
 	}
 
+
+	$('.wp-inbox-messages select[name="wp_inbox_tz"]').on('change', function(){
+
+		var data = {
+
+			'action': 'wpinboxtz',
+			'timezone': $(this).val()
+
+		};
+
+		$.post(wp_inbox.ajaxurl, data, function(response) {
+			
+			response = $.parseJSON(response);
+			//console.log(response);
+			if(response.msg){
+
+				$('.wp_inbox_help_page').slideUp();
+
+				$('.alert-success').fadeIn();
+
+			}else{
+
+				
+			}
+
+		});
+
+		
+
+	});
 });
 

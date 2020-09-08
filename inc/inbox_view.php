@@ -1,3 +1,4 @@
+<?php global $wp_inbox_timezone; ?>
 <div class="wp-inbox-messages">
 	<?php $mail_notification = get_inbox_mail_notification(); ?>
 
@@ -43,6 +44,17 @@
 									<button type="button" class="btn btn-default btn-filter btn-xs" data-target="all"><?php _e('All', 'inbox'); ?></button>
 
 								</div>
+                                
+                                <div class="btn-group">
+                                <?php $tzlist = DateTimeZone::listIdentifiers(DateTimeZone::ALL); ?>
+                                <?php if(!empty($tzlist)): ?>
+                                <select name="wp_inbox_tz" title="<?php _e('Timezone Settings', 'inbox'); ?>">
+                                <?php foreach($tzlist as $tz): ?>
+                                	<option value="<?php echo $tz; ?>" <?php selected($wp_inbox_timezone==$tz); ?>><?php echo $tz; ?></option>
+                                <?php endforeach; ?>    
+                                </select>
+                                <?php endif; ?>
+                                </div>
 
 							</div>
 							</div>

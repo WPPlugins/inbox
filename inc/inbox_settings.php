@@ -160,7 +160,7 @@
 
 <form class="nav-tab-content hides" action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post">
 
-<?php if(isset($_POST['wp_inbox_messages'])){ $msgs = esc_attr($_POST['wp_inbox_messages']); update_option('wp_inbox_messages', $msgs); } ?>
+<?php if(isset($_POST['wp_inbox_messages'])){ $msgs = wp_inbox_sanitize($_POST['wp_inbox_messages']); update_option('wp_inbox_messages', $msgs); } ?>
 
 <br />
 

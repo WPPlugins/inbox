@@ -2,8 +2,8 @@
 Contributors: fahadmahmood
 Tags: inbox, messages, users, administrators, departments, support, tickets, resolution center, disputes, alerts, chat, help desk, woocommerce, vendors
 Requires at least: 4.4
-Tested up to: 5.4
-Stable tag: 1.1.0
+Tested up to: 5.5
+Stable tag: 1.1.1
 License: GPL2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -97,16 +97,22 @@ If you are a seller so you can add your location by Google Maps API. Customers c
 
 == Screenshots ==
 1. Features at a Glance
-2. Communication tab
-3. Support/Help Page Management
-4. Google+ API for Maps Display on Seller Profile
+2. Free Version - Communication
+3. Free Version - Ajax Based (Optional)
+4. Advanced Version - Live Chat (Geared)
 5. Required or Optional plugins list
 6. A few extra short codes available here
 7. Automatically added two pages, Inbox and Help with relevant short codes
 8. A few features described in communication board style.
 9. Plugin Description
+10. Communication tab
+11. Support/Help Page Management
+12. Google+ API for Maps Display on Seller Profile
 
 == Changelog ==
+= 1.1.1 =
+* An error reported about the following address(es) failed:***8@gmail.com. Fixed. [Thanks to Team Sam]
+* Timezone settings added for users inbox.
 = 1.1.0 =
 * Chat features added optionally. [Thanks to Team Ibulb Work]
 = 1.0.9 =
@@ -129,6 +135,8 @@ If you are a seller so you can add your location by Google Maps API. Customers c
 * Initial Commit
 
 == Upgrade Notice ==
+= 1.1.1 =
+Timezone settings added for users inbox.
 = 1.1.0 =
 Chat features added optionally.
 = 1.0.9 =
