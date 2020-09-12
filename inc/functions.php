@@ -1848,6 +1848,7 @@
 		$author = get_user_by('id', $receiver_id);
 
 		//pree($author->display_name);
+		$author_name = (!empty($author)?$author->display_name:'');
 
 		
 
@@ -1863,7 +1864,7 @@
 
 <?php if(!$inbox): ?>
 
-<a class="wp_inbox_message_box_toggle"><?php echo __('Contact', 'inbox').' '.$author->display_name; ?></a>
+<a class="wp_inbox_message_box_toggle"><?php echo __('Contact', 'inbox').' '.$author_name; ?></a>
 
 <div class="wp_inbox_message_box">
 

@@ -269,7 +269,7 @@
 
 <td><a href="<?php echo get_author_posts_url($r->user_id); ?>" target="_blank"><?php echo ucwords($receiver_name); ?></a> & <a href="<?php echo get_author_posts_url($sender_id); ?>" target="_blank"><?php echo ucwords($sender_name); ?></a></td>
 
-<td><?php echo $str; ?></td>
+<td><?php echo htmlentities($str); ?></td>
 
 <td><?php echo wp_inbox_date($time); ?></td>
 
@@ -401,7 +401,7 @@
 
 <td><a href="<?php echo get_author_posts_url($r->user_id); ?>" target="_blank"><?php echo ucwords($receiver->display_name); ?></a> & <a href="<?php echo $sender_url; ?>" target="_blank"><?php echo ucwords($display_name); ?></a></td>
 
-<td><?php echo $str; ?></td>
+<td><?php echo htmlentities($str); ?></td>
 
 <td><?php echo wp_inbox_date($time); ?></td>
 

@@ -3,7 +3,7 @@ Contributors: fahadmahmood
 Tags: inbox, messages, users, administrators, departments, support, tickets, resolution center, disputes, alerts, chat, help desk, woocommerce, vendors
 Requires at least: 4.4
 Tested up to: 5.5
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPL2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -110,6 +110,8 @@ If you are a seller so you can add your location by Google Maps API. Customers c
 12. Google+ API for Maps Display on Seller Profile
 
 == Changelog ==
+= 1.1.2 =
+* htmlentities() used for admin side messages strings display.
 = 1.1.1 =
 * An error reported about the following address(es) failed:***8@gmail.com. Fixed. [Thanks to Team Sam]
 * Timezone settings added for users inbox.
@@ -135,6 +137,8 @@ If you are a seller so you can add your location by Google Maps API. Customers c
 * Initial Commit
 
 == Upgrade Notice ==
+= 1.1.2 =
+htmlentities() used for admin side messages strings display.
 = 1.1.1 =
 Timezone settings added for users inbox.
 = 1.1.0 =
