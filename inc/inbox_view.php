@@ -23,8 +23,8 @@
 								<strong><?php _e('Email Notifications', 'inbox'); ?></strong>
 								<div class="onoffswitch">
 									<div class="btn-group btn-toggle">
-										<button data-switch="on" class="btn btn-xs <?php echo ($mail_notification ? 'active btn-info' : 'btn-default'); ?>"><?php _e('ON', 'inbox'); ?></button>
-										<button data-switch="off" class="btn btn-xs <?php echo (!$mail_notification ? 'active btn-info' : 'btn-default'); ?>"><?php _e('OFF', 'inbox'); ?></button>
+										<button data-switch="on" class="btn btn-sm <?php echo ($mail_notification ? 'active btn-info' : 'btn-default'); ?>"><?php _e('ON', 'inbox'); ?></button>
+										<button data-switch="off" class="btn btn-sm <?php echo (!$mail_notification ? 'active btn-info' : 'btn-default'); ?>"><?php _e('OFF', 'inbox'); ?></button>
 									</div>
 								</div>
 
@@ -37,11 +37,11 @@
 
 								<div class="btn-group">
 
-									<button type="button" class="btn btn-success btn-filter btn-xs" data-target="messages"><?php _e('Messages', 'inbox'); ?></button>
+									<button type="button" class="btn btn-success btn-filter btn-sm" data-target="messages"><?php _e('Messages', 'inbox'); ?></button>
 
-									<button type="button" class="btn btn-warning btn-filter btn-xs" data-target="support"><?php _e('Support', 'inbox'); ?></button>
+									<button type="button" class="btn btn-warning btn-filter btn-sm" data-target="support"><?php _e('Support', 'inbox'); ?></button>
 
-									<button type="button" class="btn btn-default btn-filter btn-xs" data-target="all"><?php _e('All', 'inbox'); ?></button>
+									<button type="button" class="btn btn-default btn-filter btn-sm" data-target="all"><?php _e('All', 'inbox'); ?></button>
 
 								</div>
                                 

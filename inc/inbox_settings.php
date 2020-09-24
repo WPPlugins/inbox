@@ -10,11 +10,10 @@
 
 	global $wpdb, $wp_inbox_data, $wp_inbox_pro, $wp_inbox_pages, $wp_inbox_required_plugins, $wp_inbox_all_plugins, $wp_inbox_plugins_activated, $wp_inbox_url, $wp_inbox_premium_link;
 
-	
-
-	
+	$inbox_options = get_option('wpinbox_options', array());
 
 
+	//pree($inbox_options);
 
 ?>
 
@@ -43,8 +42,10 @@
            
 
         <div class="nav-tab-wrapper">
+        
+        	<a class="nav-tab nav-tab-active"><?php _e("General Settings", 'inbox'); ?></a>
 
-            <a class="nav-tab nav-tab-active"><?php _e("Pages & Shortcodes", 'inbox'); ?></a>
+            <a class="nav-tab"><?php _e("Pages & Shortcodes", 'inbox'); ?></a>
 
             <a class="nav-tab"><?php _e("Communication", 'inbox'); ?></a>
 
@@ -68,14 +69,71 @@
 
 
 
-
-
-
-
-
-
-
 <form class="nav-tab-content" action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post">
+
+<?php wp_nonce_field( 'wp_inbox_action', 'wp_inbox_field' ); ?>
+
+<div class="wpinbox_folders">
+<?php if(!$wp_inbox_pro): ?>
+<?php 
+		$banners  = array('banner-2.png'); 
+		$banner_index = array_rand($banners);
+?>
+
+<a href="<?php echo $wp_inbox_premium_link; ?>" target="_blank"><img src="<?php echo $wp_inbox_url; ?>/img/<?php echo $banners[$banner_index]; ?>" style="max-width:90%; margin:20px auto 0 auto" /></a>
+
+<?php endif; ?>
+</div>
+
+<div class="wpinbox_log">
+<div class="row nopadding wpinbox-options">
+<?php if(!$wp_inbox_pro): ?>
+<a class="btn btn-info btn-sm mx-auto" href="<?php echo $wp_inbox_premium_link; ?>" target="_blank" title="<?php echo __('Click here for Premium Version', 'inbox'); ?>"><?php echo __('Go Premium', 'inbox'); ?></a>
+<?php endif; ?>
+
+
+<div class="alert alert-secondary fade in alert-dismissible d-none mx-auto mt-4" style="width: 90%">
+ <button type="button" class="close" data-dismiss="alert" aria-label="<?php echo __('Close', 'inbox'); ?>">
+    <span aria-hidden="true" style="font-size:20px">×</span>
+  </button>    <strong><?php echo __('Success!', 'inbox'); ?></strong> <?php echo __('Options are updated successfully.', 'inbox'); ?>
+</div>
+
+<input type="checkbox" checked="checked" name="wpinbox_options[placeholder_index]" value="placeholder_index" id="inbox_contact_seller" class="hides"  />
+
+<ul class="col col-md-12 mt-4">
+
+    <li>
+        <label>
+            <input <?php checked(wp_inbox_options('contact_seller')); ?> type="checkbox" name="wpinbox_options[contact_seller]" value="contact_seller" />
+            <?php echo __('Contact Seller Link?', 'inbox'); ?> <small><?php echo __('(Front-end)', 'inbox'); ?></small>
+        </label>
+
+    </li>
+    
+</ul>
+
+
+
+<a class="btn btn-info btn-sm mx-auto " href="http://demo.androidbubble.com/help" target="_blank" title="<?php echo __('Click here for demo', 'inbox'); ?>"><?php echo __('Click here for demo', 'inbox'); ?></a>
+
+
+<ul class="col col-md-12 mt-4">
+	<li class="promotions"></li>
+    <li style="text-align:center;">
+    <a href="https://wordpress.org/plugins/gulri-slider" target="_blank" title="<?php echo __('Image Slider', 'inbox'); ?>"><img src="<?php echo $wp_inbox_url; ?>img/gslider.gif" /></a>
+    </li>
+</ul>
+</div>
+</div>
+
+</form>
+
+
+
+
+
+
+<form class="nav-tab-content hides" action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post">
 
 <?php wp_nonce_field( 'wp_inbox_action', 'wp_inbox_field' ); ?>
 
@@ -127,7 +185,7 @@
 
 <td><?php echo $page->post_content; ?></td>
 
-<td><a href="<?php echo get_edit_post_link($page->ID); ?>" class=" btn btn-warning btn-xs" target="_blank"><?php _e('Edit', 'inbox'); ?></a>  <a href="<?php echo get_permalink($page->ID); ?>" class=" btn btn-info btn-xs" target="_blank"><?php _e('View', 'inbox'); ?></a></td>
+<td><a href="<?php echo get_edit_post_link($page->ID); ?>" class=" btn btn-info btn-sm" target="_blank"><?php _e('Edit', 'inbox'); ?></a>  <a href="<?php echo get_permalink($page->ID); ?>" class=" btn btn-info btn-sm" target="_blank"><?php _e('View', 'inbox'); ?></a></td>
 
 </tr>
 
@@ -273,7 +331,7 @@
 
 <td><?php echo wp_inbox_date($time); ?></td>
 
-<td><a href="options-general.php?page=wp-inbox-threads&id=<?php echo $r->umeta_id; ?>" target="_blank" class=" btn btn-info btn-xs"><?php _e('View', 'inbox'); ?></a></td>
+<td><a href="options-general.php?page=wp-inbox-threads&id=<?php echo $r->umeta_id; ?>" target="_blank" class=" btn btn-info btn-sm"><?php _e('View', 'inbox'); ?></a></td>
 
 </tr>		
 
@@ -405,7 +463,7 @@
 
 <td><?php echo wp_inbox_date($time); ?></td>
 
-<td><a href="options-general.php?page=wp-inbox-threads&h=<?php echo $r->umeta_id; ?>" target="_blank" class=" btn btn-info btn-xs"><?php _e('View', 'inbox'); ?></a></td>
+<td><a href="options-general.php?page=wp-inbox-threads&h=<?php echo $r->umeta_id; ?>" target="_blank" class=" btn btn-info btn-sm"><?php _e('View', 'inbox'); ?></a></td>
 
 </tr>		
 
@@ -645,7 +703,7 @@
 
 <td><?php echo count($staff); ?></td>
 
-<td><a class="wp_inbox_department_staff btn btn-info btn-xs" data-key="<?php echo wp_inbox_encode($id); ?>"><?php _e('Staff', 'inbox'); ?></a>  <a class="wp_inbox_department_edit btn btn-warning btn-xs" data-key="<?php echo wp_inbox_encode($id); ?>"><?php _e('Edit', 'inbox'); ?></a>  <a class="wp_inbox_department_delete btn btn-danger btn-xs" data-key="<?php echo wp_inbox_encode($id); ?>"><?php _e('Delete', 'inbox'); ?></a></td>
+<td><a class="wp_inbox_department_staff btn btn-info btn-sm" data-key="<?php echo wp_inbox_encode($id); ?>"><?php _e('Staff', 'inbox'); ?></a>  <a class="wp_inbox_department_edit btn btn-info btn-sm" data-key="<?php echo wp_inbox_encode($id); ?>"><?php _e('Edit', 'inbox'); ?></a>  <a class="wp_inbox_department_delete btn btn-danger btn-sm" data-key="<?php echo wp_inbox_encode($id); ?>"><?php _e('Delete', 'inbox'); ?></a></td>
 
 </tr>		
 

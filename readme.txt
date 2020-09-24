@@ -1,9 +1,9 @@
 === Inbox ===
 Contributors: fahadmahmood
-Tags: inbox, messages, users, administrators, departments, support, tickets, resolution center, disputes, alerts, chat, help desk, woocommerce, vendors
+Tags: inbox, chat plugin, live chat, live support, chatbot, departments
 Requires at least: 4.4
 Tested up to: 5.5
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPL2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -11,7 +11,7 @@ All types of messages among users and admin including support departments are po
 
 == Description ==
 
-* Author: [Fahad Mahmood](http://www.androidbubbles.com/contact)
+* Author: [Fahad Mahmood](https://www.androidbubbles.com/contact)
 
 * Project URI: <http://androidbubble.com/blog/wordpress/plugins/inbox>
 
@@ -21,6 +21,9 @@ All types of messages among users and admin including support departments are po
 
 Inbox is a free communication tool for WooCommerce vendors and customers. Vnedors can manage their own communication threads privately with this plugin. Any user who is logged in can ask a question or put any query through help section. User will select the department from list to which he has some query and provide his email which is optional and his message. These messages will appear in your inbox and admin panel as well. Relevant Administrators or Moderators will reply the queries as support departments. Admin can add new departments, manage staff department-wise. Admin can also monitor communication threads and apply filters with an alert.
 WooCommerce customers also can manage their communication threads with support departments and online vendors. Only logged-in user can communicate within the system. 
+
+= Tags =
+messages, users, administration, support, tickets, resolution center, disputes, alerts, chat, help desk, vendors
 
 ###Features
 
@@ -110,6 +113,8 @@ If you are a seller so you can add your location by Google Maps API. Customers c
 12. Google+ API for Maps Display on Seller Profile
 
 == Changelog ==
+= 1.1.3 =
+* Checkbox for contact seller option added on settings page. [Thanks to roghithsam]
 = 1.1.2 =
 * htmlentities() used for admin side messages strings display.
 = 1.1.1 =
@@ -137,6 +142,8 @@ If you are a seller so you can add your location by Google Maps API. Customers c
 * Initial Commit
 
 == Upgrade Notice ==
+= 1.1.3 =
+Checkbox for contact seller option added on settings page.
 = 1.1.2 =
 htmlentities() used for admin side messages strings display.
 = 1.1.1 =

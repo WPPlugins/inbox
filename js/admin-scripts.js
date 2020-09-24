@@ -274,6 +274,97 @@ jQuery(document).ready(function ($) {
 	});
 
 
+	$('input[name^="wpinbox_options"], select[name^="wpinbox_options"]').on('change', function(event){
+		
+		
+		//console.log(event.target.type);
+		//console.log($(this).parents().eq(1));
+		//$(this).parents().eq(1).find('ul').toggleClass('d-none');
+		
+		var wpinbox_option_checked = $('input[name^="wpinbox_options"][type="checkbox"]:checked');
+		var wpinbox_option_text = $('input[name^="wpinbox_options"][type="text"]');
+		var wpinbox_option_select = $('select[name^="wpinbox_options"]');
 
+		var wpinbox_options_post = {};
+
+		if(wp_inbox.empty_settings){
+
+			wpinbox_options_post['wpinbox_options_update'] = true;
+			wp_inbox.empty_settings = false;
+
+		}
+
+
+			if(wpinbox_option_select.length > 0 ){
+				$.each(wpinbox_option_select, function () {
+
+					wpinbox_options_post[$(this).data('name')] = $(this).val();
+
+				});
+			}
+
+
+			if(wpinbox_option_text.length > 0 ){
+				$.each(wpinbox_option_text, function () {
+
+					wpinbox_options_post[$(this).data('name')] = $(this).val();
+
+				});
+			}
+
+			if(wpinbox_option_checked.length > 0 ){
+				$.each(wpinbox_option_checked, function () {
+
+					wpinbox_options_post[$(this).val()] = true;
+
+				});
+			}
+		
+		var wpinbox_option_colors = $('input[name^="wpinbox_options"][type="color"]');
+
+		if(wpinbox_option_colors.length > 0 && !wp_inbox.empty_settings){
+			$.each(wpinbox_option_colors, function () {
+
+				wpinbox_options_post[$(this).attr('id')] = $(this).val();
+
+			});
+		}
+
+
+
+
+		var data = {
+
+			action : 'wpinbox_update_option',
+			wpinbox_update_option_nonce : wp_inbox.nonce,
+			wpinbox_options : wpinbox_options_post,
+
+		}
+
+		$.post(ajaxurl, data, function(code, response){
+
+			//console.log(response);
+
+			if(response == 'success' && !wp_inbox.empty_settings){
+
+				$('.wpinbox-options .alert').removeClass('d-none').addClass('show');
+				setTimeout(function(){
+					$('.wpinbox-options .alert').addClass('d-none');
+				}, 10000);
+
+			}
+
+
+
+		});
+		
+
+	});
+
+	if(wp_inbox.empty_settings){
+
+		$('input[name^="wpinbox_options"]').change();
+
+	}
 	
 });

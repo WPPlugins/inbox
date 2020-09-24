@@ -964,19 +964,29 @@
 			
 
 			if(is_admin()){
+				
+				$inbox_options = get_option('wpinbox_options', array());
 
 			    $translation_array = array(
 			            'this_url' => admin_url( 'options-general.php?page=wp_inbox' ),
                         'wp_inbox_nonce_field' => wp_create_nonce('wp_inbox_nonce_action'),
+						'nonce' => wp_create_nonce('wpinbox_update_options_nonce'),
+						'empty_settings' => empty($inbox_options),
                 );
 
-				wp_enqueue_script('wp-inbox-scripts', plugins_url('js/admin-scripts.js?t'.time(), dirname(__FILE__)), array('jquery'));	
 
-				wp_localize_script( 'wp-inbox-scripts', 'wp_inbox', $translation_array );
-
-				wp_enqueue_style( 'wp-inbox-bs', plugins_url('bootstrap/css/bootstrap.min.css', dirname(__FILE__)), array(), date('mhi') );
-
-				wp_enqueue_script('wp-scripts-bs', plugins_url('bootstrap/js/bootstrap.min.js', dirname(__FILE__)), array('jquery'), date('Ymhi'));
+				
+				if (isset($_GET['page']) && $_GET['page'] == 'wp_inbox') {
+	
+					wp_enqueue_script('wp-inbox-scripts', plugins_url('js/admin-scripts.js?t'.time(), dirname(__FILE__)), array('jquery'));	
+	
+					wp_localize_script( 'wp-inbox-scripts', 'wp_inbox', $translation_array );
+					
+					wp_enqueue_style( 'wp-inbox-bs', plugins_url('bootstrap/css/bootstrap.min.css', dirname(__FILE__)), array(), date('mhi') );
+	
+					wp_enqueue_script('wp-scripts-bs', plugins_url('bootstrap/js/bootstrap.min.js', dirname(__FILE__)), array('jquery'), date('Ymhi'));
+					
+				}
 		
 
 			}else{
@@ -994,7 +1004,55 @@
 
 	}		
 
+		
 	
+	add_action('wp_ajax_wpinbox_update_option', 'wpinbox_update_option');
+	
+	if(!function_exists('wpinbox_update_option')){
+		function wpinbox_update_option(){
+	
+	
+	
+			if(isset($_POST['wpinbox_update_option_nonce'])){
+	
+				$nonce = $_POST['wpinbox_update_option_nonce'];
+	
+				$return = array(
+	
+					
+				);
+	
+				if ( ! wp_verify_nonce( $nonce, 'wpinbox_update_options_nonce' ) )
+					die (__("Sorry, your nonce did not verify.", 'wp-docs'));
+	
+				if(isset($_POST['wpinbox_options'])){
+	
+					$inbox_options = isset($_POST['wpinbox_options']) ? $_POST['wpinbox_options'] : array();
+					
+					//pree($inbox_options);
+	
+	
+					$sanitized_option = sanitize_wpdocs_data($inbox_options);
+	
+					$return = $sanitized_option;
+	
+					update_option('wpinbox_options', $sanitized_option);
+					
+					//pree($update);
+				}
+	
+	
+	
+	
+	
+				echo  json_encode($return);
+	
+			}
+	
+			wp_die();
+	
+		}
+	}
 
 
 
@@ -1914,7 +1972,12 @@
 
 	}
 
-			
+	function wp_inbox_options($key=''){
+		$inbox_options = get_option('wpinbox_options', array());
+		//pree($inbox_options);
+		$is_key = array_key_exists($key, $inbox_options);	
+		return $is_key;
+	}
 
 	function wp_inbox_message_box($receiver_id, $inbox=false, $customization=array()){
 
@@ -1930,8 +1993,9 @@
 <div class="wp_inbox_message_box_toggle_div">
 
 <?php if(!$inbox): ?>
-
+<?php if(wp_inbox_options('contact_seller')): ?>
 <a class="wp_inbox_message_box_toggle"><?php _e('Contact Seller', 'inbox'); ?></a>
+<?php endif; ?>
 
 <div class="wp_inbox_message_box">
 
@@ -2700,10 +2764,13 @@ else:
 		if(!empty($vendors)){
 
 ?>
-
+<?php //pree(wp_inbox_options('contact_seller')); 
+if(wp_inbox_options('contact_seller')): ?>
 <div class="wp_inbox_message_boxes">
 
-<h3><?php echo (count($vendors)>1?_e('Need to contact sellers?', 'inbox'):_e('Need to contact seller?', 'inbox')); ?></h3>
+
+<h3><?php echo (count($vendors)>1?__('Need to contact sellers?', 'inbox'):__('Need to contact seller?', 'inbox')); ?></h3>
+
 
 <?php			
 
@@ -2720,7 +2787,7 @@ else:
 ?>
 
 </div>
-
+<?php endif; ?>
 <?php				
 
 		}
