@@ -898,10 +898,12 @@
 		//}
 
         wp_enqueue_script('date-scripts', plugins_url('js/date.js', dirname(__FILE__)), array('jquery'), date('Ymhi'));
-
-        wp_enqueue_style( 'wp-inbox-front-bs', plugins_url('bootstrap/css/bootstrap.min.css', dirname(__FILE__)), array(), date('mhi') );
-
-		wp_enqueue_script('front-scripts-bs', plugins_url('bootstrap/js/bootstrap.min.js', dirname(__FILE__)), array('jquery'), date('Ymhi'));
+		
+		
+		if(!is_checkout()){
+			wp_enqueue_style( 'wp-inbox-front-bs', plugins_url('bootstrap/css/bootstrap.min.css', dirname(__FILE__)), array(), date('mhi') );
+			wp_enqueue_script('front-scripts-bs', plugins_url('bootstrap/js/bootstrap.min.js', dirname(__FILE__)), array('jquery'), date('Ymhi'));
+		}
 
 
         if($wp_inbox_pro && !$is_chat_ajax_based){

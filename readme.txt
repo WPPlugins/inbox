@@ -3,7 +3,7 @@ Contributors: fahadmahmood
 Tags: inbox, chat plugin, live chat, live support, chatbot, departments
 Requires at least: 4.4
 Tested up to: 5.5
-Stable tag: 1.1.3
+Stable tag: 1.1.4
 License: GPL2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -113,6 +113,8 @@ If you are a seller so you can add your location by Google Maps API. Customers c
 12. Google+ API for Maps Display on Seller Profile
 
 == Changelog ==
+= 1.1.4 =
+* Bootstrap conflict with WooCommerce checkout page, fixed. [Thanks to Sam]
 = 1.1.3 =
 * Checkbox for contact seller option added on settings page. [Thanks to roghithsam]
 = 1.1.2 =
@@ -142,6 +144,8 @@ If you are a seller so you can add your location by Google Maps API. Customers c
 * Initial Commit
 
 == Upgrade Notice ==
+= 1.1.4 =
+Bootstrap conflict with WooCommerce checkout page, fixed.
 = 1.1.3 =
 Checkbox for contact seller option added on settings page.
 = 1.1.2 =
