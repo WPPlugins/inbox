@@ -874,8 +874,9 @@
 
 		
 
-		global $wp_inbox_pages, $wp_inbox_currency, $wpdb, $post, $wp_inbox_pro, $is_chat_ajax_based;
+		global $wp, $wp_inbox_pages, $wp_inbox_currency, $wpdb, $post, $wp_inbox_pro, $is_chat_ajax_based;
 
+	    $request = explode( '/', $wp->request );
 
         $inbox_page = 'no';
 
@@ -900,9 +901,11 @@
         wp_enqueue_script('date-scripts', plugins_url('js/date.js', dirname(__FILE__)), array('jquery'), date('Ymhi'));
 		
 		
-		if(!is_checkout()){
-			wp_enqueue_style( 'wp-inbox-front-bs', plugins_url('bootstrap/css/bootstrap.min.css', dirname(__FILE__)), array(), date('mhi') );
-			wp_enqueue_script('front-scripts-bs', plugins_url('bootstrap/js/bootstrap.min.js', dirname(__FILE__)), array('jquery'), date('Ymhi'));
+		if(!is_checkout() && !is_account_page()){//! ( end($request) == 'my-account'
+			wp_enqueue_style( 'wp-inbox-front-bs-css', plugins_url('bootstrap/css/bootstrap.min.css', dirname(__FILE__)), array(), date('mhi') );
+			
+			wp_enqueue_script('wp-inbox-front-popper', plugins_url('bootstrap/js/popper.min.js', dirname(__FILE__)), array('jquery'), date('Ymhi'));
+			wp_enqueue_script('wp-inbox-front-bs', plugins_url('bootstrap/js/bootstrap.min.js', dirname(__FILE__)), array('jquery'), date('Ymhi'));
 		}
 
 

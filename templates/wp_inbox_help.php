@@ -7,7 +7,7 @@
 
   <div class="form-group">
     <div class="dropdown help-dept-selection department-dropdown">
-      <button class="btn btn-danger btn-sm " type="button" data-toggle="dropdown"><?php _e('Select the relevant department', 'inbox'); ?>
+      <button class="btn btn-danger btn-lg " type="button" data-toggle="dropdown"><?php _e('Select the relevant department', 'inbox'); ?>
         <span class="caret"></span>
       </button>
       <ul class="dropdown-menu">
