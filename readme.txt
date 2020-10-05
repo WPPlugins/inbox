@@ -3,10 +3,9 @@ Contributors: fahadmahmood
 Tags: inbox, chat plugin, live chat, live support, chatbot, departments
 Requires at least: 4.4
 Tested up to: 5.5
-Stable tag: 1.1.5
+Stable tag: 1.1.6
 License: GPL2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-
 All types of messages among users and admin including support departments are possible with this plugin.
 
 == Description ==
@@ -113,6 +112,8 @@ If you are a seller so you can add your location by Google Maps API. Customers c
 12. Google+ API for Maps Display on Seller Profile
 
 == Changelog ==
+= 1.1.6 =
+* Default timezone from WP settings page. [Thanks to ramya & Team Ibulb Work]
 = 1.1.5 =
 * Bootstrap conflict with WooCommerce registration page, fixed. [Thanks to Sam]
 = 1.1.4 =
@@ -146,6 +147,8 @@ If you are a seller so you can add your location by Google Maps API. Customers c
 * Initial Commit
 
 == Upgrade Notice ==
+= 1.1.6 =
+Default timezone from WP settings page.
 = 1.1.5 =
 Bootstrap conflict with WooCommerce registration page, fixed.
 = 1.1.4 =

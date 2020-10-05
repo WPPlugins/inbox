@@ -839,8 +839,14 @@
 
 
 		if(is_user_logged_in() && !is_admin()){
+
 			global $wp_inbox_timezone;
+
 			$wp_inbox_timezone = get_user_meta( get_current_user_id(), '_wp_inbox_timezone', true);
+			if(!$wp_inbox_timezone){		
+				$wp_inbox_timezone = get_option('timezone_string');
+			}			
+			
 		}		
 
 	}
