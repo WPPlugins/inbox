@@ -32,7 +32,7 @@
     <div class="alert alert-success hides clear-fix dp_online_alert my-3">
         <strong class="dp_name"></strong>
         <?php _e(' department is online now ', 'inbox'); ?>
-        <a href=""><?php _e('Click Here ', 'inbox'); ?></a><?php _e('for live chat or leave a message below.', 'inbox'); ?>
+        <a href=""><?php _e('Click Here', 'inbox'); ?></a> <?php _e('for live chat or leave a message below.', 'inbox'); ?>
     </div>
 
   <div class="form-group <?php echo (is_user_logged_in() ? 'hide' : ''); ?>">

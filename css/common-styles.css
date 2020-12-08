@@ -262,6 +262,7 @@
 .wp-inbox-messages .table-filter .media-bodi {
 
     display: block;
+	margin-left: 15px;
 
     /* Had to use this style to force the div to expand (wasn't necessary with my bootstrap version 3.3.6) */
 

@@ -142,7 +142,7 @@
 		
 		$subject = __('You\'ve received a message from', 'inbox').' '.$from_name;
 		
-		$params = array('GREETINGS_TEXT'=>$subject, 'USER_NAME'=>$to_name, 'BODY_TEXT'=>'Dear '.$to_name.',<br /><br />'.$from_name.' '.__('left you a message in your inbox', 'inbox').':<br /><br /><br />"'.$message.'"<br /><br /><br />', 'CALL_TO_TEXT'=>'View and Reply', 'CALL_TO_ACTION'=>get_bloginfo('url').'/inbox/'.$thread_link);
+		$params = array('GREETINGS_TEXT'=>$subject, 'USER_NAME'=>$to_name, 'BODY_TEXT'=>'Dear '.$to_name.',<br /><br />'.$from_name.' '.__('left you a message in your inbox', 'inbox').':<br /><br /><br />"'.$message.'"<br /><br /><br />', 'CALL_TO_TEXT'=>''.__('View and Reply', 'inbox').'', 'CALL_TO_ACTION'=>get_bloginfo('url').'/inbox/'.$thread_link);
 		
 		//echo '<div style="display:none;"';
 		$mail_arr = array('template_id'=> 836,'to'=>$to_email, 'subject'=>$subject, 'body'=>$params);
@@ -983,18 +983,22 @@
                         'wp_inbox_nonce_field' => wp_create_nonce('wp_inbox_nonce_action'),
 						'nonce' => wp_create_nonce('wpinbox_update_options_nonce'),
 						'empty_settings' => empty($inbox_options),
+						'msg_required' => __('Please type a message to send.', 'inbox'),
+						'date_required' => __('Please provide message deliver date.', 'inbox'),
                 );
 
 
 				
 				if (isset($_GET['page']) && $_GET['page'] == 'wp_inbox') {
 	
-					wp_enqueue_script('wp-inbox-scripts', plugins_url('js/admin-scripts.js?t'.time(), dirname(__FILE__)), array('jquery'));	
-	
+					wp_enqueue_style( 'jquery-ui-css', plugins_url('css/jquery-ui.min.css', dirname(__FILE__)), array(), date('mhi') );
+					wp_enqueue_script('jquery-ui-datepicker');
+					wp_enqueue_script('wp-inbox-scripts', plugins_url('js/admin-scripts.js?t'.time(), dirname(__FILE__)), array('jquery'));
+
 					wp_localize_script( 'wp-inbox-scripts', 'wp_inbox', $translation_array );
-					
+
 					wp_enqueue_style( 'wp-inbox-bs', plugins_url('bootstrap/css/bootstrap.min.css', dirname(__FILE__)), array(), date('mhi') );
-	
+
 					wp_enqueue_script('wp-scripts-bs', plugins_url('bootstrap/js/bootstrap.min.js', dirname(__FILE__)), array('jquery'), date('Ymhi'));
 					
 				}
@@ -1388,7 +1392,7 @@
 
 			
 
-			global $wpdb, $wp_inbox_pages, $wp_inbox_dir;
+			global $wpdb, $wp_inbox_pages, $wp_inbox_dir, $wp_inbox_pro;
 
 			
 
@@ -1664,15 +1668,17 @@
 
 				//pree($res_help);
 
-				
+                if(isset($_GET['admin_messages'])){
 
-				include($wp_inbox_dir.'/inc/inbox_view.php');
+				    include($wp_inbox_dir.'/inc/inbox_admin_view.php');
 
-		
+                }else{
 
-		
+				    include($wp_inbox_dir.'/inc/inbox_view.php');
 
-					
+                }
+
+
 
 			}
 
@@ -3045,7 +3051,271 @@ if(wp_inbox_options('contact_seller')): ?>
         }
     }
 
+    if(!function_exists('wp_inbox_get_admin_msg_body')){
 
+        function wp_inbox_get_admin_msg_body($echo_body = true){
+
+            global $wp_inbox_url, $wp_inbox_pro;
+            $wp_inbox_admin_msg = get_option("wp_inbox_admin_msg", array());
+            $wp_inbox_admin_msg = array_reverse($wp_inbox_admin_msg);
+
+
+            ob_start();
+
+            ?>
+
+            <tbody id="wp_inbox_msg_history_body">
+
+            <?php
+
+            if(!empty($wp_inbox_admin_msg)){
+
+                foreach($wp_inbox_admin_msg as $msg_id => $msg){
+
+                    $msg_status = $msg['status'];
+                    $deliver_time_sec = $msg['deliver_date'] ? $msg['deliver_date'] : 0;
+                    $deliver_date = (isset($msg['deliver_date']) && $msg['deliver_date'] != '') ? date('F j, Y', $msg['deliver_date']) :'';
+                    $msg['deliver_date'] = $deliver_date;
+                    $message_encode = base64_encode(json_encode($msg));
+
+                    $status_str = $msg_status;
+                    $current_time = time();
+                    if($msg_status == 'sent' && $deliver_time_sec > $current_time){
+
+                        $status_str = __('scheduled', 'ibox');
+                    }
+
+                    $status_str = ucfirst($status_str);
+
+
+
+
+                    ?>
+                        <tr data-id="<?php echo $msg_id;  ?>" data-message="<?php echo $message_encode;  ?>">
+                            <th scope="row"><?php echo date('F j, Y h:i a', $msg['time']); ?></th>
+                            <td class="wp_inbox_msg"><?php echo $msg['message']; ?></td>
+                            <td><?php echo $status_str; ?></td>
+                            <td><?php echo $deliver_date ? $deliver_date : __('Now', 'inbox'); ?></td>
+                            <td>
+                                <button class="btn btn-info btn-sm wp_msg_action mb-md-0 mb-1" data-action="load"><?php  _e('Load', 'inbox') ?></button>
+                                <?php if($msg_status == 'draft'){ ?>
+                                    <button class="btn btn-success btn-sm wp_msg_action mb-md-0 mb-1" <?php echo $wp_inbox_pro?'':'disabled="disabled"'; ?> data-action="send"><?php  _e('Send', 'inbox') ?></button>
+                                    <button class="btn btn-danger btn-sm wp_msg_action mb-md-0 mb-1" data-action="delete"><?php  _e('Delete', 'inbox') ?></button>
+                                <?php } ?>
+                                <span class="msg_loading d-inline-block mb-md-0 mb-1"><img src="<?php echo $wp_inbox_url?>img/loading.gif" alt=""></span>
+                            </td>
+                        </tr>
+                    <?php
+
+
+                }
+            }else{
+
+                ?>
+                    <tr>
+                        <td colspan="5">
+
+                            <div class="alert alert-info text-center">
+                                <?php _e('No message found.', 'inbox') ?>
+                            </div>
+                        </td>
+
+                    </tr>
+                <?php
+
+            }
+
+            ?>
+
+            </tbody>
+
+
+            <?php
+
+            $body_content = ob_get_clean();
+
+            if($echo_body){
+
+                echo $body_content;
+
+            }else{
+
+                return $body_content;
+
+            }
+
+
+        }
+    }
+
+
+    if(!function_exists('wp_inbox_get_admin_msg_id')){
+        function wp_inbox_get_admin_msg_id(){
+
+            $wp_inbox_admin_msg_id = get_option('wp_inbox_admin_msg_id');
+
+            $msg_id = 1;
+
+            if($wp_inbox_admin_msg_id && is_numeric($wp_inbox_admin_msg_id)){
+
+                $wp_inbox_admin_msg_id++;
+
+                $msg_id = $wp_inbox_admin_msg_id;
+
+            }else{
+
+                $wp_inbox_admin_msg = get_option("wp_inbox_admin_msg");
+
+                if(is_array($wp_inbox_admin_msg) && !empty($wp_inbox_admin_msg)){
+                    $msgs_ids = array_keys($wp_inbox_admin_msg);
+                    $msg_id = max($msgs_ids);
+
+                }
+                
+
+            }
+
+            return $msg_id;
+
+        }
+    }
+
+    add_action('wp_ajax_wp_inbox_admin_msg_save', 'wp_inbox_admin_msg_save');
+
+    if(!function_exists('wp_inbox_admin_msg_save')){
+
+
+        function wp_inbox_admin_msg_save(){
+
+
+            $result = array(
+                    'status' => false,
+                    'msg_body' => '',
+            );
+
+            if(!empty($_POST) && isset($_POST['wp_inbox_msg_obj'])){
+
+
+                if(!isset($_POST['wp_inbox_nonce']) || !wp_verify_nonce($_POST['wp_inbox_nonce'], 'wp_inbox_nonce_action')){
+
+                    wp_die(__('Sorry, your nonce did not verify.', 'inbox'));
+                }else{
+
+                    //your code here
+
+
+
+                    $wp_inbox_admin_msg = get_option('wp_inbox_admin_msg', array());
+
+                    $wp_inbox_msg_obj = wp_inbox_sanitize($_POST['wp_inbox_msg_obj']);
+                    $msg_id_post = isset($_POST['msg_id']) ? wp_inbox_sanitize($_POST['msg_id']) : false;
+                    $wp_in_msg_status = $wp_inbox_msg_obj['status'];
+                    $wp_inbox_msg_obj['user'] = get_current_user_id();
+                    $wp_inbox_msg_obj['time'] = time();
+                    $new_msg_id = wp_inbox_get_admin_msg_id();
+                    $msg_id = $msg_id_post ? $msg_id_post : 'msg_'.$new_msg_id;
+                    $wp_inbox_msg_obj['deliver_date'] = $wp_inbox_msg_obj['deliver_date'] ? strtotime($wp_inbox_msg_obj['deliver_date']) : '';
+                    if($wp_in_msg_status == 'sent'){
+
+                        $result['sent'] = true;
+                        $wp_inbox_msg_obj['deliver_date'] = $wp_inbox_msg_obj['send_type'] == 'now' ? time() : $wp_inbox_msg_obj['deliver_date'];
+
+                    }
+
+
+
+                    $wp_inbox_admin_msg[$msg_id] = $wp_inbox_msg_obj;
+                    $update_status = update_option('wp_inbox_admin_msg', $wp_inbox_admin_msg);
+                    if($update_status){
+                        update_option('wp_inbox_admin_msg_id', $new_msg_id);
+                    }
+
+                    $result['status'] = $update_status;
+                    $result['msg_body'] = wp_inbox_get_admin_msg_body(false);
+
+                }
+
+            }
+
+            wp_send_json($result);
+
+        }
+    }
+
+    add_action('wp_ajax_wp_inbox_admin_msg_action', 'wp_inbox_admin_msg_action');
+
+    if(!function_exists('wp_inbox_admin_msg_action')){
+
+
+        function wp_inbox_admin_msg_action(){
+
+
+            $result = array(
+                'status' => false,
+                'msg_body' => '',
+            );
+
+            if(isset($_POST['msg_id']) && isset($_POST['wp_inbox_msg_status']) && isset($_POST['wp_inbox_action'])){
+
+
+                if(!isset($_POST['wp_inbox_nonce']) || !wp_verify_nonce($_POST['wp_inbox_nonce'], 'wp_inbox_nonce_action')){
+
+                    wp_die(__('Sorry, your nonce did not verify.', 'inbox'));
+                }else{
+
+                    //your code here
+
+
+
+                    $wp_inbox_admin_msg = get_option('wp_inbox_admin_msg', array());
+
+
+                    $msg_id = wp_inbox_sanitize($_POST['msg_id']);
+                    $msg_status = wp_inbox_sanitize($_POST['wp_inbox_msg_status']);
+                    $msg_action = wp_inbox_sanitize($_POST['wp_inbox_action']);
+
+                    if($msg_action == 'delete' && $msg_status == 'draft' && array_key_exists($msg_id, $wp_inbox_admin_msg)){
+
+                        unset($wp_inbox_admin_msg[$msg_id]);
+
+                    }else if($msg_action == 'send'){
+
+                        $current_msg = $wp_inbox_admin_msg[$msg_id];
+                        $current_msg['status'] = 'sent';
+                        $current_msg['deliver_date'] = $current_msg['send_type'] == 'now' ? time() : $current_msg['deliver_date'];
+                        $wp_inbox_admin_msg[$msg_id] = $current_msg;
+                        $result['sent'] = true;
+
+                    }
+
+                    $update_status = update_option('wp_inbox_admin_msg', $wp_inbox_admin_msg);
+
+                    $result['status'] = $update_status;
+                    $result['msg_body'] = wp_inbox_get_admin_msg_body(false);
+
+                }
+
+            }
+
+            wp_send_json($result);
+
+        }
+    }
+
+    add_action('init', function(){
+
+        if(isset($_GET['j'])){
+			
+			
+			if(function_exists('wp_inbox_get_admin_messages')){
+            	wp_inbox_get_admin_messages();
+			}
+            exit;
+        }
+
+    });
+
+ 
 
 
 

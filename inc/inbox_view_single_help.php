@@ -14,8 +14,7 @@
 						<div class="table-container">
 							<table class="table table-filter tl-messages thread wp_inbox_msg_table">
 								<tbody>
-
-                                <?php
+                             <?php
 
                                     global $wp_inbox_pro;
                                      $chat_ids = wp_inbox_enqueue_chat_ids();

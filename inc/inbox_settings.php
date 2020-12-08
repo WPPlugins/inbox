@@ -50,7 +50,9 @@
             <a class="nav-tab"><?php _e("Communication", 'inbox'); ?></a>
 
             <a class="nav-tab"><?php _e("Support Departments", 'inbox'); ?></a>
-            
+
+            <a class="nav-tab"><?php _e("Admin Messages", 'inbox'); ?></a>
+
             <a class="nav-tab"><?php _e("Google+ API", 'inbox'); ?></a>
             
             <a class="nav-tab"><?php _e("Install Plugins", 'inbox'); ?></a>
@@ -151,7 +153,7 @@
 
 <div class="wp_inbox_notes">
 
-<?php _e('Following pages are automatically created and ready to use. You can insert them in relevant menus.', 'inbox'); ?>
+<?php echo __('Following pages are automatically created and ready to use.', 'inbox').' '.__('You can insert them in relevant menus.', 'inbox'); ?>
 
 </div>
 
@@ -733,6 +735,80 @@
 
 </form>
 
+<!-- Admin Messages Content-->
+<div class="nav-tab-content hides wpin_admin_msg_content">
+	
+    <?php if(!$wp_inbox_pro): ?>
+    <div class="alert alert-danger fade in alert-dismissible show mt-4">
+     <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+        <span aria-hidden="true" style="font-size:20px">×</span>
+      </button>    <strong><?php _e('Alert!', 'inbox'); ?></strong> <?php _e('This is a premium feature. You may add/update messages but cannot send in FREE version.', 'inbox'); ?>
+    </div>
+    <?php endif; ?>
+
+    <div class="row mt-5">
+        <div class="col-md-12">
+
+            <div class="form-group">
+                <label for="wp_inbox_admin_msg" class="h6"><?php _e('New Message', 'inbox') ?>:</label>
+                <textarea class="form-control" id="wp_inbox_admin_msg" rows="3"></textarea>
+            </div>
+
+
+
+            <div class="form-check">
+                <input class="form-check-input wp_inbox_send_type" type="radio" name="send_type" id="send_type_default" value="now" checked>
+                <label class="form-check-label" for="send_type_default">
+                    <?php _e('Now', 'inbox') ?>
+                </label>
+            </div>
+            <div class="form-check mb-3">
+                <input class="form-check-input wp_inbox_send_type" type="radio" name="send_type" id="send_type_date" value="date">
+                <label class="form-check-label" for="send_type_date">
+                    <?php _e('Date', 'inbox') ?>
+                </label>
+
+                <input class="form-control w-25 wp_inbox_msg_date mt-2 wpin_hide" type="text" placeholder="<?php echo date('F d, Y', strtotime('+2 '.__('weeks', 'inbox').'')) ?>" readonly>
+            </div>
+
+
+            <div class="form-group">
+                <button class="btn btn-primary wpin_msg_save wpin_update" style="display: none;" data-status="draft" data-id=""><?php _e('Update', 'inbox') ?></button>
+                <button class="btn btn-primary wpin_msg_save" data-status="draft"><?php _e('Save', 'inbox') ?></button>
+                <button class="btn btn-danger wpin_msg_save" <?php echo $wp_inbox_pro?'':'disabled="disabled"'; ?> data-status="sent"><?php _e('Save & Send', 'inbox') ?> </button>
+                <span class="msg_main_loading"><img src="<?php echo $wp_inbox_url?>img/loading.gif" alt=""></span>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="row mt-3">
+        <div class="col-md-12">
+            <div class="h5"><?php _e('Messages History', 'inbox') ?></div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+
+            <table class="table mt-2">
+                <thead>
+                <tr>
+                    <th scope="col"><?php _e('Date', 'inbox'); ?></th>
+                    <th scope="col"><?php _e('Message', 'inbox') ?></th>
+                    <th scope="col"><?php _e('Status', 'inbox') ?></th>
+                    <th scope="col"><?php _e('Deliver Date', 'inbox') ?></th>
+                    <th scope="col" style="width: 20%;"><?php _e('Actions', 'inbox') ?></th>
+                </tr>
+                </thead>
+                <?php if(function_exists('wp_inbox_get_admin_msg_body')){wp_inbox_get_admin_msg_body();} ?>
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
 
 
 
@@ -921,17 +997,17 @@ if(!empty($wp_inbox_required_plugins)){
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel">Already Exist</h5>
+        <h5 class="modal-title" id="exampleModalLabel"><?php _e('Already Exist', 'inbox') ;?></h5>
         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
       <div class="modal-body">
-        Author.php file already exist. Are you want to replace it.
+        <?php echo __('Author.php file already exist.', 'inbox').' '.__('Are you want to replace it?', 'inbox') ;?> 
       </div>
       <div class="modal-footer">
-		  <button type="button " class="btn btn-primary author_replace_confirm">Yes</button>
-        <button type="button" class="btn btn-secondary" data-dismiss="modal">No</button>
+		  <button type="button " class="btn btn-primary author_replace_confirm"><?php _e('Yes', 'inbox') ;?></button>
+        <button type="button" class="btn btn-secondary" data-dismiss="modal"><?php _e('No', 'inbox') ;?></button>
       </div>
     </div>
   </div>

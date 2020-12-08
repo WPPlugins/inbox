@@ -3,7 +3,7 @@ Contributors: fahadmahmood
 Tags: inbox, chat plugin, live chat, live support, chatbot, departments
 Requires at least: 4.4
 Tested up to: 5.5
-Stable tag: 1.1.6
+Stable tag: 1.1.7
 License: GPL2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 All types of messages among users and admin including support departments are possible with this plugin.
@@ -26,6 +26,7 @@ messages, users, administration, support, tickets, resolution center, disputes, 
 
 ###Features
 
+* Admin can send/schedule messages to all users
 * View all communication threads and apply filters
 * Define different departments and assign staff for sales and support
 * Shortcodes for users list
@@ -110,8 +111,13 @@ If you are a seller so you can add your location by Google Maps API. Customers c
 10. Communication tab
 11. Support/Help Page Management
 12. Google+ API for Maps Display on Seller Profile
+13. Features Described
+14. General Settings / Live Chat
+15. Admin Messages
 
 == Changelog ==
+= 1.1.7 =
+* Admin can send/schedule messages to all users. [Thanks to Sam & Team Ibulb Work]
 = 1.1.6 =
 * Default timezone from WP settings page. [Thanks to ramya & Team Ibulb Work]
 = 1.1.5 =
@@ -147,6 +153,8 @@ If you are a seller so you can add your location by Google Maps API. Customers c
 * Initial Commit
 
 == Upgrade Notice ==
+= 1.1.7 =
+Admin can send/schedule messages to all users.
 = 1.1.6 =
 Default timezone from WP settings page.
 = 1.1.5 =

@@ -45,7 +45,7 @@
 
 								</div>
                                 
-                                <div class="btn-group">
+                                <div class="text-right mr-2 mb-3">
                                 <?php $tzlist = DateTimeZone::listIdentifiers(DateTimeZone::ALL); ?>
                                 <?php if(!empty($tzlist)): ?>
                                 <select name="wp_inbox_tz" title="<?php _e('Timezone Settings', 'inbox'); ?>">
@@ -73,9 +73,16 @@
 
 									<tbody>
 
+
+
+
+
+
 										<?php
 
+                                        $wp_inbox_admin_messages = function_exists('wp_inbox_get_admin_messages') ? wp_inbox_get_admin_messages_html() : '';
 
+                                        echo $wp_inbox_admin_messages;
 
 										if (!empty($res)) {
 
@@ -142,12 +149,6 @@
 
 												?>
 
-
-
-
-
-
-
 												<tr data-status="messages" class="<?php echo $_unread_status->meta_value ? 'selected' : ''; ?> tl-msg fi inbox" style="" data-template="<?php echo $data->umeta_id; ?>">
 
 													<td>
@@ -207,7 +208,7 @@
 												</tr>
 
 											<?php endforeach;
-											} else {
+											} else if(!$wp_inbox_admin_messages){
 
 												?>
 
@@ -456,8 +457,6 @@
 						</div>
 
 					</div>
-
-
 
 				</div>
 

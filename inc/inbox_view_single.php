@@ -18,7 +18,7 @@
 
 					<div class="panel-body" id="wp_inbox_table_container">
 
-						
+
 
 						<div class="table-container">
 
