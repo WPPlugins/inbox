@@ -1,15 +1,15 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2020-12-01 15:36+0500\n"
-"PO-Revision-Date: 2020-12-01 15:36+0500\n"
+"POT-Creation-Date: 2021-07-05 21:48+0500\n"
+"PO-Revision-Date: 2021-07-05 21:50+0500\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 2.4.2\n"
+"X-Generator: Poedit 3.0\n"
 "X-Poedit-Basepath: H:/wamp64/www/plugins/inbox\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Poedit-KeywordsList: __;_e\n"
@@ -62,8 +62,8 @@ msgid "Go Premium"
 msgstr "Passer en Premium"
 
 #: inc/functions.php:684 inc/functions.php:730 inc/functions.php:795
-#: inc/functions.php:1041 inc/functions.php:3028 inc/functions.php:3201
-#: inc/functions.php:3263
+#: inc/functions.php:1041 inc/functions.php:3037 inc/functions.php:3210
+#: inc/functions.php:3272
 msgid "Sorry, your nonce did not verify."
 msgstr "Désolé, votre nonce n'a pas été vérifié."
 
@@ -147,37 +147,33 @@ msgstr "Besoin de contacter les vendeurs?"
 msgid "Need to contact seller?"
 msgstr "Besoin de contacter le vendeur?"
 
-#: inc/functions.php:3085
+#: inc/functions.php:2837
+msgid "Inbox"
+msgstr "Boîte de réception"
+
+#: inc/functions.php:3094
 msgid "scheduled"
 msgstr "programmé"
 
-#: inc/functions.php:3098 inc/inbox_settings.php:754
+#: inc/functions.php:3107 inc/inbox_settings.php:762
 msgid "Now"
 msgstr "Maintenant"
 
-#: inc/functions.php:3100
+#: inc/functions.php:3109
 msgid "Load"
 msgstr "Charge"
 
-#: inc/functions.php:3102
+#: inc/functions.php:3111
 msgid "Send"
 msgstr "Envoyer"
 
-#: inc/functions.php:3103 inc/inbox_settings.php:708
+#: inc/functions.php:3112 inc/inbox_settings.php:708
 msgid "Delete"
 msgstr "Supprimer"
 
-#: inc/functions.php:3119 inc/inbox_admin_view.php:80
-msgid "No message found"
-msgstr "Aucun message trouvé"
-
-#: inc/functions.php:3398 inc/inbox_admin_view.php:56
-msgid "New"
-msgstr "Nouveau"
-
-#: inc/functions.php:3402
-msgid "Site Admin"
-msgstr "Administrateur du site"
+#: inc/functions.php:3128 inc/inbox_admin_view.php:80
+msgid "No message found."
+msgstr "Aucun message trouvé."
 
 #: inc/inbox_admin_view.php:3 inc/inbox_settings.php:1
 msgid "No script kiddies please!"
@@ -191,6 +187,10 @@ msgstr "Arrière"
 #: inc/inbox_admin_view.php:21 inc/inbox_settings.php:54
 msgid "Admin Messages"
 msgstr "Messages de l'administrateur"
+
+#: inc/inbox_admin_view.php:56 pro/inbox-pro.php:304
+msgid "New"
+msgstr "Nouveau"
 
 #: inc/inbox_settings.php:46
 msgid "General Settings"
@@ -280,7 +280,7 @@ msgstr "Petit code"
 
 #: inc/inbox_settings.php:176 inc/inbox_settings.php:276
 #: inc/inbox_settings.php:392 inc/inbox_settings.php:680
-#: inc/inbox_settings.php:793
+#: inc/inbox_settings.php:801
 msgid "Actions"
 msgstr "Actions"
 
@@ -305,7 +305,7 @@ msgstr "Exemples"
 msgid "Enter the words to disallow in communication threads"
 msgstr "Entrez les mots à interdire dans les fils de communication"
 
-#: inc/inbox_settings.php:239 inc/inbox_settings.php:768
+#: inc/inbox_settings.php:239 inc/inbox_settings.php:776
 msgid "Update"
 msgstr "Mettre à jour"
 
@@ -322,7 +322,7 @@ msgid "Last Message"
 msgstr "Dernier message"
 
 #: inc/inbox_settings.php:274 inc/inbox_settings.php:390
-#: inc/inbox_settings.php:760 inc/inbox_settings.php:789
+#: inc/inbox_settings.php:768 inc/inbox_settings.php:797
 msgid "Date"
 msgstr "Date"
 
@@ -362,7 +362,7 @@ msgstr "Ajouter un département"
 msgid "Staff Members"
 msgstr "Les membres du personnel"
 
-#: inc/inbox_settings.php:640 inc/inbox_settings.php:837
+#: inc/inbox_settings.php:640 inc/inbox_settings.php:845
 msgid "Save Changes"
 msgstr "Sauvegarder les modifications"
 
@@ -371,124 +371,136 @@ msgid "Staff"
 msgstr "Personnel"
 
 #: inc/inbox_settings.php:745
-msgid "Add New Message"
-msgstr "Ajouter un nouveau message"
+msgid "Alert!"
+msgstr "Alerte!"
 
-#: inc/inbox_settings.php:763
+#: inc/inbox_settings.php:745
+msgid ""
+"This is a premium feature. You may add/update messages but cannot send in "
+"FREE version."
+msgstr ""
+"Il s'agit d'une fonctionnalité premium. Vous pouvez ajouter/mettre à jour "
+"des messages mais ne pouvez pas envoyer en version GRATUITE."
+
+#: inc/inbox_settings.php:753
+msgid "New Message"
+msgstr "Nouveau message"
+
+#: inc/inbox_settings.php:771
 msgid "weeks"
 msgstr "semaines"
 
-#: inc/inbox_settings.php:769
+#: inc/inbox_settings.php:777
 msgid "Save"
 msgstr "sauvegarder"
 
-#: inc/inbox_settings.php:770
+#: inc/inbox_settings.php:778
 msgid "Save & Send"
 msgstr "Enregistrer et envoyer"
 
-#: inc/inbox_settings.php:779
+#: inc/inbox_settings.php:787
 msgid "Messages History"
 msgstr "Historique des messages"
 
-#: inc/inbox_settings.php:790
+#: inc/inbox_settings.php:798
 msgid "Message"
 msgstr "Message"
 
-#: inc/inbox_settings.php:791
+#: inc/inbox_settings.php:799
 msgid "Status"
 msgstr "Statut"
 
-#: inc/inbox_settings.php:792
+#: inc/inbox_settings.php:800
 msgid "Deliver Date"
 msgstr "Date de livraison"
 
-#: inc/inbox_settings.php:825
+#: inc/inbox_settings.php:833
 msgid "Please enter your API key to make Google Maps work on relevant pages."
 msgstr ""
 "Veuillez saisir votre clé API pour que Google Maps fonctionne sur les pages "
 "pertinentes."
 
-#: inc/inbox_settings.php:829
+#: inc/inbox_settings.php:837
 msgid "Web Services"
 msgstr "Services Web"
 
-#: inc/inbox_settings.php:829
+#: inc/inbox_settings.php:837
 msgid "Directions API"
 msgstr "API Directions"
 
-#: inc/inbox_settings.php:829
+#: inc/inbox_settings.php:837
 msgid "Get API Key"
 msgstr "Obtenir la clé API"
 
-#: inc/inbox_settings.php:853
+#: inc/inbox_settings.php:861
 msgid "Following plugins are (maybe) required to be installed and activated."
 msgstr "Les plugins suivants doivent (peut-être) être installés et activés."
 
-#: inc/inbox_settings.php:885
+#: inc/inbox_settings.php:893
 msgid "Click here to activate"
 msgstr "Cliquez ici pour activer"
 
-#: inc/inbox_settings.php:897
+#: inc/inbox_settings.php:905
 msgid "Click here to install"
 msgstr "Cliquez ici pour installer"
 
-#: inc/inbox_settings.php:909
+#: inc/inbox_settings.php:917
 msgid "Installed"
 msgstr "installée"
 
-#: inc/inbox_settings.php:909
+#: inc/inbox_settings.php:917
 msgid "Activated"
 msgstr "Activé"
 
-#: inc/inbox_settings.php:942
+#: inc/inbox_settings.php:950
 msgid "Premium"
 msgstr "Prime"
 
-#: inc/inbox_settings.php:942
+#: inc/inbox_settings.php:950
 msgid "Shortcodes"
 msgstr "Codes courts"
 
-#: inc/inbox_settings.php:948
+#: inc/inbox_settings.php:956
 msgid "This shortcode will provide a search bar filter to find user profiles."
 msgstr ""
 "Ce shortcode fournira un filtre de barre de recherche pour trouver des "
 "profils d'utilisateurs."
 
-#: inc/inbox_settings.php:948
+#: inc/inbox_settings.php:956
 msgid "It can be used on any page, initially it is developed for inbox."
 msgstr ""
 "Il peut être utilisé sur n'importe quelle page, initialement il est "
 "développé pour la boîte de réception."
 
-#: inc/inbox_settings.php:956
+#: inc/inbox_settings.php:964
 msgid "This shortcode will provide a list of user profiles."
 msgstr "Ce shortcode fournira une liste de profils d'utilisateurs."
 
-#: inc/inbox_settings.php:956
+#: inc/inbox_settings.php:964
 msgid "It can be used on any page."
 msgstr "Il peut être utilisé sur n'importe quelle page."
 
-#: inc/inbox_settings.php:963
+#: inc/inbox_settings.php:971
 msgid "Copy"
 msgstr "Copie"
 
-#: inc/inbox_settings.php:963
+#: inc/inbox_settings.php:971
 msgid "Author"
 msgstr "Auteur"
 
-#: inc/inbox_settings.php:967
+#: inc/inbox_settings.php:975
 msgid "Live Chat Settings"
 msgstr "Paramètres du chat en direct"
 
-#: inc/inbox_settings.php:976
+#: inc/inbox_settings.php:984
 msgid "Settings saved successfully."
 msgstr "Paramètres enregistrés avec succès."
 
-#: inc/inbox_settings.php:979
+#: inc/inbox_settings.php:987
 msgid "Ajax based chat"
 msgstr "Chat basé sur Ajax"
 
-#: inc/inbox_settings.php:980
+#: inc/inbox_settings.php:988
 msgid ""
 "If checkbox is checked messages will send through ajax and on each message "
 "page will refresh."
@@ -496,23 +508,23 @@ msgstr ""
 "Si la case est cochée, les messages seront envoyés via ajax et sur chaque "
 "page de message s'actualiseront."
 
-#: inc/inbox_settings.php:992
+#: inc/inbox_settings.php:1000
 msgid "Already Exist"
 msgstr "Existe déjà"
 
-#: inc/inbox_settings.php:998
+#: inc/inbox_settings.php:1006
 msgid "Author.php file already exist."
 msgstr "Le fichier Author.php existe déjà."
 
-#: inc/inbox_settings.php:998
+#: inc/inbox_settings.php:1006
 msgid "Are you want to replace it?"
 msgstr "Voulez-vous le remplacer?"
 
-#: inc/inbox_settings.php:1001
+#: inc/inbox_settings.php:1009
 msgid "Yes"
 msgstr "Oui"
 
-#: inc/inbox_settings.php:1002
+#: inc/inbox_settings.php:1010
 msgid "No"
 msgstr "Non"
 
@@ -579,6 +591,10 @@ msgstr "Le vendeur est en ligne"
 #: pro/inbox-pro.php:213
 msgid "for live chat or leave message here."
 msgstr "pour le chat en direct ou laissez un message ici."
+
+#: pro/inbox-pro.php:308
+msgid "Site Admin"
+msgstr "Administrateur du site"
 
 #: pro/templates/users_list.php:52 pro/templates/users_strip.php:52
 msgid "Search"

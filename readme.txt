@@ -2,8 +2,9 @@
 Contributors: fahadmahmood
 Tags: inbox, chat plugin, live chat, live support, chatbot, departments
 Requires at least: 4.4
-Tested up to: 5.5
-Stable tag: 1.1.7
+Tested up to: 5.7
+Stable tag: 1.1.8
+Requires PHP: 7.0
 License: GPL2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 All types of messages among users and admin including support departments are possible with this plugin.
@@ -116,6 +117,8 @@ If you are a seller so you can add your location by Google Maps API. Customers c
 15. Admin Messages
 
 == Changelog ==
+= 1.1.8 =
+* Language files updated. [Thanks to i. A. Kevin Koch  -  IT]
 = 1.1.7 =
 * Admin can send/schedule messages to all users. [Thanks to Sam & Team Ibulb Work]
 = 1.1.6 =
@@ -153,6 +156,8 @@ If you are a seller so you can add your location by Google Maps API. Customers c
 * Initial Commit
 
 == Upgrade Notice ==
+= 1.1.8 =
+Language files updated.
 = 1.1.7 =
 Admin can send/schedule messages to all users.
 = 1.1.6 =

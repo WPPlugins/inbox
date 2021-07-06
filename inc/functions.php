@@ -886,7 +886,7 @@
 
         $inbox_page = 'no';
 
-        if($post && $post->post_type == 'page'&& has_shortcode($post->post_content, 'WP-INBOX')){
+        if(is_object($post) && $post->post_type == 'page'&& has_shortcode($post->post_content, 'WP-INBOX')){
 
             $inbox_page = 'yes';
         }
@@ -2828,9 +2828,18 @@ if(wp_inbox_options('contact_seller')): ?>
 		//if(in_array('administrator', $caps)){
 			$wp_inbox_pages_default = wp_inbox_get_pages();
 			$wp_inbox_pages_updated = wp_inbox_get_pages(true);
+			
+			$page_title = $wp_inbox_pages_default[$wp_inbox_pages_updated['inbox']];
+			switch($page_title){
+				default:
+				break;
+				case 'Inbox':
+					$page_title = __('Inbox', 'inbox');
+				break;
+			}
 
 
-			$nitems['inbox'] = $wp_inbox_pages_default[$wp_inbox_pages_updated['inbox']]; 
+			$nitems['inbox'] = $page_title; 
 			
 		
 		
