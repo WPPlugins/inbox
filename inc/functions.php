@@ -536,7 +536,7 @@
 
 			 
 			if($wp_inbox_premium_link){
-				$wp_inbox_premium_link = '<a href="'.$wp_inbox_premium_link.'" title="'.__('Go Premium', 'inbox').'" target="_blank">'.__('Go Premium', 'inbox').'</a>'; 
+				$wp_inbox_premium_link = '<a href="'.esc_url($wp_inbox_premium_link).'" title="'.__('Go Premium', 'inbox').'" target="_blank">'.__('Go Premium', 'inbox').'</a>'; 
 				array_unshift($links, $settings_link, $wp_inbox_premium_link); 
 			}else{
 				array_unshift($links, $settings_link); 

@@ -90,7 +90,7 @@
 <div class="wpinbox_log">
 <div class="row nopadding wpinbox-options">
 <?php if(!$wp_inbox_pro): ?>
-<a class="btn btn-info btn-sm mx-auto" href="<?php echo $wp_inbox_premium_link; ?>" target="_blank" title="<?php echo __('Click here for Premium Version', 'inbox'); ?>"><?php echo __('Go Premium', 'inbox'); ?></a>
+<a class="btn btn-info btn-sm mx-auto" href="<?php echo esc_url($wp_inbox_premium_link); ?>" target="_blank" title="<?php echo __('Click here for Premium Version', 'inbox'); ?>"><?php echo __('Go Premium', 'inbox'); ?></a>
 <?php endif; ?>
 
 

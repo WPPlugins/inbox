@@ -2,8 +2,8 @@
 Contributors: fahadmahmood
 Tags: inbox, chat plugin, live chat, live support, chatbot, departments
 Requires at least: 4.4
-Tested up to: 5.7
-Stable tag: 1.1.8
+Tested up to: 6.0
+Stable tag: 1.1.9
 Requires PHP: 7.0
 License: GPL2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -20,7 +20,7 @@ All types of messages among users and admin including support departments are po
 * License: GPL 3. See License below for copyright jots and titles.
 
 Inbox is a free communication tool for WooCommerce vendors and customers. Vnedors can manage their own communication threads privately with this plugin. Any user who is logged in can ask a question or put any query through help section. User will select the department from list to which he has some query and provide his email which is optional and his message. These messages will appear in your inbox and admin panel as well. Relevant Administrators or Moderators will reply the queries as support departments. Admin can add new departments, manage staff department-wise. Admin can also monitor communication threads and apply filters with an alert.
-WooCommerce customers also can manage their communication threads with support departments and online vendors. Only logged-in user can communicate within the system. 
+WooCommerce customers also can manage their communication threads with support departments and online vendors. Only logged-in user can communicate within the system. This plugin is an internal communication system among website registered users. In addition you can create support/help desks like contact forms etc. unregistered users can also submit inquiries and your administrator/moderators can reply those threads.
 
 = Tags =
 messages, users, administration, support, tickets, resolution center, disputes, alerts, chat, help desk, vendors
@@ -117,6 +117,8 @@ If you are a seller so you can add your location by Google Maps API. Customers c
 15. Admin Messages
 
 == Changelog ==
+= 1.1.9 =
+* Updated version for WordPress. [07/09/2022]
 = 1.1.8 =
 * Language files updated. [Thanks to i. A. Kevin Koch  -  IT]
 = 1.1.7 =
@@ -156,6 +158,8 @@ If you are a seller so you can add your location by Google Maps API. Customers c
 * Initial Commit
 
 == Upgrade Notice ==
+= 1.1.9 =
+Updated version for WordPress.
 = 1.1.8 =
 Language files updated.
 = 1.1.7 =
