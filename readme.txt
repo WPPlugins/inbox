@@ -2,8 +2,8 @@
 Contributors: fahadmahmood
 Tags: inbox, chat plugin, live chat, live support, chatbot, departments
 Requires at least: 4.4
-Tested up to: 6.0
-Stable tag: 1.1.9
+Tested up to: 6.2
+Stable tag: 1.2.0
 Requires PHP: 7.0
 License: GPL2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -117,6 +117,8 @@ If you are a seller so you can add your location by Google Maps API. Customers c
 15. Admin Messages
 
 == Changelog ==
+= 1.2.0 =
+* Updated version for WordPress. [02/05/2023]
 = 1.1.9 =
 * Updated version for WordPress. [07/09/2022]
 = 1.1.8 =
@@ -158,6 +160,8 @@ If you are a seller so you can add your location by Google Maps API. Customers c
 * Initial Commit
 
 == Upgrade Notice ==
+= 1.2.0 =
+Updated version for WordPress.
 = 1.1.9 =
 Updated version for WordPress.
 = 1.1.8 =
