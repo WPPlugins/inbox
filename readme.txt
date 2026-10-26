@@ -1,209 +1,181 @@
-=== Inbox ===
+=== Inbox – Private Messaging, Guest Messages & Help Desk ===
 Contributors: fahadmahmood, invoicepress
-Tags: inbox, chat plugin, live chat, live support departments, chatbot
-Requires at least: 4.4
-Tested up to: 6.6
-Stable tag: 1.2.2
-Requires PHP: 7.0
-License: GPL2
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
-All types of messages among users and admin including support departments are possible with this plugin.
+Tags: messaging, private messages, help desk, contact, woocommerce
+Requires at least: 5.8
+Tested up to: 7.0
+Stable tag: 2.0.0
+Requires PHP: 7.4
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Private messaging inside WordPress for members, vendors, visitors and support teams, with a real inbox: reply, archive, delete, search and block.
 
 == Description ==
 
-* Author: [Fahad Mahmood](https://www.androidbubbles.com/contact)
+**Inbox is a messaging system for your own WordPress site. It is not an email client and does not connect to Gmail or other mailboxes.** It lets the people on your site talk to each other, and lets visitors reach them, without anyone leaving WordPress. It works on any site, and supports WooCommerce vendors and customers automatically when WooCommerce is active.
 
-* Project URI: <http://androidbubble.com/blog/wordpress/plugins/inbox>
+= What you can do =
 
-* Demo URI: <http://demo.androidbubble.com/help>
+* **Private messages between members.** Students, customers, vendors, staff, anyone with an account.
+* **Messages from visitors.** People who aren't logged in can write to a member or to your support team. Visitor messages arrive in a separate **Requests** folder, so strangers never clutter the main inbox.
+* **Reply to visitors.** Visitors confirm their email address first, then follow the conversation through a private link and get an email when someone replies.
+* **Stay in control.** Every member can switch off visitor messages, and block or report a sender. Admins can switch visitor messages off for the whole site.
+* **A real inbox.** Inbox, Requests, Sent, Archived and Trash folders, read/unread, search, and email notifications.
+* **Support departments.** Create departments, assign staff, and put a help form on any page. Staff can close and reopen conversations.
+* **Announcements.** Send or schedule a message to all members or to one role.
+* **Blocked words.** Reject messages that contain words you choose.
+* **WooCommerce.** A "Message the seller" button on product pages and a Messages link in My Account.
+* **Shortcodes.** `[inbox]`, `[inbox_help]` and `[inbox_contact]`. Inbox and Help pages are created for you on activation.
 
-* License: GPL 3. See License below for copyright jots and titles.
+= Security and privacy =
 
-Inbox is a free communication tool for WooCommerce vendors and customers. Vnedors can manage their own communication threads privately with this plugin. Any user who is logged in can ask a question or put any query through help section. User will select the department from list to which he has some query and provide his email which is optional and his message. These messages will appear in your inbox and admin panel as well. Relevant Administrators or Moderators will reply the queries as support departments. Admin can add new departments, manage staff department-wise. Admin can also monitor communication threads and apply filters with an alert.
-WooCommerce customers also can manage their communication threads with support departments and online vendors. Only logged-in user can communicate within the system. This plugin is an internal communication system among website registered users. In addition you can create support/help desks like contact forms etc. unregistered users can also submit inquiries and your administrator/moderators can reply those threads.
+* Visitor forms are protected by a honeypot, a signed timing check, rate limits, email confirmation and an optional CAPTCHA.
+* Requests, replies and settings are checked with nonces and capability checks. Input is sanitized, output is escaped, and queries are prepared.
+* Message text is plain text only. Nothing a user writes is ever rendered as HTML.
+* Visitor links are secret tokens. Only a hash is stored in the database.
+* A member's email address is never shown to visitors.
+* Administrators can't read private member conversations unless you turn that on in Settings. Support requests are always readable by staff.
+* Choose to delete all data when the plugin is uninstalled.
 
-= Tags =
-messages, users, administration, support, tickets, resolution center, disputes, alerts, chat, help desk, vendors
+= External services =
 
-###Features
+Inbox does not contact any external service by default. If you choose a CAPTCHA provider under Inbox > Settings, the plugin loads that provider's script on pages that show a visitor form, and sends the visitor's CAPTCHA response (and IP address) to the provider to check it. Providers you can choose, with their terms and privacy policies:
 
-* Admin can send/schedule messages to all users
-* View all communication threads and apply filters
-* Define different departments and assign staff for sales and support
-* Shortcodes for users list
-* Allow/Disallow words in threads
-* Google Maps API compatibility
-* Shortcode based pages
- 
+* Cloudflare Turnstile: [terms](https://www.cloudflare.com/website-terms/), [privacy policy](https://www.cloudflare.com/privacypolicy/)
+* hCaptcha: [terms](https://www.hcaptcha.com/terms), [privacy policy](https://www.hcaptcha.com/privacy)
+* Google reCAPTCHA: [terms](https://policies.google.com/terms), [privacy policy](https://policies.google.com/privacy)
+
+= Good to know =
+
+* Live chat and file attachments are not included.
+* Version 2 starts with a clean slate. Conversations from version 1.x are not imported (they are left untouched in your database).
+
 == Installation ==
 
-1. Upload the plugin files to the `/wp-content/plugins/` directory, or install the plugin through the WordPress plugins screen directly.
-2. Activate the plugin through the 'Plugins' screen in WordPress
-3. There will be a link under WP Admin > Settings.
-
+1. Upload the plugin to `/wp-content/plugins/inbox`, or install it from the Plugins screen.
+2. Activate it. An Inbox page and a Help page are created for you.
+3. Go to Inbox in the admin menu to review the settings and add support departments.
+4. Add the Inbox page to your menu so members can find it.
 
 == Frequently Asked Questions ==
 
-= Is this compatible with all WordPress themes? =
+= Is Inbox an email client? =
 
-Yes, it is compatible with all WordPress themes which are developed according to the WordPress theme development standards.
+No. It is a messaging and help desk system for the users of your own site. It does not read or send from your Gmail or other mailboxes.
 
-= How can we use it? =
-I.	Install the Plugin and Activate it
-II.	Go to Admin Panel > Settings > Inbox
-III. There are two readymade pages available in Pages & Short codes tab which can be inserted in relevant areas.
-IV.	You can also use short code available in settings page, as per your requirements.
-V.	In Communication tab, admin can view all conversations.
-VI.	In Support Department tab you can add departments and manage staff as per departments.
-VII. In Google API tab you can add your Location API, which will help customers to find you easily through Google Maps API. Latitude and Longitude will be calculated from your location string.
-VIII. In Install Plugin tab you can install plugins which are required for this plugin. Mandatory and Optional are included.
-IX.	In Advance Settings tab there are some advance short codes available.
+= Do I need WooCommerce? =
 
-= Is any other plugin required to use it? =
+No. Inbox works on any WordPress site. When WooCommerce is active, buyers can message sellers from product pages.
 
-WordPress Bootstrap CSS plugin required for this plugin mainly.
+= Can visitors who are not logged in send messages? =
 
-= Can we communicate to multiple platform with this? =
+Yes, if you leave "Messages from visitors" on. They must confirm their email address first. Their message then arrives in the recipient's Requests folder, and the recipient can reply.
 
-It Can be used only for the same platform users.
+= Can I stop messages from strangers? =
 
-= How can we select the user we want to send message? =
+Yes. Each member can switch off visitor messages in their inbox settings or profile, and block or report any sender. Admins can switch visitor messages off for the whole site.
 
-If You are a seller then on your product & profile/author page a contact button will be appeared. If you belong to support, admin or HR department then people will approach you through contact or help page. This plugin can be used for communication between seller and user + admin and user. 
+= How do members find each other? =
 
-= Does email address required to send messages? =
+Through contact buttons and links (`[inbox_contact]`, the WooCommerce button) or, if you turn on "Member search", through a search box when writing a new message.
 
-No, Email is optional for support page but account registration is required for the communication between seller and customer.
+= Where do help requests go? =
 
-= Can we use it on any page or only on a specified page? =
+To the staff of the department the person chose. If a department has no staff, requests go to all administrators.
 
-Yes, you can use it on any page by just adding the short code to any page.
+= Can users delete or archive messages? =
 
-= Does it support instant chat feature? =
+Yes. Conversations can be archived, moved to Trash, deleted permanently, searched, and marked unread.
 
-No Instant chat is not available in this version.
+= Does it work with caching plugins? =
 
-= Can non-registered user send any query or message by using this? =
+Yes. Visitor forms don't use nonces, so a cached page keeps working.
 
-Users can't send messages to each other without login, but a visitor can send message to support or admin from help page.
+= Can admins read private messages? =
 
-= Are all features being free in this plugin? =
-
-Yes, all basic/required features are free in this plugin.
-
-= What is the function of Google+ API? =
-
-If you are a seller so you can add your location by Google Maps API. Customers can find you by distance preferences through your latitude and longitude values.
-
-
-
-
-
-== Screenshots ==
-1. Features at a Glance
-2. Free Version - Communication
-3. Free Version - Ajax Based (Optional)
-4. Advanced Version - Live Chat (Geared)
-5. Required or Optional plugins list
-6. A few extra short codes available here
-7. Automatically added two pages, Inbox and Help with relevant short codes
-8. A few features described in communication board style.
-9. Plugin Description
-10. Communication tab
-11. Support/Help Page Management
-12. Google+ API for Maps Display on Seller Profile
-13. Features Described
-14. General Settings / Live Chat
-15. Admin Messages
+Not by default. Turn on "Admins can read conversations" in Settings if your policies allow it. Support requests are always readable by staff.
 
 == Changelog ==
+
+= 2.0.0 =
+* Rebuilt from the ground up for any WordPress site. WooCommerce support is automatic when WooCommerce is active.
+* New inbox with Inbox, Requests, Sent, Archived and Trash folders, search, and read/unread.
+* New: messages from visitors with email confirmation, a Requests folder, and replies by private link.
+* New: members can switch off visitor messages, block and report senders.
+* New: email notifications with a preview option, throttled per conversation.
+* New: support departments with assigned staff, open/closed status, and a help form.
+* New: scheduled announcements to all members or a role.
+* New: blocked words, optional CAPTCHA (Cloudflare Turnstile, hCaptcha, Google reCAPTCHA), and a rate limit.
+* New: "Message the seller" button for WooCommerce products.
+* Security: nonces and capability checks everywhere, prepared queries, escaped output, hashed visitor tokens.
+* No extra Bootstrap plugin is needed any more.
+* Conversations from 1.x are not imported.
+
+= 1.2.2 =
+* Compatibility update for WordPress.
+
 = 1.2.1 =
-* Updated version for WordPress. [12/06/2023]
+* Updated version for WordPress.
+
 = 1.2.0 =
-* Updated version for WordPress. [02/05/2023]
+* Updated version for WordPress.
+
 = 1.1.9 =
-* Updated version for WordPress. [07/09/2022]
+* Updated version for WordPress.
+
 = 1.1.8 =
-* Language files updated. [Thanks to i. A. Kevin Koch  -  IT]
+* Language files updated.
+
 = 1.1.7 =
-* Admin can send/schedule messages to all users. [Thanks to Sam & Team Ibulb Work]
+* Admin can send and schedule messages to all users.
+
 = 1.1.6 =
-* Default timezone from WP settings page. [Thanks to ramya & Team Ibulb Work]
+* Default timezone from the WordPress settings page.
+
 = 1.1.5 =
-* Bootstrap conflict with WooCommerce registration page, fixed. [Thanks to Sam]
+* Bootstrap conflict with the WooCommerce registration page fixed.
+
 = 1.1.4 =
-* Bootstrap conflict with WooCommerce checkout page, fixed. [Thanks to Sam]
+* Bootstrap conflict with the WooCommerce checkout page fixed.
+
 = 1.1.3 =
-* Checkbox for contact seller option added on settings page. [Thanks to roghithsam]
+* Checkbox for the contact seller option added on the settings page.
+
 = 1.1.2 =
-* htmlentities() used for admin side messages strings display.
+* htmlentities() used for admin-side message strings.
+
 = 1.1.1 =
-* An error reported about the following address(es) failed:***8@gmail.com. Fixed. [Thanks to Team Sam]
-* Timezone settings added for users inbox.
+* Fixed an error reported about failed email addresses.
+* Timezone settings added for users' inboxes.
+
 = 1.1.0 =
-* Chat features added optionally. [Thanks to Team Ibulb Work]
+* Chat features added optionally.
+
 = 1.0.9 =
-* A few UI/UX improvements. [Thanks to @gusakdmitry]
+* A few UI/UX improvements.
+
 = 1.0.8 =
-* A few warnings are fixed. [Thanks to @gusakdmitry]
+* A few warnings fixed.
+
 = 1.0.7 =
-* A few additions and imrprovements.
-= 1.0.6 =
-= 1.0.5 =
-= 1.0.4 =
-* A few additions and imrprovements.
+* A few additions and improvements.
+
 = 1.0.3 =
 * Languages refined.
+
 = 1.0.2 =
-* Languages added. [Thanks to Abu Usman]
+* Languages added.
+
 = 1.0.1 =
-* Bootstrap installation tab and WooCommerce activation check added. [Thanks to Nick]
+* Bootstrap installation tab and WooCommerce activation check added.
+
 = 1.0.0 =
-* Initial Commit
+* Initial commit.
 
 == Upgrade Notice ==
-= 1.2.1 =
-Updated version for WordPress.
-= 1.2.0 =
-Updated version for WordPress.
-= 1.1.9 =
-Updated version for WordPress.
-= 1.1.8 =
-Language files updated.
-= 1.1.7 =
-Admin can send/schedule messages to all users.
-= 1.1.6 =
-Default timezone from WP settings page.
-= 1.1.5 =
-Bootstrap conflict with WooCommerce registration page, fixed.
-= 1.1.4 =
-Bootstrap conflict with WooCommerce checkout page, fixed.
-= 1.1.3 =
-Checkbox for contact seller option added on settings page.
-= 1.1.2 =
-htmlentities() used for admin side messages strings display.
-= 1.1.1 =
-Timezone settings added for users inbox.
-= 1.1.0 =
-Chat features added optionally.
-= 1.0.9 =
-A few UI/UX improvements.
-= 1.0.8 =
-A few warnings are fixed.
-= 1.0.7 =
-A few additions and imrprovements.
-= 1.0.6 =
-= 1.0.5 =
-= 1.0.4 =
-A few additions and imrprovements.
-= 1.0.3 =
-Languages refined.
-= 1.0.2 =
-Languages added.
-= 1.0.1 =
-Bootstrap installation tab and WooCommerce activation check added.
-= 1.0.0 =
-Initial Commit
 
-== License ==
-This WordPress plugin is a free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 2 of the License, or any later version. This WordPress plugin is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details. You should have received a copy of the GNU General Public License along with this WordPress plugin. If not, see http://www.gnu.org/licenses/gpl-2.0.html.
+= 2.0.0 =
+Major rebuild with a new inbox, visitor messages and security hardening. Conversations from 1.x are not imported. Back up your site and test on staging before updating.
+
+= 1.2.2 =
+Compatibility update for WordPress.
