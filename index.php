@@ -2,22 +2,22 @@
 /**
  * Plugin Name: Inbox – Private Messaging, Guest Messages & Help Desk
  * Plugin URI:  https://androidbubble.com/blog/wordpress/plugins/inbox
- * Description: Private messaging for WordPress: members, vendors, guests and support departments, with a real inbox (reply, archive, delete, block). WooCommerce ready.
- * Version:     2.0.0
+ * Description: A private inbox for your members, visitors and support teams: reply, archive, search and block, plus WooCommerce seller messages.
+ * Version:     2.0.1
  * Requires at least: 5.8
  * Requires PHP: 7.4
  * Author:      Fahad Mahmood
  * Author URI:  http://www.androidbubble.com/blog
  * Text Domain: inbox
- * License:     GPL2
- * License URI: http://www.gnu.org/licenses/gpl-2.0.html
+ * License:     GPLv2 or later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'INBOX_VERSION', '2.0.0' );
+define( 'INBOX_VERSION', '2.0.1' );
 define( 'INBOX_DB_VERSION', '1' );
 define( 'INBOX_FILE', __FILE__ );
 define( 'INBOX_DIR', plugin_dir_path( __FILE__ ) );

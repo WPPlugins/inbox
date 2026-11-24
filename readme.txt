@@ -1,14 +1,14 @@
 === Inbox – Private Messaging, Guest Messages & Help Desk ===
 Contributors: fahadmahmood, invoicepress
-Tags: messaging, private messages, help desk, contact, woocommerce
+Tags: messaging, private messages, help desk, support, woocommerce
 Requires at least: 5.8
-Tested up to: 7.0
-Stable tag: 2.0.0
+Tested up to: 7.1
+Stable tag: 2.0.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Private messaging inside WordPress for members, vendors, visitors and support teams, with a real inbox: reply, archive, delete, search and block.
+A private inbox for your members, visitors and support teams: reply, archive, search and block, plus WooCommerce seller messages.
 
 == Description ==
 
@@ -97,6 +97,11 @@ Not by default. Turn on "Admins can read conversations" in Settings if your poli
 
 == Changelog ==
 
+= 2.0.1 =
+* Improved the short description, description and tags.
+* Plugin header license now matches readme.txt (GPLv2 or later).
+* Tested up to WordPress 7.1.
+
 = 2.0.0 =
 * Rebuilt from the ground up for any WordPress site. WooCommerce support is automatic when WooCommerce is active.
 * New inbox with Inbox, Requests, Sent, Archived and Trash folders, search, and read/unread.
@@ -173,6 +178,9 @@ Not by default. Turn on "Admins can read conversations" in Settings if your poli
 * Initial commit.
 
 == Upgrade Notice ==
+
+= 2.0.1 =
+Metadata and documentation update with no functional changes. Updating keeps your plugin details accurate for WordPress 7.1 and WordPress.org.
 
 = 2.0.0 =
 Major rebuild with a new inbox, visitor messages and security hardening. Conversations from 1.x are not imported. Back up your site and test on staging before updating.
