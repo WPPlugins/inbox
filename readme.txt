@@ -2,8 +2,8 @@
 Contributors: fahadmahmood, invoicepress
 Tags: messaging, private messages, help desk, support, woocommerce
 Requires at least: 5.8
-Tested up to: 7.1
-Stable tag: 2.0.1
+Tested up to: 7.2
+Stable tag: 2.0.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -97,6 +97,10 @@ Not by default. Turn on "Admins can read conversations" in Settings if your poli
 
 == Changelog ==
 
+= 2.0.2 =
+* Updated for compatibility with the latest WordPress release (7.2).
+* Maintenance release.
+
 = 2.0.1 =
 * Improved the short description, description and tags.
 * Plugin header license now matches readme.txt (GPLv2 or later).
@@ -178,6 +182,9 @@ Not by default. Turn on "Admins can read conversations" in Settings if your poli
 * Initial commit.
 
 == Upgrade Notice ==
+
+= 2.0.2 =
+Maintenance update for the latest WordPress release (7.2). Safe to update.
 
 = 2.0.1 =
 Metadata and documentation update with no functional changes. Updating keeps your plugin details accurate for WordPress 7.1 and WordPress.org.
